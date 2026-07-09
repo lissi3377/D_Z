@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вікторина: множення одночленів</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #526071;
+      --paper: #fffaf1;
+      --line: rgba(23, 32, 51, 0.16);
+      --cyan: #12c2e9;
+      --green: #55d66b;
+      --yellow: #ffd447;
+      --pink: #ff4f9a;
+      --coral: #ff7a59;
+      --blue: #4667ff;
+      --shadow: 0 18px 48px rgba(23, 32, 51, 0.18);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(255, 212, 71, 0.95) 0 9rem, transparent 9.2rem),
+        radial-gradient(circle at 92% 12%, rgba(18, 194, 233, 0.82) 0 8rem, transparent 8.2rem),
+        radial-gradient(circle at 20% 92%, rgba(255, 79, 154, 0.72) 0 10rem, transparent 10.2rem),
+        linear-gradient(135deg, #fff7b8 0%, #b9f5ff 37%, #ffd1e6 72%, #fffaf1 100%);
+      overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 24px 0 32px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 18px;
+    }
+
+    .topbar,
+    .game,
+    .summary {
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 250, 241, 0.84);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar {
+      min-height: 76px;
+      border-radius: 22px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 950;
+      font-size: 24px;
+      background:
+        linear-gradient(135deg, rgba(255, 79, 154, 0.95), rgba(70, 103, 255, 0.95)),
+        #4667ff;
+      box-shadow: 0 10px 24px rgba(70, 103, 255, 0.28);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .icon-button,
+    .restart,
+    .next {
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--ink);
+      font-weight: 900;
+      transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+    }
+
+    .icon-button {
+      width: 44px;
+      display: grid;
+      place-items: center;
+      background: white;
+      border: 2px solid var(--line);
+      box-shadow: 0 8px 16px rgba(23, 32, 51, 0.1);
+    }
+
+    .restart {
+      padding: 0 14px;
+      background: var(--yellow);
+      border: 2px solid rgba(23, 32, 51, 0.14);
+      box-shadow: 0 8px 16px rgba(255, 122, 89, 0.18);
+    }
+
+    .icon-button:hover,
+    .restart:hover,
+    .next:hover,
+    .answer:hover {
+      transform: translateY(-2px);
+    }
+
+    .icon-button:active,
+    .restart:active,
+    .next:active,
+    .answer:active {
+      transform: translateY(1px);
+    }
+
+    .game {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: clamp(18px, 4vw, 42px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      align-content: center;
+      gap: clamp(18px, 4vw, 34px);
+    }
+
+    .math-scene {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.46;
+      overflow: hidden;
+    }
+
+    .glyph {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      color: white;
+      font-size: 28px;
+      font-weight: 950;
+      transform: rotate(var(--turn));
+      background: var(--tone);
+      box-shadow: 0 14px 28px rgba(23, 32, 51, 0.18);
+      animation: floaty var(--speed) ease-in-out infinite alternate;
+    }
+
+    .glyph:nth-child(1) { left: 4%; top: 12%; --turn: -10deg; --tone: #ff4f9a; --speed: 3.5s; }
+    .glyph:nth-child(2) { right: 6%; top: 20%; --turn: 12deg; --tone: #12aee9; --speed: 4.1s; }
+    .glyph:nth-child(3) { left: 12%; bottom: 9%; --turn: 9deg; --tone: #55c96b; --speed: 3.8s; }
+    .glyph:nth-child(4) { right: 18%; bottom: 8%; --turn: -8deg; --tone: #ff7a59; --speed: 4.4s; }
+
+    @keyframes floaty {
+      from { translate: 0 0; }
+      to { translate: 0 -18px; }
+    }
+
+    .question-area,
+    .scoreboard {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      min-height: 34px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      color: white;
+      background: var(--blue);
+      font-size: 13px;
+      font-weight: 950;
+      box-shadow: 0 8px 18px rgba(70, 103, 255, 0.26);
+    }
+
+    .pill.practice {
+      background: var(--pink);
+    }
+
+    .progress-wrap {
+      width: min(360px, 100%);
+      height: 16px;
+      padding: 3px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+    }
+
+    .progress {
+      width: 0%;
+      height: 100%;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--green), var(--cyan), var(--yellow));
+      transition: width 300ms ease;
+    }
+
+    .question {
+      margin: 0 0 22px;
+      font-size: clamp(26px, 5vw, 50px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .task-text {
+      display: inline-block;
+      padding: 10px 14px 12px;
+      border-radius: 12px;
+      background: white;
+      border: 2px solid rgba(23, 32, 51, 0.12);
+      box-shadow: 0 12px 28px rgba(23, 32, 51, 0.12);
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .answer {
+      min-height: 76px;
+      padding: 12px 14px;
+      border: 2px solid rgba(23, 32, 51, 0.16);
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--ink);
+      background: white;
+      font-size: clamp(18px, 2.2vw, 27px);
+      font-weight: 950;
+      box-shadow: 0 12px 26px rgba(23, 32, 51, 0.12);
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+      word-break: break-word;
+    }
+
+    .answer.correct {
+      background: #ceffd8;
+      border-color: #20a642;
+      box-shadow: 0 14px 28px rgba(32, 166, 66, 0.2);
+    }
+
+    .answer.wrong {
+      background: #ffe0ea;
+      border-color: #e92f73;
+      box-shadow: 0 14px 28px rgba(233, 47, 115, 0.18);
+    }
+
+    .answer:disabled {
+      cursor: default;
+    }
+
+    .feedback {
+      min-height: 132px;
+      margin-top: 18px;
+      padding: 16px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 24px rgba(23, 32, 51, 0.1);
+    }
+
+    .feedback h2 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 2.6vw, 28px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .feedback p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 750;
+      line-height: 1.42;
+    }
+
+    .feedback.good h2 {
+      color: #148335;
+    }
+
+    .feedback.bad h2 {
+      color: #c51d5f;
+    }
+
+    .next {
+      width: 100%;
+      margin-top: 14px;
+      padding: 0 18px;
+      color: white;
+      background: linear-gradient(135deg, var(--blue), var(--pink));
+      box-shadow: 0 12px 24px rgba(70, 103, 255, 0.28);
+    }
+
+    .next:disabled {
+      opacity: 0.42;
+      cursor: default;
+      transform: none;
+    }
+
+    .scoreboard {
+      display: grid;
+      gap: 14px;
+      align-self: stretch;
+      align-content: center;
+    }
+
+    .stat {
+      min-height: 112px;
+      padding: 17px;
+      border: 2px solid rgba(23, 32, 51, 0.14);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 12px 24px rgba(23, 32, 51, 0.1);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .stat-value {
+      margin-top: 8px;
+      font-size: 40px;
+      line-height: 1;
+      font-weight: 950;
+    }
+
+    .formula-strip {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      border-radius: 14px;
+      color: white;
+      background: linear-gradient(135deg, #172033, #2850c8);
+      font-size: 22px;
+      font-weight: 950;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(23, 32, 51, 0.22);
+    }
+
+    .summary {
+      display: none;
+      border-radius: 22px;
+      padding: 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .summary.show {
+      display: flex;
+    }
+
+    .summary strong {
+      font-size: 20px;
+    }
+
+    .summary span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-weight: 750;
+    }
+
+    .burst {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 12px;
+      height: 18px;
+      border-radius: 3px;
+      background: var(--confetti-color);
+      left: var(--x);
+      top: -26px;
+      animation: fall var(--duration) ease-in forwards;
+      transform: rotate(var(--rotate));
+    }
+
+    @keyframes fall {
+      0% { translate: 0 0; opacity: 1; }
+      100% { translate: var(--drift) 112vh; opacity: 0.1; }
+    }
+
+    @media (max-width: 860px) {
+      .page {
+        width: min(100% - 20px, 680px);
+        padding-top: 10px;
+      }
+
+      .topbar,
+      .summary.show {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .controls {
+        justify-content: stretch;
+      }
+
+      .restart {
+        flex: 1;
+      }
+
+      .game {
+        grid-template-columns: 1fr;
+      }
+
+      .scoreboard {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .stat {
+        min-height: 92px;
+        padding: 13px;
+      }
+
+      .stat-value {
+        font-size: 30px;
+      }
+
+      .formula-strip {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .answers {
+        grid-template-columns: 1fr;
+      }
+
+      .question {
+        font-size: 29px;
+      }
+
+      .answer {
+        min-height: 64px;
+      }
+
+      .scoreboard {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        min-height: 82px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">×</div>
+        <div>
+          <h1>Множення одночленів</h1>
+          <p class="subtitle">12 яскравих запитань з миттєвим фідбеком</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="icon-button" id="soundButton" type="button" aria-label="Увімкнути або вимкнути звук" title="Звук">🔊</button>
+        <button class="restart" id="restartButton" type="button">Спочатку</button>
+      </div>
+    </header>
+
+    <main class="game" aria-live="polite">
+      <div class="math-scene" aria-hidden="true">
+        <div class="glyph">3x</div>
+        <div class="glyph">a²</div>
+        <div class="glyph">5mn</div>
+        <div class="glyph">y³</div>
+      </div>
+
+      <section class="question-area">
+        <div class="pill-row">
+          <span class="pill" id="questionKind">Основне</span>
+          <span class="pill" id="questionCount">1 / 12</span>
+          <div class="progress-wrap" aria-label="Прогрес">
+            <div class="progress" id="progressBar"></div>
+          </div>
+        </div>
+
+        <h2 class="question">
+          <span class="task-text" id="questionText"></span>
+        </h2>
+
+        <div class="answers" id="answers"></div>
+
+        <section class="feedback" id="feedback">
+          <h2>Обери відповідь</h2>
+          <p>Помнож коефіцієнти, а показники степенів однакових букв додай.</p>
+        </section>
+
+        <button class="next" id="nextButton" type="button" disabled>Далі</button>
+      </section>
+
+      <aside class="scoreboard" aria-label="Результати">
+        <div class="stat">
+          <div class="stat-label">Правильно</div>
+          <div class="stat-value" id="correctStat">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Спроб</div>
+          <div class="stat-value" id="attemptStat">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Серія</div>
+          <div class="stat-value" id="streakStat">0</div>
+        </div>
+        <div class="formula-strip">a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup></div>
+      </aside>
+    </main>
+
+    <footer class="summary" id="summary">
+      <div>
+        <strong id="summaryTitle">Фініш!</strong>
+        <span id="summaryText"></span>
+      </div>
+      <button class="restart" id="footerRestartButton" type="button">Зіграти ще</button>
+    </footer>
+  </div>
+
+  <div class="burst" id="burst" aria-hidden="true"></div>
+
+  <script>
+    const baseQuestions = [
+      {
+        text: "2x · 3x = ?",
+        options: ["6x²", "5x²", "6x", "5x"],
+        answer: "6x²",
+        explanation: "Коефіцієнти 2 і 3 множимо: 6. Однакові букви x і x дають x².",
+        practice: {
+          text: "4a · 2a = ?",
+          options: ["8a²", "6a²", "8a", "6a"],
+          answer: "8a²",
+          explanation: "4 · 2 = 8, а a · a = a²."
+        }
+      },
+      {
+        text: "5a · 4b = ?",
+        options: ["20ab", "9ab", "20a²b", "10ab"],
+        answer: "20ab",
+        explanation: "Коефіцієнти множимо: 5 · 4 = 20. Букви різні, тому записуємо ab.",
+        practice: {
+          text: "3m · 6n = ?",
+          options: ["18mn", "9mn", "18m²n", "18m+n"],
+          answer: "18mn",
+          explanation: "3 · 6 = 18, а різні букви m і n записуємо поруч."
+        }
+      },
+      {
+        text: "3x² · 2x³ = ?",
+        options: ["6x⁵", "5x⁶", "6x⁶", "5x⁵"],
+        answer: "6x⁵",
+        explanation: "3 · 2 = 6. Для x додаємо показники: 2 + 3 = 5.",
+        practice: {
+          text: "2y³ · 5y² = ?",
+          options: ["10y⁵", "7y⁶", "10y⁶", "7y⁵"],
+          answer: "10y⁵",
+          explanation: "2 · 5 = 10, а y³ · y² = y⁵."
+        }
+      },
+      {
+        text: "7m · m² = ?",
+        options: ["7m³", "7m²", "8m²", "7m"],
+        answer: "7m³",
+        explanation: "m без показника означає m¹. Додаємо 1 + 2 = 3.",
+        practice: {
+          text: "6p · p⁴ = ?",
+          options: ["6p⁵", "6p⁴", "7p⁴", "6p"],
+          answer: "6p⁵",
+          explanation: "p = p¹, тому p¹ · p⁴ = p⁵."
+        }
+      },
+      {
+        text: "(-2x) · 5x = ?",
+        options: ["-10x²", "10x²", "-7x²", "-10x"],
+        answer: "-10x²",
+        explanation: "Від'ємне число на додатне дає від'ємний результат: -2 · 5 = -10. x · x = x².",
+        practice: {
+          text: "(-3a) · 4a = ?",
+          options: ["-12a²", "12a²", "-7a²", "-12a"],
+          answer: "-12a²",
+          explanation: "-3 · 4 = -12, а a · a = a²."
+        }
+      },
+      {
+        text: "(-3a²) · (-4a) = ?",
+        options: ["12a³", "-12a³", "7a³", "12a²"],
+        answer: "12a³",
+        explanation: "Два від'ємні множники дають додатний результат. 3 · 4 = 12, 2 + 1 = 3.",
+        practice: {
+          text: "(-2b³) · (-6b) = ?",
+          options: ["12b⁴", "-12b⁴", "8b⁴", "12b³"],
+          answer: "12b⁴",
+          explanation: "Мінус на мінус дає плюс, а b³ · b = b⁴."
+        }
+      },
+      {
+        text: "2ab · 3a²b = ?",
+        options: ["6a³b²", "6a²b²", "5a³b", "6a³b"],
+        answer: "6a³b²",
+        explanation: "2 · 3 = 6. Для a: 1 + 2 = 3. Для b: 1 + 1 = 2.",
+        practice: {
+          text: "4xy · 2x²y = ?",
+          options: ["8x³y²", "8x²y²", "6x³y", "8x³y"],
+          answer: "8x³y²",
+          explanation: "4 · 2 = 8, x¹ · x² = x³, y · y = y²."
+        }
+      },
+      {
+        text: "6x³y · 2xy² = ?",
+        options: ["12x⁴y³", "8x⁴y³", "12x³y²", "12x⁵y³"],
+        answer: "12x⁴y³",
+        explanation: "6 · 2 = 12. x має показники 3 і 1, отже x⁴. y має 1 і 2, отже y³.",
+        practice: {
+          text: "5m²n · 3mn³ = ?",
+          options: ["15m³n⁴", "8m³n⁴", "15m²n³", "15m⁴n⁴"],
+          answer: "15m³n⁴",
+          explanation: "5 · 3 = 15, m² · m = m³, n · n³ = n⁴."
+        }
+      },
+      {
+        text: "0,5x · 8x² = ?",
+        options: ["4x³", "8,5x³", "4x²", "40x³"],
+        answer: "4x³",
+        explanation: "0,5 · 8 = 4. Для x додаємо показники: 1 + 2 = 3.",
+        practice: {
+          text: "0,25a · 12a³ = ?",
+          options: ["3a⁴", "12,25a⁴", "3a³", "30a⁴"],
+          answer: "3a⁴",
+          explanation: "0,25 · 12 = 3, а a · a³ = a⁴."
+        }
+      },
+      {
+        text: "10p²q · 0,3pq = ?",
+        options: ["3p³q²", "10,3p³q²", "3p²q", "30p³q²"],
+        answer: "3p³q²",
+        explanation: "10 · 0,3 = 3. p² · p = p³, q · q = q².",
+        practice: {
+          text: "20xy² · 0,2x²y = ?",
+          options: ["4x³y³", "20,2x³y³", "4x²y²", "40x³y³"],
+          answer: "4x³y³",
+          explanation: "20 · 0,2 = 4, x · x² = x³, y² · y = y³."
+        }
+      },
+      {
+        text: "4r² · (-3rs) = ?",
+        options: ["-12r³s", "12r³s", "-7r³s", "-12r²s"],
+        answer: "-12r³s",
+        explanation: "4 · (-3) = -12. r² · r = r³, а s просто дописуємо.",
+        practice: {
+          text: "5c² · (-2cd) = ?",
+          options: ["-10c³d", "10c³d", "-7c³d", "-10c²d"],
+          answer: "-10c³d",
+          explanation: "5 · (-2) = -10, c² · c = c³, d лишається."
+        }
+      },
+      {
+        text: "(-a²b) · 9ab³ = ?",
+        options: ["-9a³b⁴", "9a³b⁴", "-9a²b³", "-10a³b⁴"],
+        answer: "-9a³b⁴",
+        explanation: "Коефіцієнт першого одночлена дорівнює -1. -1 · 9 = -9. a² · a = a³, b · b³ = b⁴.",
+        practice: {
+          text: "(-x³y) · 7xy² = ?",
+          options: ["-7x⁴y³", "7x⁴y³", "-7x³y²", "-8x⁴y³"],
+          answer: "-7x⁴y³",
+          explanation: "-1 · 7 = -7, x³ · x = x⁴, y · y² = y³."
+        }
+      }
+    ];
+
+    const state = {
+      index: 0,
+      correct: 0,
+      attempts: 0,
+      streak: 0,
+      sound: true,
+      locked: false,
+      pendingPractice: null,
+      current: null,
+      isPractice: false,
+      answeredMain: new Set()
+    };
+
+    const questionText = document.getElementById("questionText");
+    const answers = document.getElementById("answers");
+    const feedback = document.getElementById("feedback");
+    const nextButton = document.getElementById("nextButton");
+    const questionKind = document.getElementById("questionKind");
+    const questionCount = document.getElementById("questionCount");
+    const progressBar = document.getElementById("progressBar");
+    const correctStat = document.getElementById("correctStat");
+    const attemptStat = document.getElementById("attemptStat");
+    const streakStat = document.getElementById("streakStat");
+    const summary = document.getElementById("summary");
+    const summaryTitle = document.getElementById("summaryTitle");
+    const summaryText = document.getElementById("summaryText");
+    const soundButton = document.getElementById("soundButton");
+    const restartButton = document.getElementById("restartButton");
+    const footerRestartButton = document.getElementById("footerRestartButton");
+    const burst = document.getElementById("burst");
+
+    let audioContext;
+
+    function ensureAudio() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioContext.state === "suspended") {
+        audioContext.resume();
+      }
+      return audioContext;
+    }
+
+    function playTone(frequency, start, duration, type, gainLevel) {
+      const context = ensureAudio();
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, context.currentTime + start);
+      gain.gain.setValueAtTime(0.0001, context.currentTime + start);
+      gain.gain.exponentialRampToValueAtTime(gainLevel, context.currentTime + start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + start + duration);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(context.currentTime + start);
+      oscillator.stop(context.currentTime + start + duration + 0.02);
+    }
+
+    function playApplause() {
+      if (!state.sound) return;
+      const context = ensureAudio();
+      [0, 0.07, 0.13, 0.22, 0.29, 0.36].forEach((start, index) => {
+        const bufferSize = Math.floor(context.sampleRate * 0.08);
+        const buffer = context.createBuffer(1, bufferSize, context.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        }
+        const source = context.createBufferSource();
+        const filter = context.createBiquadFilter();
+        const gain = context.createGain();
+        source.buffer = buffer;
+        filter.type = "bandpass";
+        filter.frequency.value = 900 + index * 140;
+        gain.gain.setValueAtTime(0.0001, context.currentTime + start);
+        gain.gain.exponentialRampToValueAtTime(0.22, context.currentTime + start + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + start + 0.08);
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(context.destination);
+        source.start(context.currentTime + start);
+      });
+      playTone(660, 0.02, 0.14, "triangle", 0.08);
+      playTone(880, 0.16, 0.16, "triangle", 0.08);
+      playTone(1100, 0.31, 0.18, "triangle", 0.07);
+    }
+
+    function playOops() {
+      if (!state.sound) return;
+      playTone(220, 0, 0.16, "sawtooth", 0.06);
+      playTone(165, 0.13, 0.2, "sawtooth", 0.05);
+    }
+
+    function shuffle(items) {
+      return [...items].sort(() => Math.random() - 0.5);
+    }
+
+    function renderQuestion(question, isPractice) {
+      state.current = question;
+      state.isPractice = isPractice;
+      state.locked = false;
+      nextButton.disabled = true;
+      summary.classList.remove("show");
+
+      questionKind.textContent = isPractice ? "Тренування" : "Основне";
+      questionKind.classList.toggle("practice", isPractice);
+      questionCount.textContent = `${Math.min(state.index + 1, baseQuestions.length)} / ${baseQuestions.length}`;
+      progressBar.style.width = `${(state.index / baseQuestions.length) * 100}%`;
+      questionText.textContent = question.text;
+
+      feedback.className = "feedback";
+      feedback.innerHTML = `
+        <h2>${isPractice ? "Схожий приклад" : "Обери відповідь"}</h2>
+        <p>${isPractice ? "Це тренування після помилки. Розв'яжи тим самим способом." : "Помнож коефіцієнти, а показники степенів однакових букв додай."}</p>
+      `;
+
+      answers.innerHTML = "";
+      shuffle(question.options).forEach((option) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.textContent = option;
+        button.addEventListener("click", () => checkAnswer(button, option));
+        answers.appendChild(button);
+      });
+
+      updateStats();
+    }
+
+    function checkAnswer(button, option) {
+      if (state.locked) return;
+      state.locked = true;
+      state.attempts += 1;
+
+      const allButtons = [...answers.querySelectorAll("button")];
+      const correctButton = allButtons.find((item) => item.textContent === state.current.answer);
+      allButtons.forEach((item) => {
+        item.disabled = true;
+        if (item === correctButton) item.classList.add("correct");
+      });
+
+      if (option === state.current.answer) {
+        state.correct += 1;
+        state.streak += 1;
+        playApplause();
+        makeConfetti();
+        feedback.className = "feedback good";
+        feedback.innerHTML = `
+          <h2>Правильно! Овації!</h2>
+          <p>${state.current.explanation}</p>
+        `;
+      } else {
+        state.streak = 0;
+        button.classList.add("wrong");
+        playOops();
+        if (!state.isPractice) {
+          state.pendingPractice = state.current.practice;
+        }
+        feedback.className = "feedback bad";
+        feedback.innerHTML = `
+          <h2>Ще не зовсім</h2>
+          <p>${state.current.explanation} Правильна відповідь: ${state.current.answer}.</p>
+        `;
+      }
+
+      if (!state.isPractice) {
+        state.answeredMain.add(state.index);
+      }
+
+      nextButton.disabled = false;
+      nextButton.textContent = state.pendingPractice && !state.isPractice ? "Схожий приклад" : "Далі";
+      updateStats();
+    }
+
+    function nextQuestion() {
+      if (state.pendingPractice && !state.isPractice) {
+        const practice = state.pendingPractice;
+        state.pendingPractice = null;
+        renderQuestion(practice, true);
+        return;
+      }
+
+      if (!state.isPractice || state.answeredMain.has(state.index)) {
+        state.index += 1;
+      }
+
+      if (state.index >= baseQuestions.length) {
+        finishQuiz();
+        return;
+      }
+
+      renderQuestion(baseQuestions[state.index], false);
+    }
+
+    function finishQuiz() {
+      state.current = null;
+      state.locked = true;
+      questionKind.textContent = "Готово";
+      questionKind.classList.remove("practice");
+      questionCount.textContent = "12 / 12";
+      progressBar.style.width = "100%";
+      questionText.textContent = "Вікторину завершено";
+      answers.innerHTML = "";
+      nextButton.disabled = true;
+      nextButton.textContent = "Далі";
+
+      const percent = Math.round((state.correct / state.attempts || 0) * 100);
+      feedback.className = "feedback good";
+      feedback.innerHTML = `
+        <h2>Результат: ${state.correct} з ${state.attempts}</h2>
+        <p>Точність ${percent}%. Найголовніше правило: множимо коефіцієнти, а показники однакових букв додаємо.</p>
+      `;
+      summary.classList.add("show");
+      summaryTitle.textContent = percent >= 80 ? "Супер результат!" : "Гарне тренування!";
+      summaryText.textContent = `Основних запитань було 12. Усі тренувальні приклади допомагали закріпити помилки.`;
+      playApplause();
+      makeConfetti(54);
+      updateStats();
+    }
+
+    function updateStats() {
+      correctStat.textContent = state.correct;
+      attemptStat.textContent = state.attempts;
+      streakStat.textContent = state.streak;
+    }
+
+    function makeConfetti(count = 34) {
+      const colors = ["#ff4f9a", "#12c2e9", "#55d66b", "#ffd447", "#ff7a59", "#4667ff"];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.setProperty("--x", `${Math.random() * 100}%`);
+        piece.style.setProperty("--drift", `${Math.random() * 180 - 90}px`);
+        piece.style.setProperty("--rotate", `${Math.random() * 360}deg`);
+        piece.style.setProperty("--duration", `${1.5 + Math.random() * 1.2}s`);
+        piece.style.setProperty("--confetti-color", colors[Math.floor(Math.random() * colors.length)]);
+        burst.appendChild(piece);
+        setTimeout(() => piece.remove(), 2800);
+      }
+    }
+
+    function restartQuiz() {
+      state.index = 0;
+      state.correct = 0;
+      state.attempts = 0;
+      state.streak = 0;
+      state.locked = false;
+      state.pendingPractice = null;
+      state.current = null;
+      state.isPractice = false;
+      state.answeredMain = new Set();
+      nextButton.textContent = "Далі";
+      renderQuestion(baseQuestions[0], false);
+    }
+
+    soundButton.addEventListener("click", () => {
+      state.sound = !state.sound;
+      soundButton.textContent = state.sound ? "🔊" : "🔇";
+      soundButton.setAttribute("aria-label", state.sound ? "Вимкнути звук" : "Увімкнути звук");
+      if (state.sound) {
+        playTone(740, 0, 0.12, "triangle", 0.06);
+      }
+    });
+
+    nextButton.addEventListener("click", nextQuestion);
+    restartButton.addEventListener("click", restartQuiz);
+    footerRestartButton.addEventListener("click", restartQuiz);
+
+    renderQuestion(baseQuestions[0], false);
+  </script>
+</body>
+</html>
