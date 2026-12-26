@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Різдвяні многокутники</title>
+<meta name="claude:search" content="Різдвяне домашнє завдання з геометрії для 9 класу про правильні многокутники. Учень розв'язує 12 задач про кути, периметр і радіуси вписаного та описаного кіл, запалює іграшки на ялинці й копіює результат для вчителя. Зелена ялинка на червоному тлі; тест, вікторина, тренажер.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:light;--red:#b5142c;--dark:#7d0a1c;--ink:#33070f;--snow:#fffaf3;--gold:#ffcb3d;--fir:#0f5a3c;--ok:#12623f;--bad:#a80f26}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(33px,5vw,52px)}h2{font-size:clamp(24px,3vw,31px)}
+p{margin:0 0 14px}
+main{max-width:1200px;margin:auto;padding:clamp(20px,4vw,44px) max(16px,4vw) 0;display:grid;gap:24px 48px;align-items:start}
+header{color:#fff}header p{margin:12px 0 0;max-width:56ch}
+#tree{display:block;width:100%;max-width:500px;margin:auto;overflow:visible}
+#tree g[role=button]{cursor:pointer;outline:none}
+#tree text{font:900 19px Nunito,sans-serif;text-anchor:middle;pointer-events:none}
+#tree .now .ring,#tree g[role=button]:focus-visible .ring{stroke:#fff;stroke-width:4}
+@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}header{grid-column:1/-1}#side{position:sticky;top:16px}#tree{max-height:78vh}}
+#card{background:var(--snow);border-radius:26px;padding:clamp(18px,3vw,34px);box-shadow:0 9px 0 var(--dark);scroll-margin-top:12px}
+.meta{font-weight:700;color:#7a4a50;margin:0 0 6px}
+#card h2{margin-bottom:14px}
+.fig{display:block;width:100%;max-width:290px;margin:4px auto 16px}
+.fig text{font:900 18px Nunito,sans-serif;text-anchor:middle;fill:var(--ink)}
+.f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#f8e6dc}
+.f label{flex:1 1 210px;font-weight:700}
+.f.good{background:#d8efdc}.f.wrong{background:#ffd3d3}.f em{flex-basis:100%;font-style:normal;font-weight:700}
+input,select{font:700 18px Nunito,sans-serif;height:48px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:0 12px}
+.f input{width:104px;text-align:center}.f select{width:130px}
+.f:disabled,input:disabled,select:disabled{opacity:1;color:var(--ink)}
+button{font:900 17px Nunito,sans-serif;min-height:50px;padding:10px 24px;border:0;border-radius:14px;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:hover:enabled{background:var(--dark)}
+button.lite{background:none;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}button.lite:hover{background:#f8e6dc}
+:focus-visible{outline:4px solid #1768c4;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.cook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cook button{background:#f8e6dc;color:var(--ink);padding:8px 4px;font:700 14px/1.2 Nunito,sans-serif;border:3px solid transparent;overflow-wrap:break-word;hyphens:auto}
+.cook button:hover:enabled{background:#f3d6c6}.cook button[aria-pressed=true]{border-color:var(--red);background:#fff}
+.cook svg{display:block;width:100%;max-width:96px;margin:0 auto 4px}
+@media(max-width:380px){.cook{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.msg{margin-top:16px;padding:14px 18px;border-radius:14px;background:#ffe3a1}.msg.ok{background:#d8efdc}.msg.no{background:#ffd3d3}
+.msg p:last-child{margin:0}
+details{margin-top:20px;border-top:2px dashed #dcb9aa;padding-top:14px}summary{cursor:pointer;font-weight:900;min-height:32px}
+details ul{padding-left:20px;margin:8px 0 0}
+.score{font:400 clamp(54px,9vw,84px)/1 "Yeseva One",Georgia,serif;color:var(--red);margin:4px 0 10px}
+.who{display:grid;gap:12px;margin:0 0 14px}.who label{font-weight:700}.who input,textarea{display:block;width:100%;margin-top:4px}
+textarea{font:600 16px/1.45 Nunito,sans-serif;border:2px solid var(--ink);border-radius:12px;padding:12px;height:310px;background:#fff;color:var(--ink);resize:vertical}
+#land{display:block;width:100%;height:clamp(60px,10vw,130px);margin-top:28px}
+</style></head><body>
+<main>
+<header><h1>Запали різдвяну ялинку</h1><p>Домашнє завдання з геометрії, 9 клас: правильні многокутники. Розв’яжи 12 задач, і на ялинці засяють усі іграшки. На кожну задачу є дві спроби: з першої 1 бал, з другої пів бала.</p></header>
+<div id="side"></div>
+<section id="card" aria-live="polite"></section>
+</main>
+<svg id="land" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path fill="#f3cfc8" d="M0 60C200 0 380 20 600 60S1000 90 1200 20V130H0Z"/><path fill="#fffaf3" d="M0 100C260 40 420 60 660 95S1040 110 1200 70V130H0Z"/></svg>
+<script>
+{
+const $=s=>document.querySelector(s),KEY='rizdvo-mnohokutnyky-1';
+const D='#33070f',G='#ffcb3d',R='#b5142c',F='#0f5a3c';
+/* ---- рисунки ---- */
+const pt=(r,d,x=150,y=150)=>[x+r*Math.cos(d*Math.PI/180),y+r*Math.sin(d*Math.PI/180)];
+const vs=(n,r=112,x=150,y=150)=>Array.from({length:n},(_,i)=>pt(r,90+180/n+360/n*i,x,y));
+const s=p=>p.map(q=>q.map(c=>c.toFixed(1)).join()).join(' ');
+const pg=(p,fill=G,w=4)=>`<polygon points="${s(p)}" fill="${fill}" stroke="${D}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const ln=(a,b,c=D,w=4,o='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${o}/>`;
+const ci=(p,r,fill,o='')=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${fill}" ${o}/>`;
+const tx=(x,y,t)=>`<text x="${x}" y="${y}" dy="6">${t}</text>`;
+const wd=(p,a,b,r,c=R)=>{const u=q=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]);return[p[0]+(q[0]-p[0])/d*r,p[1]+(q[1]-p[1])/d*r]},A=u(a),B=u(b),z=(A[0]-p[0])*(B[1]-p[1])-(A[1]-p[1])*(B[0]-p[0]);return`<path d="M${p}L${A}A${r} ${r} 0 0 ${z>0?1:0} ${B}Z" fill="${c}"/>`};
+const fig=(b,l)=>`<svg class="fig" viewBox="0 0 300 300" role="img" aria-label="${l}">${b}</svg>`;
+const O=[150,150],loop=`<path d="M150 40V30" stroke="${D}" stroke-width="4"/><circle cx="150" cy="19" r="10" fill="none" stroke="${D}" stroke-width="4"/>`;
+const sq=[[60,60],[240,60],[240,240],[60,240]];
+const toy=()=>{const v=vs(15);return loop+pg(v)+wd(v[14],v[0],v[13],36)};
+const hex=()=>{const v=vs(6),q=[[(v[5][0]+v[0][0])/2,v[0][1]]][0];const L=['A','B','C','D','E','F'];
+  // v[5], v[0] — нижня сторона: C і D
+  const nm=[['C',0],['B',1],['A',2],['F',3],['E',4],['D',5]];
+  return pg(v,'#d9eefb')+ln(O,v[0])+ln(O,v[5])+ln(O,q,R)+`<path d="M${q[0]} ${q[1]-15}h15v15" fill="none" stroke="${D}" stroke-width="3"/>`+ci(O,6,D)+nm.map(([l,i])=>{const p=pt(134,90+30+60*i);return tx(p[0],p[1],l)}).join('')+tx(150,128,'O')+tx(q[0],q[1]+20,'K')};
+const wreath=n=>{const v=vs(n);return pg(v,'none',16).replace(D,F)+wd(O,v[0],v[n-1],46)+ln(O,v[0])+ln(O,v[n-1])+ci(O,5,D)+v.map(p=>ci(p,11,G,`stroke="${D}" stroke-width="3"`)).join('')};
+const flake=()=>{const v=vs(8);return pg(v,'#d9eefb')+wd(O,v[0],v[7],46,G)+v.map(p=>ln(O,p)).join('')+tx(150,224,'45°')};
+const outer=()=>{const v=vs(12),p=v[11],e=[p[0]+84,p[1]];return pg(v)+wd(p,e,v[10],52)+ln(p,e,D,4,'stroke-dasharray="3 9"')+tx(p[0]+76,p[1]-22,'30°')};
+const inner=()=>{const v=vs(10);return pg(v)+wd(v[9],v[0],v[8],36)+tx(v[9][0]-14,v[9][1]-52,'144°')};
+const lights=()=>{const v=vs(6),c=[R,'#fffaf3',F];return pg(v,'#e9a867')+v.map((p,i)=>{const q=v[(i+1)%6];return[0,1,2,3].map(k=>ci([p[0]+(q[0]-p[0])*k/4,p[1]+(q[1]-p[1])*k/4],8,c[(i+k)%3],`stroke="${D}" stroke-width="2.5"`)).join('')}).join('')+tx(150,222,'7 см')};
+const box=t=>pg(sq,'#f2a0a0')+ci(O,90,G,`stroke="${D}" stroke-width="4"`)+ln(O,[240,150],R)+ci(O,5,D)+tx(195,134,t);
+const dish=(k)=>ci(O,128,'#d9eefb',`stroke="${D}" stroke-width="4"`)+pg(sq,G)+(k=='d'?ln(sq[3],sq[1],R)+tx(136,134,'d'):ln(O,[240,60],R)+ci(O,5,D)+tx(180,102,'R')+tx(150,220,'8√2 см'));
+/* ---- задачі: f = [підпис, відповідь, одиниця або список варіантів] ---- */
+const seg=['OC','OK','CD','O','K','∠COD','∠OCD','∠COK'];
+const cook=[['рівносторонній трикутник',vs(3,54,60,66),1],['ромб',[[60,6],[96,60],[60,114],[24,60]],0],['квадрат',[[20,20],[100,20],[100,100],[20,100]],1],['прямокутник',[[8,32],[112,32],[112,88],[8,88]],0],['правильний шестикутник',vs(6,52,60,60),1],['рівнобедрений трикутник',[[60,6],[90,112],[30,112]],0]];
+const T=[
+{h:'Печиво на бляшці',q:'Бабуся спекла імбирне печиво різної форми. Вибери всі печива, які є правильними многокутниками.',cook:1,
+ hint:'У правильного многокутника рівні і всі сторони, і всі кути. Одного з цього мало.',
+ sol:'Правильні: рівносторонній трикутник, квадрат і правильний шестикутник. У ромба рівні лише сторони, у прямокутника лише кути, а в рівнобедреного трикутника основа не дорівнює бічній стороні.'},
+{h:'Скляні іграшки',q:'Майстер робить ялинкові іграшки у формі правильних многокутників. Обчисли кут правильного n-кутника.',fig:()=>fig(toy(),'Іграшка у формі правильного 15-кутника з позначеним кутом'),
+ f:[['а) n = 15',156,'°'],['б) n = 20',162,'°']],hint:'Кут правильного n-кутника: (n − 2) : n · 180°.',
+ sol:'а) 13 : 15 · 180° = 156°. б) 18 : 20 · 180° = 162°.'},
+{h:'Крижинка',q:'Крижинка має форму правильного шестикутника ABCDEF з центром O, а OK ⟂ CD. Знайди на рисунку названі елементи.',fig:()=>fig(hex(),'Правильний шестикутник ABCDEF, центр O, відрізки OC, OD та OK, перпендикулярний до CD'),
+ f:[['Радіус описаного кола','OC',seg],['Радіус вписаного кола','OK',seg],['Центр шестикутника','O',seg],['Центральний кут','∠COD',seg]],hint:'Описане коло проходить через вершини, а вписане дотикається до сторін. Сторони центрального кута проходять через сусідні вершини.',
+ sol:'R = OC, бо C є вершиною. r = OK, бо OK перпендикулярний до сторони. Центр: точка O. Центральний кут: ∠COD.'},
+{h:'Різдвяний вінок',q:'На вінку у вершинах правильного n-кутника стоять свічки. Знайди центральний кут цього n-кутника.',fig:()=>fig(wreath(9),'Вінок із дев’ятьма свічками та позначеним центральним кутом'),
+ f:[['а) свічок 9',40,'°'],['б) свічок 18',20,'°']],hint:'Центральний кут правильного n-кутника: 360° : n.',
+ sol:'а) 360° : 9 = 40°. б) 360° : 18 = 20°.'},
+{h:'Паперова сніжинка',q:'Сніжинку вирізали у формі правильного n-кутника. Скільки в неї сторін, якщо центральний кут дорівнює:',fig:()=>fig(flake(),'Сніжинка з центральним кутом 45 градусів'),
+ f:[['а) 45°',8,''],['б) 24°',15,'']],hint:'Кількість сторін: n = 360° : центральний кут.',
+ sol:'а) 360° : 45° = 8. б) 360° : 24° = 15.'},
+{h:'Ліхтарик колядників',q:'Дно ліхтарика є правильним многокутником. Знайди кут цього многокутника, якщо його зовнішній кут дорівнює:',fig:()=>fig(outer(),'Правильний многокутник із зовнішнім кутом 30 градусів'),
+ f:[['а) 30°',150,'°'],['б) 72°',108,'°']],hint:'Внутрішній і зовнішній кути при одній вершині суміжні, тож їхня сума 180°.',
+ sol:'а) 180° − 30° = 150°. б) 180° − 72° = 108°.'},
+{h:'Загадка Святого Миколая',q:'Миколай сховав подарунок у коробці, дно якої є правильним n-кутником. Скільки сторін має дно, якщо його кут дорівнює:',fig:()=>fig(inner(),'Правильний многокутник із кутом 144 градуси'),
+ f:[['а) 144°',10,''],['б) 160°',18,'']],hint:'Спершу знайди зовнішній кут: 180° мінус кут многокутника. Потім поділи на нього 360°.',
+ sol:'а) 180° − 144° = 36°, 360° : 36° = 10. б) 180° − 160° = 20°, 360° : 20° = 18.'},
+{h:'Гірлянда для пряника',q:'Край пряника у формі правильного n-кутника зі стороною 7 см прикрашають цукровою гірляндою. Яка довжина гірлянди, якщо:',fig:()=>fig(lights(),'Шестикутний пряник із гірляндою, сторона 7 см'),
+ f:[['а) n = 6',42,'см'],['б) n = 12',84,'см']],hint:'Довжина гірлянди дорівнює периметру: P = a · n.',
+ sol:'а) 7 · 6 = 42 см. б) 7 · 12 = 84 см.'},
+{h:'Куля в коробці',q:'У квадратну коробку поклали кулю, що дотикається до всіх її стінок. На вигляді зверху це коло, вписане у квадрат. Знайди його радіус, якщо периметр квадрата:',fig:()=>fig(box('r'),'Коло радіуса r, вписане у квадрат'),
+ f:[['а) 40 см',5,'см'],['б) 56 см',7,'см']],hint:'Сторона квадрата a = P : 4, а радіус вписаного кола r = a : 2.',
+ sol:'а) a = 40 : 4 = 10 см, r = 5 см. б) a = 56 : 4 = 14 см, r = 7 см.'},
+{h:'Стрічка для подарунка',q:'У квадратну кришку подарунка вписано коло радіуса r. Стрічку клеять по краю кришки.',fig:()=>fig(box('r'),'Коло радіуса r, вписане у квадратну кришку'),
+ f:[['а) r = 3 см. Довжина стрічки P',24,'см'],['б) Вирази r через P','P : 8',['P : 2','P : 4','P : 8','P : 16']]],hint:'Сторона квадрата вдвічі більша за радіус вписаного кола: a = 2r.',
+ sol:'а) a = 2 · 3 = 6 см, P = 4 · 6 = 24 см. б) P = 4a = 8r, тому r = P : 8.'},
+{h:'Серветка під кутю',q:'Квадратна серветка лежить на круглій таці так, що всі її вершини на краю таці. Знайди радіус таці, якщо діагональ серветки d дорівнює:',fig:()=>fig(dish('d'),'Квадрат, вписаний у коло, з діагоналлю d'),
+ f:[['а) 10 см',5,'см'],['б) 26 см',13,'см']],hint:'Діагональ квадрата є діаметром описаного кола.',
+ sol:'R = d : 2. а) 10 : 2 = 5 см. б) 26 : 2 = 13 см.'},
+{h:'Вікно з візерунком',q:'Навколо квадратного вікна намальовано морозне коло, що проходить через усі вершини.',fig:()=>fig(dish('a'),'Квадрат зі стороною 8 коренів із 2, вписаний у коло радіуса R'),
+ f:[['а) Радіус кола 9 см. Діагональ вікна',18,'см'],['б) Сторона вікна 8√2 см. Радіус кола',8,'см']],hint:'d = 2R, а радіус описаного кола квадрата R = a : √2.',
+ sol:'а) d = 2 · 9 = 18 см. б) R = 8√2 : √2 = 8 см.'}];
+/* ---- стан ---- */
+// t[i] = {a: відповіді, n: використані спроби, p: бали або null, bad: неправильні поля}
+const fresh=run=>({run,cur:0,name:'',cls:'',t:T.map(()=>({a:[],n:0,p:null,bad:[]}))});
+let S;try{S=JSON.parse(localStorage[KEY])}catch{}
+if(!S||S.t?.length!==T.length)S=fresh(1);
+const save=()=>{try{localStorage[KEY]=JSON.stringify(S)}catch{}};
+const pts=()=>S.t.reduce((a,x)=>a+(x.p||0),0),left=()=>S.t.filter(x=>x.p===null).length;
+const ua=x=>String(x).replace('.',',');
+const num=v=>{v=String(v??'').trim().replace(/\s|°|см|cm/gi,'').replace(',','.');return/^-?\d+(\.\d+)?$/.test(v)?+v:null};
+/* ---- ялинка ---- */
+const XY=[[165,172],[235,172],[200,231],[125,286],[200,292],[275,286],[155,350],[245,350],[85,410],[162,416],[238,416],[315,410]];
+const COL=[G,'#ff6b5e','#8fd3ff','#ffffff','#ffa14a','#ff8fb8'];
+const tree=()=>{const all=!left();
+$('#side').innerHTML=`<svg id="tree" viewBox="0 0 400 510" role="group" aria-label="Ялинка з 12 задачами">
+${[[30,90],[70,210],[48,330],[112,40],[330,60],[366,170],[348,290],[290,28],[382,400],[18,440],[98,140],[300,130]].map((p,i)=>ci(p,3+i%3*1.6,'#fffaf3')).join('')}
+<ellipse cx="200" cy="492" rx="190" ry="20" fill="#fffaf3"/><path d="M178 440h44v50h-44z" fill="#6b3a1c"/><path d="M206 440h16v50h-16z" fill="#4c2710"/>
+<path d="M200 235C235 330 300 400 378 440Q340 462 300 448 250 468 200 452 150 468 100 448 60 462 22 440C100 400 165 330 200 235Z" fill="#0c4a31"/>
+<path d="M200 140C225 220 280 285 334 318Q300 338 266 326 232 342 200 330 168 342 134 326 100 338 66 318C120 285 175 220 200 140Z" fill="#0f5a3c"/>
+<path d="M200 55C215 115 250 170 290 198Q260 216 232 206 200 220 168 206 140 216 110 198C150 170 185 115 200 55Z" fill="#157049"/>
+<g fill="none" stroke="#fffaf3" stroke-width="7" stroke-linecap="round"><path d="M112 198Q140 214 168 205 200 219 232 205 260 214 288 198"/><path d="M69 318Q100 336 134 325 168 340 200 329 232 340 266 325 300 336 331 318"/><path d="M26 441Q60 460 100 447 150 466 200 451 250 466 300 447 340 460 374 441"/></g>
+<polygon points="${s(Array.from({length:10},(_,i)=>pt(i%2?14:34,-90+36*i,200,46)))}" fill="${all?G:'#7d0a1c'}" stroke="${all?'#fff':G}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M44 462h50v34H44z" fill="${G}"/><path d="M64 462h10v34H64z" fill="${R}"/><path d="M312 454h42v42h-42z" fill="#8fd3ff"/><path d="M328 454h10v42h-10z" fill="#fff"/>
+${XY.map((p,i)=>{const x=S.t[i],n=[3,4,5,6,8][i%5],on=x.p>0,r=n==3?30:24,st=x.p===null?'не розв’язано':x.p==1?'1 бал':x.p?'пів бала':'0 балів';
+return`<g role="button" tabindex="0" data-i="${i}" class="${i==S.cur?'now':''}" aria-label="Задача ${i+1}: ${st}">${ci(p,27,'transparent')}<polygon class="ring" points="${s(vs(n,r,p[0],p[1]).map(q=>[q[0],2*p[1]-q[1]]).map(q=>n==3?[q[0],2*p[1]-q[1]-4]:q))}" fill="${on?COL[i%6]:x.p===0?'#8c7f7c':'#083522'}" stroke="${on?D:'#cfe6d8'}" stroke-width="2" stroke-linejoin="round" ${x.p===.5?'fill-opacity=".72"':''}/>${`<text x="${p[0]}" y="${p[1]+7}" fill="${on||x.p===0?'#22040a':'#fff'}">${i+1}</text>`}</g>`}).join('')}</svg>`};
+$('#side').addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g)go(+g.dataset.i)});
+$('#side').addEventListener('keydown',e=>{const g=e.target.closest('[data-i]');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();go(+g.dataset.i)}});
+/* ---- картка задачі ---- */
+const cheat=`<details><summary>Формули уроку</summary><ul><li>Кут правильного n-кутника: (n − 2) : n · 180°</li><li>Зовнішній кут: 360° : n</li><li>Центральний кут: 360° : n</li><li>Периметр: P = a · n</li><li>Квадрат: R = a : √2, r = a : 2</li></ul></details>`;
+const go=(i,scroll=1)=>{S.cur=i;save();draw();if(scroll){const c=$('#card');if(c.getBoundingClientRect().top<0||c.getBoundingClientRect().top>innerHeight*.5)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+const field=(f,k,x)=>{const done=x.p!==null,b=x.bad.includes(k),c=x.n&&!b?'good':b?'wrong':'',lock=done||(x.n&&!b)?'disabled':'';
+return`<div class="f ${c}"><label for="a${k}">${f[0]}</label>${Array.isArray(f[2])?`<select id="a${k}" data-k="${k}" ${lock}><option value="">Вибери</option>${f[2].map(o=>`<option ${x.a[k]===o?'selected':''}>${o}</option>`).join('')}</select>`:`<input id="a${k}" data-k="${k}" inputmode="decimal" autocomplete="off" ${lock}> <span>${f[2]}</span>`}${done&&b?`<em>Правильна відповідь: ${f[1]}${Array.isArray(f[2])||!f[2]?'':f[2]=='°'?'°':' '+f[2]}</em>`:''}</div>`};
+const draw=note=>{tree();const C=$('#card');if(S.cur>=T.length)return result();
+const i=S.cur,t=T[i],x=S.t[i],done=x.p!==null;
+C.innerHTML=`<p class="meta">Задача ${i+1} з 12</p><h2>${t.h}</h2>${t.fig?t.fig():''}<p>${t.q}</p>
+<form id="fm" novalidate>${t.cook?`<div class="cook">${cook.map((c,k)=>`<button type="button" data-c="${k}" aria-pressed="${x.a.includes(k)}" ${done?'disabled':''}><svg viewBox="0 0 120 120" aria-hidden="true">${pg(c[1],'#d98a45',5)}</svg>${c[0]}</button>`).join('')}</div>`:t.f.map((f,k)=>field(f,k,x)).join('')}
+${note?`<div class="msg"><p>${note}</p></div>`:''}
+${!done&&x.n?`<div class="msg"><p><b>Ще не все правильно.</b> Залишилася одна спроба.</p><p>Підказка: ${t.hint}</p></div>`:''}
+${done?`<div class="msg ${x.p?'ok':'no'}"><p><b>${x.p==1?'Правильно з першої спроби! +1 бал':x.p?'Правильно з другої спроби! +0,5 бала':'Цього разу без бала. Розберися з розв’язанням:'}</b></p><p>${t.sol.replace(/ ([:=·−]) /g,'\u00a0$1\u00a0')}</p></div>`:''}
+<div class="row">${done?`<button type="button" id="nx">${left()?'Наступна задача':'Показати результат'}</button>`:'<button>Перевірити</button>'}</div></form>${done?'':cheat}`;
+C.querySelectorAll('input').forEach(e=>e.value=x.a[e.dataset.k]??'');
+C.querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>{x.a[e.dataset.k]=e.value;save()});
+C.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{const k=+e.dataset.c;x.a=x.a.includes(k)?x.a.filter(v=>v!==k):[...x.a,k];e.setAttribute('aria-pressed',x.a.includes(k));save()});
+$('#fm').onsubmit=e=>{e.preventDefault();if(!done)check(t,x)};
+if(done)$('#nx').onclick=()=>{let k=S.t.findIndex((y,j)=>j>i&&y.p===null);if(k<0)k=S.t.findIndex(y=>y.p===null);go(k<0?T.length:k)}};
+const check=(t,x)=>{
+if(t.cook){if(!x.a.length)return draw('Вибери хоча б одне печиво. Спробу не використано.');x.bad=cook.some((c,k)=>!!c[2]!==x.a.includes(k))?[0]:[]}
+else{if(t.f.some((f,k)=>Array.isArray(f[2])?!x.a[k]:num(x.a[k])===null))return draw('Заповни всі поля: у числових має бути лише число. Спробу не використано.');
+x.bad=t.f.flatMap((f,k)=>(Array.isArray(f[2])?x.a[k]===f[1]:num(x.a[k])===f[1])?[]:[k])}
+x.n++;if(!x.bad.length)x.p=x.n==1?1:.5;else if(x.n>1)x.p=0;save();draw();$('#nx')?.focus({preventScroll:true})};
+/* ---- результат ---- */
+const list=v=>S.t.flatMap((x,i)=>x.p===v?[i+1]:[]).join(', ')||'немає';
+const report=()=>`ДЗ «Правильні многокутники», 9 клас\nУчень/учениця: ${S.name||'—'}\nКлас: ${S.cls||'—'}\nОцінка: ${Math.round(pts())} з 12 (набрано балів: ${ua(pts())})\nЗ першої спроби: ${list(1)}\nЗ другої спроби: ${list(.5)}\nНе розв’язано: ${list(0)}\nПроходження № ${S.run}`;
+const result=()=>{const g=Math.round(pts());
+$('#card').innerHTML=`<p class="meta">Домашнє завдання виконано</p><h2>${g>=10?'Ялинка сяє! Веселого Різдва!':g>=7?'Ялинка гарна! Веселого Різдва!':'Веселого Різдва! Повтори формули й спробуй ще раз'}</h2><p class="score">${g} з 12</p><p>Набрано балів: ${ua(pts())}. Натисни номер на ялинці, щоб переглянути розв’язання.</p>
+<div class="who"><label>Прізвище та ім’я<input id="nm" autocomplete="off" maxlength="80"></label><label>Клас<input id="cl" autocomplete="off" maxlength="12"></label></div>
+<label for="rp"><b>Результат для вчителя</b></label><textarea id="rp" readonly></textarea>
+<div class="row"><button id="cp">Скопіювати результат</button><button class="lite" id="re">Пройти ще раз</button></div><p id="st" role="status" style="margin:12px 0 0;font-weight:700"></p>`;
+const rp=$('#rp');rp.value=report();
+for(const[id,k]of[['#nm','name'],['#cl','cls']]){$(id).value=S[k];$(id).oninput=e=>{S[k]=e.target.value;save();rp.value=report()}}
+$('#cp').onclick=async()=>{if(!S.name.trim()){$('#st').textContent='Спершу впиши прізвище та ім’я.';$('#nm').focus();return}
+try{await navigator.clipboard.writeText(rp.value);$('#st').textContent='Скопійовано. Встав текст у повідомлення вчителю.'}catch{rp.focus();rp.select();$('#st').textContent='Текст виділено. Скопіюй його й надішли вчителю.'}};
+$('#re').onclick=()=>{S={...fresh(S.run+1),name:S.name,cls:S.cls};save();go(0)}};
+draw();
+}
+</script></body></html>
