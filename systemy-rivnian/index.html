@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Від умови до моделі</title>
+<meta name="claude:search" content="Інтерактивний тест з алгебри для 9 класу: складання систем рівнянь за умовою задачі та тлумачення результатів. Учень відповідає на 10 завдань, бачить пояснення помилок і копіює звіт із часом на кожне завдання. Вигляд шкільного зошита в клітинку. Math quiz, homework test.">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111a2e);--grid:light-dark(#d9e6f7,#1d2a47);--ink:light-dark(#14295c,#e6edff);--blue:light-dark(#1c46c4,#8fb0ff);--on:light-dark(#fff,#0d1730);--red:light-dark(#c41f30,#ff8f98);--ok:light-dark(#0b6b4f,#74dbb6);--sheet:light-dark(#fff,#16213a);--line:light-dark(#8ea5d3,#53699c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--bg)}
+main{max-width:720px;margin:auto;padding:24px 16px 56px}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:8px 0 16px}h2{font-size:22px;line-height:1.3;margin:0 0 16px;outline:0}
+p{margin:0 0 12px}
+section{background:var(--sheet);border:2px solid var(--ink);border-radius:6px;padding:20px 16px}
+button,input,textarea{font:inherit;color:inherit}
+input,textarea{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:150px;resize:vertical}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{min-height:48px;padding:10px 22px;margin:16px 8px 0 0;border:2px solid var(--blue);border-radius:6px;background:var(--blue);color:var(--on);font-weight:600;cursor:pointer}
+.go.alt{background:none;color:var(--blue)}.go:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<section id="start">
+<h1>Від умови до моделі</h1>
+<p>Алгебра, 9 клас. 10 завдань про те, як скласти систему рівнянь і зрозуміти, що означає відповідь.</p>
+<p>Час кожного завдання рахується від його відкриття до натискання «Перевірити». Читання пояснень у час не входить. Змінити перевірену відповідь не можна.</p>
+<label for="who">Прізвище та ім'я</label><input id="who" autocomplete="off" maxlength="80">
+<button class="go" id="begin" disabled>Почати</button>
+</section>
+<style>
+.top{display:flex;justify-content:space-between;margin-bottom:10px;font-weight:600;font-variant-numeric:tabular-nums}
+#dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:16px}#dots i{height:8px;border-radius:2px;background:var(--line);opacity:.45}#dots i.y{background:var(--ok);opacity:1}#dots i.n{background:var(--red);opacity:1}#dots i.c{background:var(--blue);opacity:1}
+#cond{border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.o{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;text-align:left;padding:8px 12px;margin-bottom:8px;border:2px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}
+.o b{flex:none;width:1.2em}.o[aria-checked=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.o:disabled{cursor:default;color:inherit}.o.y{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.o.n{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.o em{margin-left:auto;font-style:normal;font-size:14px;font-weight:600}.o.y em{color:var(--ok)}.o.n em{color:var(--red)}
+.sys{display:flex;align-items:center;gap:6px;white-space:nowrap}.sys::before{content:"{";font-size:46px;line-height:1;font-weight:400}
+#fb{margin-top:16px}#fb h3{margin:0 0 6px;font-size:19px}#fb.y h3{color:var(--ok)}#fb.n h3{color:var(--red)}
+</style>
+<div id="quiz" hidden>
+<div class="top"><span id="num"></span><span id="clock"></span></div><div id="dots" aria-hidden="true"></div>
+<section><p id="cond"></p><h2 id="q" tabindex="-1"></h2><div id="opts"></div>
+<div id="fb" role="status"></div>
+<button class="go" id="check">Перевірити</button><button class="go" id="next" hidden>Далі</button></section>
+</div>
+<style>
+.big{font-size:52px;font-weight:700;line-height:1;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}th,td{text-align:left;padding:9px 6px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child,th:last-child{text-align:right;padding-right:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--red);font-weight:600}
+#txt{font-size:16px;margin-top:8px}
+</style>
+<section id="end" hidden>
+<h1>Звіт</h1><p id="meta"></p><div class="big" id="score"></div><p>правильних відповідей у завданнях 1–9. Завдання 10 перевіряє вчитель.</p>
+<table><thead><tr><th>№</th><th>Що перевіряли</th><th>Результат</th><th>Час</th></tr></thead><tbody id="rows"></tbody></table>
+<label for="txt">Текст звіту. Скопіюйте його й надішліть учителю.</label><textarea id="txt" readonly></textarea>
+<button class="go" id="copy">Скопіювати звіт</button><button class="go alt" id="again">Пройти ще раз</button><p id="msg" role="status"></p>
+</section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),L='АБВГ',KEY='model-test-9-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sys=(a,b)=>`<span class="sys"><span>${a}<br>${b}</span></span>`;
+const T1="За 3 дорослі та 7 дитячих квитків до музею заплатили 1150 грн. Дорослий квиток на 50 грн дорожчий за дитячий. Нехай x грн — ціна дорослого квитка, y грн — дитячого.";
+const T2="Два велосипедисти одночасно вирушили в село за 60 км. Швидкість першого на 5 км/год більша, тому він приїхав на 1 годину раніше. Швидкість першого — x км/год, другого — y км/год.";
+const T3="Площа прямокутної ділянки 60 м², а довжина на 7 м більша за ширину. Нехай x м — довжина, y м — ширина.";
+// a: номер правильного варіанта; w: пояснення до кожного варіанта
+const Q=[
+{t:"Система за умовою (квитки)",c:T1,q:"Яка система відповідає умові?",a:1,
+o:[sys("7x + 3y = 1150","x − y = 50"),sys("3x + 7y = 1150","x − y = 50"),sys("3x + 7y = 1150","y − x = 50"),sys("x + y = 1150","3x − 7y = 50")],
+w:["Переплутано кількості. Дорослих квитків 3, і x — ціна дорослого, тому за дорослі заплатили 3x, а за дитячі 7y.","3x — вартість дорослих квитків, 7y — дитячих, разом 1150 грн. Дорослий дорожчий, тому x − y = 50.","Перше рівняння правильне, але y − x = 50 означає, що дорожчий дитячий квиток. За умовою дорожчий дорослий.","x + y — це вартість лише двох квитків, по одному кожного виду. А 50 грн — різниця цін одного квитка, а не вартостей усіх квитків."]},
+{t:"Зміст виразу 7y",c:T1,q:"Що означає вираз 7y?",a:3,
+o:["кількість дитячих квитків","ціна одного дитячого квитка","вартість усіх квитків","вартість усіх дитячих квитків"],
+w:["Кількість дитячих квитків — це число 7. Коли множимо її на ціну y, отримуємо гроші, а не кількість.","Ціна одного дитячого квитка — це y. Множник 7 показує, що таких квитків сім.","Вартість усіх квитків — це 3x + 7y. Тут бракує дорослих.","Кількість 7 помножено на ціну y, тому це вартість усіх дитячих квитків."]},
+{t:"Перевірка розв'язку",c:T1,q:"Учень отримав x = 130, y = 80. Який висновок правильний?",a:2,
+o:["обидві умови виконано","виконано лише умову про загальну вартість","виконано лише умову про різницю цін","не виконано жодної"],
+w:["Перевірте вартість: 3 · 130 + 7 · 80 = 390 + 560 = 950, а має бути 1150.","Навпаки: вартість 390 + 560 = 950, а не 1150. Зате різниця 130 − 80 = 50 правильна.","130 − 80 = 50, ця умова виконана. Але 3 · 130 + 7 · 80 = 950, а не 1150. Розв'язок має задовольняти обидві умови.","Різниця цін виконується: 130 − 80 = 50. Не виконується лише загальна вартість: 950 замість 1150."]},
+{t:"Зміст виразу 60/y",c:T2,q:"Що означає вираз 60/y?",a:0,
+o:["час руху другого велосипедиста","час руху першого велосипедиста","швидкість другого велосипедиста","відстань до села"],
+w:["Відстань 60 км поділено на швидкість другого y, тому це час його руху.","Час першого — це 60/x, бо його швидкість x. Через y позначено швидкість другого.","Швидкість другого — це сам y. Коли відстань ділимо на швидкість, отримуємо час.","Відстань — це 60 км. Після ділення на швидкість отримуємо години, а не кілометри."]},
+{t:"Система за умовою (рух)",c:T2,q:"Яка система відповідає умові?",a:2,
+o:[sys("x − y = 5","60/x − 60/y = 1"),sys("y − x = 5","60/y − 60/x = 1"),sys("x − y = 5","60/y − 60/x = 1"),sys("x − y = 5","60x − 60y = 1")],
+w:["Перший їде швидше, тому його час 60/x менший. Від більшого часу віднімаємо менший: 60/y − 60/x = 1.","Друге рівняння правильне, але y − x = 5 означає, що швидший другий. За умовою швидший перший: x − y = 5.","Швидкість першого більша на 5, а час другого більший на 1 годину. Обидва рівняння це показують.","Щоб знайти час, відстань ділять на швидкість, а не множать: 60/x і 60/y."]},
+{t:"Вибір кореня й відповідь",c:T2,q:"Під час розв'язування отримали y₁ = 15, y₂ = −20. Яка відповідь до задачі?",a:1,
+o:["15 км/год і −20 км/год","20 км/год і 15 км/год","15 км/год і 10 км/год","лише 15 км/год"],
+w:["Швидкість тут додатна, тому −20 відкидаємо. До того ж 15 і −20 — два значення однієї змінної y, а не швидкості двох велосипедистів.","Беремо y = 15, бо швидкість додатна. Тоді x = 15 + 5 = 20. Перевірка: 60/15 − 60/20 = 4 − 3 = 1.","y — швидкість другого, а перший їде на 5 км/год швидше. Тому 5 треба додати: x = 20.","Корінь вибрано правильно, але це лише швидкість другого. Треба знайти й першу: x = 15 + 5 = 20."]},
+{t:"Система за умовою (ділянка)",c:T3,q:"Яка система відповідає умові?",a:3,
+o:[sys("x + y = 60","x − y = 7"),sys("2(x + y) = 60","x − y = 7"),sys("xy = 60","y − x = 7"),sys("xy = 60","x − y = 7")],
+w:["x + y — сума двох сторін, а 60 м² — площа. Площа прямокутника дорівнює добутку сторін: xy.","2(x + y) — це периметр. В умові дано площу, тому потрібен добуток xy.","Площу записано правильно, але y − x = 7 означає, що ширина більша за довжину. Має бути x − y = 7.","Площа — добуток сторін, xy = 60. Довжина більша на 7 м, тому x − y = 7."]},
+{t:"Тлумачення результату",c:T3,q:"Отримали x = 12, y = 5. Чи вистачить 30 м сітки, щоб обгородити всю ділянку?",a:0,
+o:["ні, бракує 4 м","так, рівно стільки й треба","так, залишиться 13 м","ні, бракує 30 м"],
+w:["Огорожа йде вздовж периметра: 2 · (12 + 5) = 34 м. Є 30 м, тому бракує 34 − 30 = 4 м.","Потрібен периметр: 2 · (12 + 5) = 34 м. Це більше за 30 м.","13 = 30 − 17, але 17 м — це лише дві сторони. Ділянка має чотири сторони: 34 м.","60 − 30 = 30, але 60 — це площа у м². Для огорожі потрібен периметр: 34 м."]},
+{t:"Пошук помилки в моделі",c:T2,q:"Учень записав: 60/x − 60/y = 1. Чому це рівняння хибне?",a:1,
+o:["бо час треба додавати, а не віднімати","бо 60/x менше за 60/y, тож різниця від'ємна","бо 60/x більше за 60/y, тож різниця більша за 1","бо відстань треба множити на швидкість"],
+w:["«Раніше на 1 годину» порівнює два проміжки часу, тому потрібна саме різниця. Помилка в її порядку.","Перший їде швидше, тому витрачає менше часу. Різниця 60/x − 60/y від'ємна й не може дорівнювати 1. Правильно: 60/y − 60/x = 1.","Навпаки: x більше за y, а коли ділимо 60 на більше число, результат менший. Тому 60/x менше за 60/y.","Час — це відстань, поділена на швидкість, тож дроби записано правильно. Помилка в порядку віднімання."]},
+{t:"Власна задача",c:"Дано систему: xy = 54; x − y = 3.",q:"Складіть задачу за цією системою. Поясніть, що означають x та y, розв'яжіть її та запишіть відповідь словами.",open:1}
+];
+const fresh=(who='',n=1)=>({who,n,i:-1,t0:0,pick:null,draft:'',ans:[]});
+let S=fresh(),arm=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fmt=ms=>{const s=Math.max(0,Math.round(ms/1000)),m=Math.floor(s/60);return m?`${m} хв ${String(s%60).padStart(2,'0')} с`:`${s} с`};
+const plain=h=>h.replace(/<br>/g,'; ').replace(/<[^>]+>/g,'');
+const tick=()=>{if(S.i<0||S.i>=Q.length)return;const a=S.ans[S.i];$('clock').textContent=fmt(a?a.ms:Date.now()-S.t0)};
+function view(focus){
+  const quiz=S.i>=0&&S.i<Q.length;
+  $('start').hidden=S.i>=0;$('quiz').hidden=!quiz;$('end').hidden=S.i<Q.length;
+  if(S.i<0){$('who').value=S.who;$('begin').disabled=!S.who.trim();return}
+  if(!quiz)return report();
+  const d=Q[S.i],a=S.ans[S.i];
+  $('num').textContent=`Завдання ${S.i+1} з ${Q.length}`;tick();
+  $('dots').innerHTML=Q.map((_,k)=>{const r=S.ans[k];return `<i class="${r?(Q[k].open?'c':r.v===Q[k].a?'y':'n'):k===S.i?'c':''}"></i>`}).join('');
+  $('cond').textContent=d.c;$('q').textContent=d.q;
+  const box=$('opts');
+  if(d.open){
+    box.innerHTML='<label for="own">Ваша задача, розв\'язання і відповідь</label><textarea id="own" maxlength="3000"></textarea>';
+    $('own').value=a?a.v:S.draft;$('own').readOnly=!!a;
+    $('own').oninput=e=>{S.draft=e.target.value;$('check').disabled=!S.draft.trim();save()};
+  }else{
+    box.setAttribute('role','radiogroup');
+    box.innerHTML=d.o.map((o,k)=>{const y=a&&k===d.a,n=a&&k===a.v&&!y;return `<button class="o ${y?'y':n?'n':''}" role="radio" id="o${k}" aria-checked="${(a?a.v:S.pick)===k}" ${a?'disabled':''}><b>${L[k]}</b><span>${o}</span>${y?'<em>правильно</em>':n?'<em>ваш вибір</em>':''}</button>`}).join('');
+    d.o.forEach((_,k)=>$('o'+k).onclick=()=>{S.pick=k;save();view();$('o'+k).focus()});
+  }
+  if(d.open)box.removeAttribute('role');
+  $('check').textContent=d.open?'Здати завдання':'Перевірити';
+  $('check').hidden=!!a;$('check').disabled=d.open?!S.draft.trim():S.pick===null;
+  $('next').hidden=!a;$('next').textContent=S.i===Q.length-1?'Показати звіт':'Далі';
+  const f=$('fb');f.className='';f.innerHTML='';
+  if(a&&d.open)f.innerHTML='<h3>Порівняйте зі зразком</h3><p>У залі 54 стільці, розставлені однаковими рядами. У кожному ряду стільців на 3 більше, ніж є рядів. Скільки рядів і скільки стільців у ряду?</p><p>x — стільців у ряду, y — рядів. Підставимо x = y + 3: y² + 3y − 54 = 0, y₁ = 6, y₂ = −9. Кількість рядів додатна, тому y = 6, x = 9. Відповідь: 6 рядів по 9 стільців.</p><p>Перевірте у своїй задачі: чи означає добуток щось реальне, чи пояснено x та y, чи відкинуто зайвий корінь.</p>';
+  else if(a){const y=a.v===d.a;f.className=y?'y':'n';f.innerHTML=y?`<h3>Правильно</h3><p>${d.w[d.a]}</p>`:`<h3>Є помилка</h3><p>${d.w[a.v]}</p><p><b>Правильна відповідь: ${L[d.a]}.</b> ${d.w[d.a]}</p>`}
+  if(focus)$('q').focus({preventScroll:true}),scrollTo(0,0);
+}
+function report(){
+  const ok=S.ans.filter((a,k)=>!Q[k].open&&a.v===Q[k].a).length,sum=S.ans.reduce((s,a)=>s+a.ms,0),when=new Date(S.done).toLocaleString('uk-UA',{dateStyle:'short',timeStyle:'short'});
+  const res=(a,k)=>Q[k].open?'на перевірку':a.v===Q[k].a?'правильно':'неправильно';
+  $('meta').textContent=`${S.who}. Спроба ${S.n}, ${when}. Загальний час: ${fmt(sum)}.`;
+  $('score').textContent=`${ok} з 9`;
+  $('rows').innerHTML=S.ans.map((a,k)=>`<tr><td>${k+1}</td><td>${esc(Q[k].t)}</td><td class="${Q[k].open?'':a.v===Q[k].a?'good':'bad'}">${res(a,k)}</td><td>${fmt(a.ms)}</td></tr>`).join('');
+  $('txt').value=[`Звіт: «Від умови до моделі»`,`Учень: ${S.who}`,`Спроба ${S.n}, завершено ${when}`,`Правильно: ${ok} з 9`,`Загальний час: ${fmt(sum)}`,'',
+    ...S.ans.map((a,k)=>`${k+1}. ${Q[k].t}: ${res(a,k)}, ${fmt(a.ms)}`+(Q[k].open||a.v===Q[k].a?'':` (вибрано ${L[a.v]}, правильно ${L[Q[k].a]})`)),'','Завдання 10, відповідь учня:',S.ans[9].v].join('\n');
+}
+$('who').oninput=e=>{S.who=e.target.value;$('begin').disabled=!S.who.trim();save()};
+$('begin').onclick=()=>{S.who=S.who.trim();S.i=0;S.t0=Date.now();save();view(1)};
+$('check').onclick=()=>{if(S.ans[S.i])return;S.ans[S.i]={v:Q[S.i].open?S.draft.trim():S.pick,ms:Date.now()-S.t0};save();view();$('next').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'})};
+$('next').onclick=()=>{S.i++;S.pick=null;S.t0=Date.now();if(S.i===Q.length)S.done=Date.now();save();view(1);scrollTo(0,0)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('txt').value);$('msg').textContent='Звіт скопійовано. Вставте його в повідомлення вчителю.'}catch(e){$('txt').focus();$('txt').select();$('msg').textContent='Текст виділено. Скопіюйте його вручну.'}};
+$('again').onclick=()=>{if(!arm){arm=true;$('again').textContent='Стерти звіт і почати знову';$('msg').textContent='Спершу скопіюйте звіт: нова спроба його замінить.';return}arm=false;$('again').textContent='Пройти ще раз';$('msg').textContent='';S=fresh(S.who,S.n+1);save();view()};
+setInterval(tick,1000);
+const good=d=>d&&Array.isArray(d.ans)&&typeof d.i==='number';
+const boot=d=>{if(!good(d))try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}if(good(d))S=d;view()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
