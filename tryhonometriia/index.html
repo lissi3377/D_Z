@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тригонометричні формули</title>
+<style>
+:root{--paper:#fff8e7;--grid:#f6e6bf;--card:#fff;--ink:#2a1f4d;--soft:#655a85;--line:#d9cbe8;--ok:#15703f;--okbg:#d3f7e0;--bad:#b3263a;--badbg:#ffe1e4;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--paper:#1b1533;--grid:#282047;--card:#2b2350;--ink:#f6f1ff;--soft:#c0b4e2;--line:#51447f;--ok:#8ff0b8;--okbg:#17492f;--bad:#ffb0ba;--badbg:#5a2235;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--paper)}
+main{max-width:680px;margin:auto;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+h1{font-size:1.45rem;line-height:1.2;margin:0}
+h2{font-size:1.1rem;margin:0 0 10px}
+button{font:inherit;color:inherit;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,label:focus-within{outline:3px solid #ffb300;outline-offset:2px}
+button:disabled{cursor:default}
+#snd{flex:none;font-size:.95rem}
+.blocks{display:grid;gap:8px}
+.block{--c:#7048e8;display:flex;align-items:center;gap:12px;min-height:56px;width:100%;text-align:left;border-color:var(--c);font-weight:600}
+.block .box{flex:none;width:26px;height:26px;border:2px solid var(--c);border-radius:7px;display:grid;place-items:center;color:transparent;font-weight:800}
+.block span:nth-child(2){flex:1}
+.block small{font-weight:500;font-size:.88rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.block[aria-pressed=true]{background:var(--c);color:#fff}
+.block[aria-pressed=true] .box{background:#fff;color:var(--c);border-color:#fff}
+.row{display:flex;gap:8px;margin:10px 0}
+.row>*{flex:1}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;border-radius:8px}
+.check input{width:22px;height:22px;accent-color:#7048e8}
+.main{background:#7048e8;border-color:#7048e8;color:#fff;font-weight:700}
+.go{background:#d6336c;border-color:#d6336c;color:#fff;font-weight:700}
+.row .main,.row .go{min-height:58px;font-size:1.12rem}
+.main:disabled,.go:disabled{opacity:.45}
+.status{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin:12px 0 6px}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.prog div{height:100%;background:#ffb300;transition:width .3s}
+.card{--c:#7048e8;display:flex;flex-direction:column;align-items:center;width:100%;min-height:290px;padding:0 0 18px;border:3px solid var(--c);border-radius:16px;background:var(--card);text-align:center;overflow:hidden}
+.card.quiz{min-height:150px}
+.tag{width:100%;padding:7px 12px;background:var(--c);color:#fff;font-weight:600;font-size:.95rem}
+.body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px 10px 0;width:100%}
+.name{color:var(--soft);font-size:1rem}
+.math{font-family:"Cambria Math",Cambria,"STIX Two Text","Times New Roman",serif;font-size:clamp(1.3rem,6vw,1.9rem);line-height:1.4}
+.nb{white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25}
+.frac>span{padding:.08em .25em;white-space:nowrap}
+.frac>span:first-child{border-bottom:.07em solid currentColor}
+.tip{color:var(--soft);font-size:1rem;max-width:32em;margin:0}
+.ok{color:var(--ok);background:var(--okbg);border-color:var(--ok)}
+.bad{color:var(--bad);background:var(--badbg);border-color:var(--bad)}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{min-height:60px;font-size:clamp(1.1rem,5vw,1.3rem)}
+.note{margin-top:12px}
+.verdict{padding:12px 14px;border-radius:12px;border:2px solid}
+.verdict b{font-size:1.2rem;display:block}
+.verdict p{margin:2px 0 0;color:var(--ink)}
+.big{font-size:3rem;font-weight:800;line-height:1.1}
+.back{width:100%;margin-top:4px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media(min-width:560px){.opts,.blocks{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){
+.opts .ok,.pop{animation:pop .45s}
+.opts .bad,.shake{animation:shake .45s}
+@keyframes pop{40%{transform:scale(1.06)}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+<header><h1>Тригонометричні формули</h1><button id="snd"></button></header>
+<div id="app"></div>
+</main>
+<script>
+// Дріб записується як {чисельник|знаменник}
+const B=[["Основні тотожності","#c2255c"],["Формули додавання","#1769b5"],["Подвійний аргумент","#6a3fd6"],["Половинний аргумент","#0b7285"],["Пониження степеня","#a84b00"],["Сума в добуток","#277a37"],["Добуток у суму","#a22fb0"],["Формули зведення","#c62f2f"]];
+const T1="У чисельнику знак із дужок, у знаменнику протилежний.",S1="Функції чергуються, знак такий самий, як у дужках.",C1="Однакові функції парами, знак протилежний.";
+const H="Для 90° функція змінюється на кофункцію. Знак визначай за чвертю.",P="Для 180° назва функції не змінюється. Знак визначай за чвертю.";
+const SP="sin{α + β|2}",SM="sin{α − β|2}",CP="cos{α + β|2}",CM="cos{α − β|2}";
+// [блок, назва, ліва частина, відповідь, підказка, неправильні варіанти]
+const C=[
+[0,"Основна тотожність","sin²α + cos²α","1","Теорема Піфагора для одиничного кола.",["0","2","tg²α"]],
+[0,"Тангенс через синус і косинус","tg α","{sin α|cos α}","Синус ділимо на косинус, cos α ≠ 0.",["{cos α|sin α}","sin α · cos α","{1|cos α}"]],
+[0,"Котангенс через синус і косинус","ctg α","{cos α|sin α}","Косинус ділимо на синус, sin α ≠ 0.",["{sin α|cos α}","sin α · cos α","{1|sin α}"]],
+[0,"Добуток тангенса і котангенса","tg α · ctg α","1","Тангенс і котангенс взаємно обернені.",["0","−1","tg²α"]],
+[0,"Тангенс і косинус","1 + tg²α","{1|cos²α}","Поділи основну тотожність на cos²α.",["{1|sin²α}","{1|ctg²α}","cos²α"]],
+[0,"Котангенс і синус","1 + ctg²α","{1|sin²α}","Поділи основну тотожність на sin²α.",["{1|cos²α}","{1|tg²α}","sin²α"]],
+[1,"Синус суми","sin(α + β)","sin α cos β + cos α sin β",S1,["sin α cos β − cos α sin β","cos α cos β − sin α sin β","cos α cos β + sin α sin β"]],
+[1,"Синус різниці","sin(α − β)","sin α cos β − cos α sin β",S1,["sin α cos β + cos α sin β","cos α cos β + sin α sin β","cos α sin β − sin α cos β"]],
+[1,"Косинус суми","cos(α + β)","cos α cos β − sin α sin β",C1,["cos α cos β + sin α sin β","sin α cos β + cos α sin β","sin α sin β − cos α cos β"]],
+[1,"Косинус різниці","cos(α − β)","cos α cos β + sin α sin β",C1,["cos α cos β − sin α sin β","sin α cos β − cos α sin β","sin α cos β + cos α sin β"]],
+[1,"Тангенс суми","tg(α + β)","{tg α + tg β|1 − tg α tg β}",T1,["{tg α + tg β|1 + tg α tg β}","{tg α − tg β|1 + tg α tg β}","{1 − tg α tg β|tg α + tg β}"]],
+[1,"Тангенс різниці","tg(α − β)","{tg α − tg β|1 + tg α tg β}",T1,["{tg α − tg β|1 − tg α tg β}","{tg α + tg β|1 − tg α tg β}","{1 + tg α tg β|tg α − tg β}"]],
+[2,"Синус подвійного аргументу","sin 2α","2 sin α cos α","Підстав β = α у синус суми.",["sin α cos α","2 sin α","cos²α − sin²α"]],
+[2,"Косинус подвійного аргументу","cos 2α","cos²α − sin²α","Підстав β = α у косинус суми.",["sin²α − cos²α","cos²α + sin²α","2 sin α cos α"]],
+[2,"Косинус подвійного аргументу лише через cos α","cos 2α","2cos²α − 1","У формулі cos²α − sin²α заміни sin²α на 1 − cos²α.",["1 − 2cos²α","2cos²α + 1","cos²α − 1"]],
+[2,"Косинус подвійного аргументу лише через sin α","cos 2α","1 − 2sin²α","У формулі cos²α − sin²α заміни cos²α на 1 − sin²α.",["2sin²α − 1","1 + 2sin²α","1 − sin²α"]],
+[2,"Тангенс подвійного аргументу","tg 2α","{2 tg α|1 − tg²α}","Підстав β = α у тангенс суми.",["{2 tg α|1 + tg²α}","{tg α|1 − tg²α}","{1 − tg²α|2 tg α}"]],
+[3,"Синус половинного аргументу","sin²{α|2}","{1 − cos α|2}","Для синуса в чисельнику мінус.",["{1 + cos α|2}","{1 − sin α|2}","1 − cos α"]],
+[3,"Косинус половинного аргументу","cos²{α|2}","{1 + cos α|2}","Для косинуса в чисельнику плюс.",["{1 − cos α|2}","{1 + sin α|2}","1 + cos α"]],
+[3,"Квадрат тангенса половинного аргументу","tg²{α|2}","{1 − cos α|1 + cos α}","Поділи формулу для sin² на формулу для cos².",["{1 + cos α|1 − cos α}","{1 − sin α|1 + sin α}","{1 − cos α|2}"]],
+[3,"Тангенс половинного аргументу, у чисельнику sin α","tg{α|2}","{sin α|1 + cos α}","Синус угорі, унизу одиниця плюс косинус.",["{sin α|1 − cos α}","{cos α|1 + sin α}","{1 + cos α|sin α}"]],
+[3,"Тангенс половинного аргументу, у знаменнику sin α","tg{α|2}","{1 − cos α|sin α}","Синус унизу, угорі одиниця мінус косинус.",["{1 + cos α|sin α}","{1 − sin α|cos α}","{sin α|1 − cos α}"]],
+[4,"Пониження степеня синуса","sin²α","{1 − cos 2α|2}","Для синуса мінус, кут подвоюється.",["{1 + cos 2α|2}","{1 − sin 2α|2}","{1 − cos α|2}"]],
+[4,"Пониження степеня косинуса","cos²α","{1 + cos 2α|2}","Для косинуса плюс, кут подвоюється.",["{1 − cos 2α|2}","{1 + sin 2α|2}","{1 + cos α|2}"]],
+[4,"Пониження степеня тангенса","tg²α","{1 − cos 2α|1 + cos 2α}","Поділи формулу для sin²α на формулу для cos²α.",["{1 + cos 2α|1 − cos 2α}","{1 − sin 2α|1 + sin 2α}","{1 − cos α|1 + cos α}"]],
+[5,"Сума синусів","sin α + sin β",`2 ${SP} ${CM}`,"Спершу синус півсуми, потім косинус піврізниці.",[`2 ${SM} ${CP}`,`2 ${CP} ${CM}`,`2 ${SP} ${SM}`]],
+[5,"Різниця синусів","sin α − sin β",`2 ${SM} ${CP}`,"Синус піврізниці на косинус півсуми.",[`2 ${SP} ${CM}`,`−2 ${SP} ${SM}`,`2 ${CP} ${CM}`]],
+[5,"Сума косинусів","cos α + cos β",`2 ${CP} ${CM}`,"Обидва множники косинуси.",[`2 ${SP} ${CM}`,`−2 ${SP} ${SM}`,`2 ${SP} ${SM}`]],
+[5,"Різниця косинусів","cos α − cos β",`−2 ${SP} ${SM}`,"Обидва множники синуси, попереду мінус.",[`2 ${SP} ${SM}`,`2 ${CP} ${CM}`,`2 ${SM} ${CP}`]],
+[5,"Сума тангенсів","tg α + tg β","{sin(α + β)|cos α cos β}","Зведи до спільного знаменника й згадай синус суми.",["{sin(α − β)|cos α cos β}","{cos(α + β)|cos α cos β}","{sin(α + β)|sin α sin β}"]],
+[5,"Різниця тангенсів","tg α − tg β","{sin(α − β)|cos α cos β}","Зведи до спільного знаменника й згадай синус різниці.",["{sin(α + β)|cos α cos β}","{cos(α − β)|cos α cos β}","{sin(α − β)|sin α sin β}"]],
+[6,"Добуток синусів","sin α sin β","{cos(α − β) − cos(α + β)|2}","Косинус різниці мінус косинус суми.",["{cos(α + β) − cos(α − β)|2}","{cos(α − β) + cos(α + β)|2}","{sin(α − β) + sin(α + β)|2}"]],
+[6,"Добуток косинусів","cos α cos β","{cos(α − β) + cos(α + β)|2}","Додай формули косинуса різниці й косинуса суми.",["{cos(α − β) − cos(α + β)|2}","{sin(α − β) + sin(α + β)|2}","cos(α − β) + cos(α + β)"]],
+[6,"Добуток синуса і косинуса","sin α cos β","{sin(α − β) + sin(α + β)|2}","Додай формули синуса різниці й синуса суми.",["{sin(α − β) − sin(α + β)|2}","{cos(α − β) + cos(α + β)|2}","{cos(α − β) − cos(α + β)|2}"]],
+...[["Синус","sin(90° − α)","cos α",H],["Синус","sin(90° + α)","cos α",H],["Косинус","cos(90° − α)","sin α",H],["Косинус","cos(90° + α)","−sin α",H],["Тангенс","tg(90° − α)","ctg α",H],["Тангенс","tg(90° + α)","−ctg α",H],["Синус","sin(180° − α)","sin α",P],["Синус","sin(180° + α)","−sin α",P],["Косинус","cos(180° − α)","−cos α",P],["Косинус","cos(180° + α)","−cos α",P],["Тангенс","tg(180° − α)","−tg α",P],["Тангенс","tg(180° + α)","tg α",P]].map(([n,q,a,t])=>[7,n+": формула зведення",q,a,t,(n==="Тангенс"?["tg α","−tg α","ctg α","−ctg α"]:["sin α","−sin α","cos α","−cos α"]).filter(x=>x!==a)])
+];
+const $=s=>document.querySelector(s),app=$("#app"),KEY="trig-formuly";
+let st={known:[],sel:[0],mute:false};
+try{st={...st,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
+const known=new Set(st.known),sel=new Set(st.sel);
+const save=()=>{st.known=[...known];st.sel=[...sel];try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const id=c=>c[2]+"="+c[3];
+const m=s=>'<span class="nb">'+s.replace(/\{([^|}]+)\|([^}]+)\}/g,'<span class="frac"><span>$1</span><span>$2</span></span>').replace(/[αβ]/g,"<i>$&</i>")+"</span>";
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* Звук синтезується в браузері, окремі файли не потрібні */
+let ac;
+function audio(){if(st.mute)return null;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=="running")ac.resume();return ac}catch(e){return null}}
+function note(f,at,len,type="triangle",vol=.22,to){
+  const a=audio();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+len+.03);
+}
+function claps(at,len){
+  const a=audio();if(!a)return;const n=Math.floor(a.sampleRate*len),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);
+  for(let k=0;k<len*70;k++){const s=Math.floor(Math.random()*n),v=(.3+Math.random()*.7)*(1-s/n);for(let i=0;i<900&&s+i<n;i++)d[s+i]+=(Math.random()*2-1)*v*Math.exp(-i/170)}
+  const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type="bandpass";f.frequency.value=1500;f.Q.value=.7;g.gain.value=.4;
+  s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+at);
+}
+const sndOk=()=>{[523,659,784,1047].forEach((f,i)=>note(f,i*.09,i===3?.5:.2));note(1568,.36,.4,"sine",.1);claps(.3,.9)};
+const sndBad=()=>{note(311,0,.24,"triangle",.28,262);note(233,.24,.5,"triangle",.28,147)};
+const sndEnd=()=>{[[523,0],[523,.15],[523,.3],[698,.45],[880,.75],[784,.95],[1047,1.15]].forEach(([f,t])=>note(f,t,t>1?.9:.25,"triangle",.24));claps(.8,2.2)};
+
+/* Конфеті */
+const cv=$("#fx"),cx=cv.getContext("2d");let bits=[],raf=0,last=0;
+const calm=matchMedia("(prefers-reduced-motion: reduce)");
+function confetti(n){
+  if(calm.matches)return;
+  const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio||1,2);cv.width=w*r;cv.height=h*r;cx.setTransform(r,0,0,r,0,0);
+  for(let i=0;i<n;i++){const left=i%2;bits.push({x:left?0:w,y:h*.75,vx:(left?1:-1)*(80+Math.random()*w*.9),vy:-(350+Math.random()*h*.9),s:7+Math.random()*8,a:Math.random()*6,va:Math.random()*12-6,c:pick(["#ffb300","#f03e6e","#7048e8","#12b886","#228be6","#ff7a1a"]),o:Math.random()<.4,l:2.6})}
+  if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}
+}
+function tick(t){
+  const d=Math.min((t-last)/1000,.04);last=t;cx.clearRect(0,0,innerWidth,innerHeight);
+  bits=bits.filter(b=>b.l>0&&b.y<innerHeight+30);
+  for(const b of bits){b.vy+=1000*d;b.vx*=1-.9*d;b.x+=b.vx*d;b.y+=b.vy*d;b.a+=b.va*d;b.l-=d;cx.save();cx.globalAlpha=Math.min(1,b.l*2);cx.translate(b.x,b.y);cx.rotate(b.a);cx.fillStyle=b.c;if(b.o){cx.beginPath();cx.arc(0,0,b.s/2,0,7);cx.fill()}else cx.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);cx.restore()}
+  raf=bits.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,innerWidth,innerHeight);
+}
+
+let mode="",deck=[],pos=0,open=false,score=0,streak=0,weak=false,missed=[];
+const chosen=()=>C.map((_,i)=>i).filter(i=>sel.has(C[i][0])&&(!weak||!known.has(id(C[i]))));
+function home(){
+  mode="";
+  const n=chosen().length;
+  app.innerHTML=`<h2>Що будемо тренувати?</h2><div class="blocks">${B.map(([t,c],b)=>{const all=C.filter(x=>x[0]===b),k=all.filter(x=>known.has(id(x))).length;return `<button class="block" style="--c:${c}" data-b="${b}" aria-pressed="${sel.has(b)}"><span class="box" aria-hidden="true">✓</span><span>${t}</span><small>${k} з ${all.length}</small></button>`}).join("")}</div>
+  <div class="row"><button id="all">Вибрати всі</button><button id="none">Зняти вибір</button></div>
+  <label class="check"><input type="checkbox" id="weak"${weak?" checked":""}>Лише ті, що ще не вивчені</label>
+  <div class="status"><span>${n?"Формул вибрано: "+n:sel.size?"У вибраних блоках усе вивчено":"Вибери хоча б один блок"}</span></div>
+  <div class="row"><button class="main" id="cards"${n?"":" disabled"}>Картки</button><button class="go" id="quiz"${n?"":" disabled"}>Тест</button></div>`;
+  app.querySelectorAll(".block").forEach(b=>b.onclick=()=>{const k=+b.dataset.b;sel.has(k)?sel.delete(k):sel.add(k);save();home();app.querySelector(`[data-b="${k}"]`).focus({preventScroll:true})});
+  $("#all").onclick=()=>{B.forEach((_,i)=>sel.add(i));save();home()};
+  $("#none").onclick=()=>{sel.clear();save();home()};
+  $("#weak").onchange=e=>{weak=e.target.checked;home()};
+  $("#cards").onclick=()=>start("cards",chosen());$("#quiz").onclick=()=>start("quiz",chosen());
+}
+function start(md,list){mode=md;deck=shuffle([...list]);pos=score=streak=0;missed=[];open=false;audio();draw();scrollTo(0,0)}
+const learn=(i,yes)=>{yes?known.add(id(C[i])):known.delete(id(C[i]));save()};
+function draw(){
+  if(pos>=deck.length)return finish();
+  const i=deck[pos],[b,name,q,a,tip,wrong]=C[i],[bt,bc]=B[b],cards=mode==="cards";
+  const head=`<div class="status"><span>${pos+1} з ${deck.length}</span><span>${cards?"":"Правильно: "+score+(streak>1?" · поспіль: "+streak:"")}</span></div><div class="prog"><div style="width:${pos/deck.length*100}%"></div></div>`;
+  const back='<button class="back" id="home">Вибрати інші блоки</button>';
+  if(cards){
+    app.innerHTML=head+`<button class="card" id="card" style="--c:${bc}"><span class="tag">${bt}</span><span class="body"><span class="name">${name}</span><span class="math">${m(q+" =")} ${open?m(a):"?"}</span><span class="tip">${open?tip:"Натисни, щоб побачити відповідь"}</span></span></button>`+
+    (open?'<div class="row"><button class="bad" id="no">Повторити</button><button class="ok" id="yes">Знаю</button></div>':`<div class="row"><button id="prev"${pos?"":" disabled"}>Назад</button><button id="next">Далі</button></div>`)+back;
+    $("#card").onclick=()=>{open=!open;note(open?660:520,0,.12,"sine",.12);draw();$("#card").focus({preventScroll:true})};
+    if(open){$("#yes").onclick=()=>{learn(i,true);note(784,0,.15);note(1047,.09,.3);confetti(24);go(1)};$("#no").onclick=()=>{learn(i,false);note(294,0,.25,"triangle",.2,247);go(1)}}
+    else{$("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1)}
+  }else{
+    const o=shuffle([a,...wrong]);let done=false;
+    app.innerHTML=head+`<div class="card quiz" id="card" style="--c:${bc}"><span class="tag">${bt}</span><span class="body"><span class="name">${name}</span><span class="math">${m(q+" = ?")}</span></span></div><div class="opts">${o.map(x=>`<button class="math">${m(x)}</button>`).join("")}</div><div class="note" role="status"></div>`+back;
+    const bs=[...app.querySelectorAll(".opts button")];
+    bs.forEach((x,k)=>x.onclick=()=>{
+      if(done)return;done=true;const good=o[k]===a;
+      bs.forEach((y,n)=>{y.disabled=true;if(o[n]===a)y.classList.add("ok")});
+      learn(i,good);
+      if(good){score++;streak++;sndOk();confetti(streak%5===0?220:110)}
+      else{streak=0;bits=[];missed.push(i);x.classList.add("bad");$("#card").classList.add("shake");sndBad()}
+      const say=good?(streak%5===0?streak+" поспіль! Неймовірно! 🏆":pick(["Молодець! 🎉","Чудово! 🌟","Супер! 🥳","Так тримати! 🚀"])):pick(["Ой, не вгадано 🙈","Майже! 🤔","Нічого, запам’ятаємо 💪"]);
+      $(".note").innerHTML=`<div class="verdict ${good?"ok pop":"bad"}"><b>${say}</b><p>${tip}</p></div><div class="row"><button class="main" id="next">Далі</button></div>`;
+      $("#next").onclick=()=>{pos++;draw();scrollTo(0,0)};$("#next").focus({preventScroll:true});$("#next").scrollIntoView({block:"nearest"});
+    });
+  }
+  $("#home").onclick=home;
+}
+function go(d){pos=Math.max(0,pos+d);open=false;draw()}
+function finish(){
+  const quiz=mode==="quiz",r=score/deck.length,m0=mode,d=deck,ms=missed;
+  app.innerHTML=`<div class="card pop" style="--c:#d6336c"><span class="tag">${quiz?"Результат тесту":"Картки закінчилися"}</span><span class="body"><span class="big">${quiz?score+" з "+deck.length:"🎉"}</span><span>${!quiz?"Тепер можна перевірити себе в тесті.":r===1?"Усе правильно! 🏆":r>=.7?"Гарний результат! 🌟":"Повтори картки й спробуй ще раз 💪"}</span></span></div>
+  ${ms.length?'<div class="row"><button class="go" id="fix">Повторити помилки: '+ms.length+"</button></div>":""}<div class="row"><button id="again">Ще раз</button><button class="main" id="other">${quiz?"До карток":"До тесту"}</button></div><button class="back" id="home">Вибрати інші блоки</button>`;
+  if(quiz&&r>=.7||!quiz){if(quiz)sndEnd();confetti(quiz?260:80)}
+  if(ms.length)$("#fix").onclick=()=>start("quiz",ms);
+  $("#again").onclick=()=>start(m0,d);$("#other").onclick=()=>start(quiz?"cards":"quiz",d);$("#home").onclick=home;
+}
+const snd=()=>{$("#snd").textContent=st.mute?"🔇 Без звуку":"🔊 Звук";$("#snd").setAttribute("aria-pressed",!st.mute);$("#snd").setAttribute("aria-label","Звук")};
+$("#snd").onclick=()=>{st.mute=!st.mute;save();snd();if(!st.mute)note(784,0,.2);else if(ac)ac.suspend()};
+document.addEventListener("keydown",e=>{
+  if(mode!=="cards"||pos>=deck.length)return;
+  if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft"&&pos)go(-1);
+});
+snd();home();
+</script>
+</body>
+</html>
