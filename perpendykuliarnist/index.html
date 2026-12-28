@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Перпендикулярність у просторі</title>
+<meta name="claude:search" content="Діагностична робота з геометрії для 10 класу: перпендикулярність у просторі. Учень вводить прізвище, розв'язує шість задач із рисунками, у кожній чотири запитання від простого до складного, і наприкінці копіює звіт: бали, засвоєні вміння, ймовірні помилки, час на кожну задачу. Синьо-біла сторінка у клітинку. Quiz, контрольна, самостійна.">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;650&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1530);--ink:light-dark(#14193a,#eef0ff);--soft:light-dark(#565c80,#aeb5dc);--line:light-dark(#c9cfee,#36407a);--grid:light-dark(#e3e8fb,#1c2550);--blue:light-dark(#2340c8,#9db0ff);--pale:light-dark(#eef1ff,#1a2247);--red:light-dark(#c9182b,#ff8b95);--ok:light-dark(#0b7444,#6fdca6);--btn:#2340c8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geologica,"Segoe UI",sans-serif;overflow-x:clip}
+header{background:#2340c8;color:#fff;padding:20px max(5vw,16px)}
+header>div,main{max-width:1000px;margin:auto}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.08;margin:0;font-weight:650;text-wrap:balance}
+header p{margin:6px 0 0}
+main{padding:28px max(5vw,16px) 56px}@media(min-width:1112px){main{padding-inline:0}}
+h2{font-size:22px;line-height:1.25;margin:0 0 12px;font-weight:650}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:46px;padding:10px 20px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+button.go{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:650}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.txt{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--soft);border-radius:8px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.err{color:var(--red);font-weight:500;min-height:1.5em;margin:12px 0 4px}
+.who{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:14px;margin-bottom:30px}.who label{display:grid;gap:6px;font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+nav button{width:46px;padding:0;font-weight:650}nav .done{background:var(--pale);border-color:var(--blue)}nav [aria-current]{background:var(--btn);border-color:var(--btn);color:#fff}
+.clock{margin-left:auto;align-self:center;font-variant-numeric:tabular-nums}
+.task{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start}
+@media(max-width:640px){.task{grid-template-columns:minmax(0,1fr);gap:20px}}
+.fig{background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/20px 20px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);border:1.5px solid var(--line);border-radius:12px;display:block;width:100%;max-height:300px}
+.fig text{font:italic 500 16px Georgia,serif;fill:var(--ink)}
+.cond{font-size:18px;margin:0 0 20px}.pt{color:var(--soft);margin:0 0 4px}
+.q{border-top:1.5px solid var(--line);padding:16px 0}.q>p{margin:0 0 10px;font-weight:650}
+.op{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.op.w{grid-template-columns:minmax(0,1fr)}
+.op button{text-align:left}.op [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+.dk{margin-top:10px;color:var(--soft)}.dk[aria-pressed=true]{background:var(--pale);border-color:var(--blue);color:var(--ink);font-weight:650}
+.num{display:flex;gap:10px;align-items:center}.num input{max-width:150px}
+.ft{margin-top:12px;justify-content:space-between}
+.ask{background:var(--pale);border-radius:12px;padding:18px;margin-top:18px}.ask p{margin:0 0 12px}
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:12px 32px;justify-content:start;margin:0 0 28px}.score div{display:flex;flex-direction:column-reverse}.score b{font-size:clamp(30px,6vw,48px);line-height:1.1;font-weight:650;white-space:nowrap}
+@media(max-width:640px){.score{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res{list-style:none;margin:0 0 30px;padding:0}.res li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-top:1.5px solid var(--line)}
+.res .t{font-variant-numeric:tabular-nums;white-space:nowrap}.y{color:var(--ok)}.n{color:var(--red)}
+#rep{height:330px;resize:vertical;font-size:16px;line-height:1.45;margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div><h1>Перпендикулярність у просторі</h1><p id="sub">Геометрія, 10 клас. Діагностика знань</p></div></header>
+<main>
+<section id="start">
+ <div class="who"><label for="nm">Прізвище та ім'я<input class="txt" id="nm" autocomplete="off" maxlength="60"></label><label for="kl">Клас<input class="txt" id="kl" autocomplete="off" maxlength="10"></label></div>
+ <p>Це діагностична робота: вона показує, що вже виходить, а що варто повторити. Якщо не знаєш відповіді, не вгадуй, а натисни «Не знаю».</p><p>У роботі 6 задач, у кожній по 4 запитання: від простого до складного.</p><p>Приготуй аркуш для розв'язування. Час на кожну задачу записується. До задач можна повертатися й змінювати відповіді, доки не завершиш роботу.</p>
+ <p class="err" id="e1" role="alert"></p><button class="go" id="go">Почати</button>
+</section>
+<section id="test" hidden>
+ <nav id="nav" aria-label="Задачі"></nav>
+ <div id="task"></div>
+ <div class="row ft"><button id="prev">Назад</button><button class="go" id="next">Далі</button></div>
+ <div class="ask" id="ask" hidden><p id="askt"></p><div class="row"><button class="go" id="yes">Так, завершити</button><button id="no">Повернутися</button></div></div>
+</section>
+<section id="end" hidden>
+ <div class="score" id="score"></div>
+ <h2>Звіт для вчителя</h2>
+ <textarea class="txt" id="rep" readonly aria-label="Звіт"></textarea>
+ <div class="row" style="margin-bottom:34px"><button class="go" id="copy">Скопіювати звіт</button><span id="cp" role="status">Скопіюй і надішли вчителю.</span></div>
+ <h2>Що вже виходить, а що повторити</h2><ul class="res" id="sk"></ul>
+ <h2>Задачі</h2><ol class="res" id="res"></ol>
+ <button id="again">Пройти ще раз</button>
+</section>
+</main>
+<script>
+{
+/* ---------- ЗАВДАННЯ ----------
+ q: запитання; o: варіанти (ПЕРШИЙ правильний, на екрані перемішуються); або a: числова відповідь, u: одиниця */
+const PL='20,195 90,110 305,110 235,195';
+const obl=(t,o,b)=>({pg:[PL],p:{[t]:[120,30],[o]:[120,150],[b]:[225,150]},s:[t+o,t+b],d:[o+b]});
+const two=(t,o)=>({pg:[PL],p:{[t]:[160,25],[o]:[160,135],B:[90,170],C:[235,150]},s:[t+o,t+'B',t+'C'],d:[o+'B',o+'C']});
+const T={
+t1:{n:'Довжина похилої',c:'З точки A до площини α проведено перпендикуляр AO і похилу AB. Похила утворює з перпендикуляром кут 60°, а її проекція на площину α дорівнює a.',f:obl('A','O','B'),q:[
+ {q:'Який відрізок є проекцією похилої AB на площину α?',o:['OB','AO','AB','Проекцією є точка O']},
+ {q:'Який кут утворює похила AB із площиною α?',o:['30°','60°','90°','120°']},
+ {q:'Яка рівність правильна для трикутника AOB?',o:['sin 60° = OB / AB','cos 60° = OB / AB','tg 60° = OB / AB','sin 60° = AO / AB']},
+ {q:'Знайдіть довжину похилої AB.',o:['2a√3 / 3','2a','a√3 / 2','a√3']}]},
+t2:{n:'Кут між похилою і площиною',c:'З точки B до площини α проведено перпендикуляр BO і похилу BC. Довжина похилої дорівнює 36 см, а її проекція на площину α дорівнює 18 см.',f:obl('B','O','C'),q:[
+ {q:'Який кут є кутом між похилою BC і площиною α?',o:['∠BCO','∠CBO','∠BOC']},
+ {q:'Чому дорівнює косинус кута між похилою і площиною?',o:['1/2','2','√3/2','1/3']},
+ {q:'Знайдіть кут між похилою BC і площиною α.',o:['60°','30°','45°','90°']},
+ {q:'Знайдіть відстань від точки B до площини α.',o:['18√3 см','18 см','18√5 см','54 см']}]},
+t3:{n:'Відстань від середини відрізка',c:'Відрізок AB не перетинає площину α. Його кінці віддалені від площини на 8 см і 24 см. Точка M — середина відрізка AB, а A₁, B₁ і M₁ — проекції точок A, B і M на площину α.',f:{pg:[PL],p:{A:[90,105,-10,2],B:[230,25],M:[160,65,-6,-10],'A₁':[90,160],'M₁':[160,160,0,20],'B₁':[230,160]},s:['A-B'],d:['A-A₁','B-B₁','M-M₁','A₁-B₁']},q:[
+ {q:'Якою фігурою є чотирикутник ABB₁A₁?',o:['Прямокутна трапеція','Прямокутник','Ромб','Рівнобічна трапеція']},
+ {q:'Чим є відрізок MM₁ у цьому чотирикутнику?',o:['Середньою лінією','Висотою','Діагоналлю','Бічною стороною']},
+ {q:'Знайдіть відстань від точки M до площини α.',a:16,u:'см'},
+ {q:'Нехай тепер відрізок AB перетинає площину α, а відстані від його кінців до площини ті самі: 8 см і 24 см. Знайдіть відстань від його середини до площини.',a:8,u:'см'}]},
+t4:{n:'Дві похилі під кутом 30° до площини',c:'З точки A до площини α проведено похилі AB і AC, які утворюють із площиною α кути по 30°. Кут між похилими дорівнює 60°, BC = 10 см. AO — перпендикуляр до площини.',f:{...two('A','O'),s:['AO','AB','AC','BC']},q:[
+ {q:'Порівняйте довжини похилих AB і AC.',o:['AB = AC','AB > AC','AB < AC','Порівняти неможливо']},
+ {q:'Який трикутник ABC?',o:['Рівносторонній','Прямокутний','Тупокутний','Різносторонній']},
+ {q:'Знайдіть довжину похилої AB.',a:10,u:'см'},
+ {q:'Знайдіть відстань від точки A до площини α.',a:5,u:'см'}]},
+t5:{n:'Точка, рівновіддалена від сторін',c:'Точка M віддалена на 5 см від кожної зі сторін трикутника ABC. AB = 13 см, BC = 14 см, AC = 15 см. Точка O — проекція точки M на площину трикутника, вона лежить усередині трикутника.',f:{pg:[],p:{A:[45,150],B:[185,190],C:[285,130],M:[165,30],O:[165,158,10,5]},s:['AB','BC','AC'],d:['MO']},q:[
+ {q:'Чим є точка O для трикутника ABC?',w:1,o:['Центром вписаного кола','Центром описаного кола','Точкою перетину медіан','Точкою перетину висот']},
+ {q:'Знайдіть площу трикутника ABC.',a:84,u:'см²'},
+ {q:'Знайдіть радіус кола, вписаного в трикутник ABC.',a:4,u:'см'},
+ {q:'Знайдіть відстань від точки M до площини трикутника.',a:3,u:'см'}]},
+t6:{n:'Похилі у відношенні 17 : 10',c:'З точки A до площини проведено дві похилі, довжини яких відносяться як 17 : 10. Їхні проекції дорівнюють 15 см і 6 см.',f:two('A','O'),q:[
+ {q:'Позначимо похилі 17x і 10x. Яка з них має проекцію 15 см?',o:['Похила 17x','Похила 10x','Будь-яка з них','Визначити неможливо']},
+ {q:'Яке рівняння відповідає умові?',w:1,o:['289x² − 225 = 100x² − 36','289x² + 225 = 100x² + 36','289x² − 36 = 100x² − 225','17x − 15 = 10x − 6']},
+ {q:'Знайдіть довжину більшої похилої.',a:17,u:'см'},
+ {q:'Знайдіть відстань від точки A до площини.',a:8,u:'см'}]}
+};
+/* ---------- ДІАГНОСТИКА: вміння для кожного запитання і типові помилки за відповіддю ---------- */
+const K={A:'Перпендикуляр, похила, проекція',B:'Кут між прямою і площиною',P:'Дві похилі з однієї точки',D:'Відстань від середини відрізка до площини',E:'Точка, рівновіддалена від сторін трикутника',H:'Синус, косинус, тангенс у прямокутному трикутнику',G:'Опорні факти планіметрії'};
+const Q={t10:'A',t11:'B',t12:'H',t13:'A',t20:'B',t21:'H',t22:'B',t23:'A',t30:'G',t31:'G',t32:'D',t33:'D',t40:'P',t41:'G',t42:'G',t43:'B',t50:'E',t51:'G',t52:'G',t53:'E',t60:'P',t61:'P',t62:'P',t63:'P'};
+/* складність за номером запитання в задачі */
+const LV=[['Прості (розуміння умови)',[0]],['Середні (застосування правила)',[1,2]],['Складні (розв\'язання)',[3]]];
+const nr='не добуто квадратний корінь';
+const pf='довжини відняли без теореми Піфагора';
+const M={
+t10:{'AO':'перпендикуляр сплутано з проекцією','AB':'похилу сплутано з проекцією','Проекцією є точка O':'основу перпендикуляра сплутано з проекцією похилої'},
+t11:{'60°':'кут із перпендикуляром узято як кут із площиною'},
+t12:{'cos 60° = OB / AB':'протилежний катет сплутано з прилеглим','sin 60° = AO / AB':'протилежний катет сплутано з прилеглим','tg 60° = OB / AB':'тангенс сплутано із синусом'},
+t13:{'2a':'використано косинус замість синуса','a√3 / 2':'проекцію помножено на синус замість ділення','a√3':'використано тангенс замість синуса'},
+t20:{'∠CBO':'знайдено кут із перпендикуляром, а не з площиною','∠BOC':'узято прямий кут між перпендикуляром і проекцією'},
+t21:{'2':'похилу поділено на проекцію, а не навпаки','√3/2':'сплутано синус і косинус'},
+t22:{'30°':'сплутано синус і косинус або знайдено кут із перпендикуляром'},
+t23:{'18 см':pf,'18√5 см':'квадрати додано замість віднімання','54 см':'довжини просто додано'},
+t30:{'Прямокутник':'не враховано, що відстані від A і B різні','Ромб':'не враховано, що відстані від A і B різні','Рівнобічна трапеція':'не враховано, що AA₁ і BB₁ перпендикулярні до площини'},
+t32:{'8':'піврізниця замість півсуми відстаней','32':'суму відстаней не поділено на 2'},
+t33:{'16':'не враховано, що точки по різні боки площини, або різницю не поділено на 2'},
+t40:{'Порівняти неможливо':'не використано рівність кутів із площиною'},
+t43:{'10':'знайдено довжину похилої, а не відстань до площини','8.7':'косинус замість синуса','8.66':'косинус замість синуса'},
+t50:{'Центром описаного кола':'сплутано рівновіддаленість від сторін і від вершин'},
+t51:{'42':'знайдено периметр, а не площу','91':'площу обчислено як для прямокутного трикутника','97.5':'площу обчислено як для прямокутного трикутника','105':'площу обчислено як для прямокутного трикутника'},
+t52:{'2':'площу поділено на периметр замість півпериметра','8.1':'знайдено радіус описаного кола','8.125':'знайдено радіус описаного кола','8.13':'знайдено радіус описаного кола'},
+t53:{'9':nr,'1':pf},
+t60:{'Похила 10x':'не враховано, що більша похила має більшу проекцію','Будь-яка з них':'не враховано, що більша похила має більшу проекцію','Визначити неможливо':'не враховано, що більша похила має більшу проекцію'},
+t61:{'289x² + 225 = 100x² + 36':'квадрати проекцій додано замість віднімання','289x² − 36 = 100x² − 225':'переплутано, якій похилій відповідає яка проекція','17x − 15 = 10x − 6':'не застосовано теорему Піфагора'},
+t62:{'10':'знайдено меншу похилу','1':'знайдено x, але не довжину похилої'},
+t63:{'64':nr,'2':pf,'4':pf}};
+const mis=(k,q,v)=>{const m=M[k]||{};return q.o?m[v]:m[String(num(v.replace(/\s*(см²|см2|см)$/i,'')))]};
+const $=i=>document.getElementById(i),KEY='perp-test-3',VER=3;
+let S={v:'start',try:0,ver:VER};
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const bal=n=>n+(n%10==1&&n%100!=11?' бал':n%10>1&&n%10<5&&(n%100<10||n%100>20)?' бали':' балів');
+const tm=ms=>{const s=Math.round(ms/1000),h=s/3600|0,m=(s%3600)/60|0;return(h?h+' год ':'')+(h||m?m+' хв ':'')+s%60+' с'};
+const clk=ms=>{const s=ms/1000|0;return(s/60|0)+':'+String(s%60).padStart(2,'0')};
+const ids=()=>Object.keys(T);
+const num=v=>/^[+-]?\d+([.,]\d+)?$/.test(v)?+v.replace(',','.'):NaN;
+const ans=(id,i)=>String((S.a||{})[id+i]??'').trim();
+const good=(id,i)=>{const q=T[id].q[i],v=ans(id,i);return q.o?v===q.o[0]:num(v.replace(/\s*(см²|см2|см)$/i,''))===q.a};
+const spent=()=>Object.values(S.t).reduce((a,b)=>a+b,0);
+function tick(){if(S.v!='test')return;const n=Date.now(),id=ids()[S.i];S.t[id]=(S.t[id]||0)+Math.max(0,n-S.last);S.last=n;save();const c=$('clk');if(c)c.textContent='Задача '+clk(S.t[id])+' · усього '+clk(spent())}
+
+function fig(f){const P=f.p,sg=(k,x)=>{const [a,b]=k.includes('-')?k.split('-'):[...k];return`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="var(--${x?'soft':'ink'})" stroke-width="2" ${x?'stroke-dasharray="6 5"':''}/>`};
+const c=Object.values(P),cx=c.reduce((s,q)=>s+q[0],0)/(c.length||1);
+return`<svg class="fig" viewBox="0 0 325 220" role="img" aria-label="Рисунок до задачі">`
++f.pg.map((g,i)=>`<polygon points="${g}" fill="var(--blue)" fill-opacity="${i?.22:.12}" stroke="var(--blue)" stroke-width="1.5"/>`).join('')
++(f.sh?`<polygon points="${f.sh}" fill="var(--red)" fill-opacity=".2" stroke="var(--red)" stroke-width="1.5"/>`:'')
++(f.v||[]).map(v=>`<line x1="${v[0]}" y1="${v[1]}" x2="${v[0]}" y2="${v[2]}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 5"/>`).join('')
++f.d.map(k=>sg(k,1)).join('')+f.s.map(k=>sg(k)).join('')
++Object.entries(P).map(([k,[x,y,dx=x<cx?-9:9,dy=y<80?-3:16]])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="var(--red)"/><text x="${x+dx}" y="${y+dy}" text-anchor="${dx<0?'end':'start'}">${k}</text>`).join('')
++(f.pg[0]===PL?'<text x="272" y="128">α</text>':f.pg.length?'<text x="235" y="198">α</text><text x="276" y="36">β</text>':'')+'</svg>'}
+
+function nav(){$('nav').innerHTML=ids().map((id,i)=>`<button data-i="${i}" aria-label="Задача ${i+1}" ${i==S.i?'aria-current="step"':''} class="${T[id].q.every((_,j)=>ans(id,j))?'done':''}">${i+1}</button>`).join('')+'<span class="clock" id="clk"></span>'}
+function task(){const id=ids()[S.i],t=T[id];nav();
+$('task').innerHTML=`<div class="task">${fig(t.f)}<div><p class="pt">Задача ${S.i+1} з ${ids().length}, ${bal(t.q.length)}</p><h2>${t.n}</h2><p class="cond">${t.c}</p>`+t.q.map((q,j)=>`<div class="q"><p id="l${id+j}">${t.q.length>1?(j+1)+'. ':''}${q.q}</p>`+(q.o?`<div class="op ${q.w?'w':''}" role="group" aria-labelledby="l${id+j}">${S.o[id+j].map(k=>`<button data-k="${id+j}" data-o="${k}" aria-pressed="${ans(id,j)===q.o[k]}">${q.o[k]}</button>`).join('')}</div>`:`<div class="num"><input class="txt" id="i${id+j}" data-k="${id+j}" inputmode="decimal" autocomplete="off" maxlength="12" aria-labelledby="l${id+j}" placeholder="Число"><span>${q.u}</span></div>`)+`<button class="dk" data-dk="${id+j}" aria-pressed="${ans(id,j)==='?'}">Не знаю</button></div>`).join('')+'</div></div>';
+t.q.forEach((q,j)=>{if(!q.o)$('i'+id+j).value=ans(id,j)==='?'?'':ans(id,j)});
+$('prev').disabled=!S.i;$('prev').style.visibility=S.i?'':'hidden';$('next').textContent=S.i<ids().length-1?'Далі':'Завершити роботу';$('ask').hidden=true;tick()}
+function goTo(i){tick();S.i=i;save();task();scrollTo(0,0)}
+
+function finish(){tick();S.v='end';S.fin=Date.now();save();show()}
+function end(){let lv=[0,0,0,0],ok=0,bad=0,no=0,dk=0,all=0;const li=[],rp=[],sk={},er=[];
+ids().forEach((id,i)=>{const t=T[id];let g=0;const st=t.q.map((q,j)=>{all++;const v=ans(id,j),y=good(id,j);y?(ok++,g++,lv[j]++):v==='?'?dk++:v?bad++:no++;const c=sk[Q[id+j]]??=[0,0];c[1]++;if(y)c[0]++;const m=!y&&v&&v!=='?'&&mis(id+j,q,v);if(m)er.push(`- задача ${i+1}, запитання ${j+1}: ${m}`);return{v,y,m,u:q.o?'':v&&!/см/i.test(v)?' '+q.u:''}});
+const w=s=>s.y?'правильно':s.v==='?'?'не знає':s.v?'неправильно':'без відповіді';
+rp.push(`${i+1}. ${t.n}: ${g} з ${t.q.length} б., час ${tm(S.t[id]||0)}`,...st.map((s,j)=>`   ${j+1}) ${w(s)}${s.v&&s.v!=='?'?` (відповідь: ${s.v}${s.u})`:''}`));
+li.push(`<li><strong>${i+1}. ${t.n}</strong><span class="t">${tm(S.t[id]||0)}</span><span>${st.map((s,j)=>`<span class="${s.y?'y':'n'}">${j+1}) ${w(s)}</span>`).join(', ')}</span></li>`)});
+const G=[['Засвоєно',c=>c[0]/c[1]>=.8],['Засвоєно частково',c=>c[0]/c[1]>=.4&&c[0]/c[1]<.8],['Потребує повторення',c=>c[0]/c[1]<.4]].map(([n,f])=>[n,Object.keys(K).filter(k=>sk[k]&&f(sk[k]))]).filter(x=>x[1].length);
+const dg=['ДІАГНОСТИКА',...G.flatMap(([n,a])=>[n+':',...a.map(k=>`- ${K[k]} (${sk[k][0]} з ${sk[k][1]})`)]),'','ЗА СКЛАДНІСТЮ',...LV.map(([n,a])=>`${n}: ${a.reduce((x,j)=>x+lv[j],0)} з ${a.length*ids().length}`),...(er.length?['','ЙМОВІРНІ ПОМИЛКИ',...er]:[])];
+$('sk').innerHTML=G.flatMap(([n,a])=>a.map(k=>`<li><strong>${K[k]}</strong><span class="t">${sk[k][0]} з ${sk[k][1]}</span><span class="${n==='Засвоєно'?'y':n==='Потребує повторення'?'n':''}">${n}</span></li>`)).join('');
+const d=new Date(S.beg),f=new Date(S.fin),h=x=>x.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+$('rep').value=[`Діагностична робота: Перпендикулярність у просторі`,`Учень: ${S.nm}${S.kl?', '+S.kl:''}`,`Дата: ${d.toLocaleDateString('uk-UA')}, ${h(d)}–${h(f)}`,`Спроба: ${S.try}`,'',`РЕЗУЛЬТАТ: ${ok} з ${all}`,`Правильно: ${ok}`,`Неправильно: ${bad}`,`Не знаю: ${dk}`,`Без відповіді: ${no}`,`Загальний час: ${tm(spent())}`,'',...dg,'','ПО ЗАДАЧАХ',...rp].join('\n');
+$('score').innerHTML=[['Бали',ok+' з '+all],['Неправильно',bad],['Не знаю або пропущено',dk+no],['Час',clk(spent())]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');$('res').innerHTML=li.join('');$('cp').textContent='Скопіюй і надішли вчителю.'}
+
+function show(){for(const v of['start','test','end'])$(v).hidden=S.v!=v;
+$('sub').textContent=S.v=='start'?'Геометрія, 10 клас. Діагностика знань':S.nm+(S.kl?', '+S.kl:'');
+if(S.v=='start'){$('nm').value=S.nm||'';$('kl').value=S.kl||''}
+if(S.v=='test')task();if(S.v=='end')end();scrollTo(0,0)}
+
+$('nm').oninput=e=>{S.nm=e.target.value;save()};$('kl').oninput=e=>{S.kl=e.target.value;save()};
+$('go').onclick=()=>{const n=$('nm').value.trim().replace(/\s+/g,' ');
+if(!n){$('e1').textContent="Впиши прізвище та ім'я.";$('nm').focus();return}
+$('e1').textContent='';const now=Date.now();
+S={v:'test',nm:n,kl:$('kl').value.trim(),ver:VER,i:0,a:{},t:{},o:{},beg:now,last:now,try:(S.try||0)+1};
+for(const id of ids())T[id].q.forEach((q,j)=>{if(q.o){const m=q.o.map((_,k)=>k);for(let x=m.length-1;x;x--){const y=Math.random()*(x+1)|0;[m[x],m[y]]=[m[y],m[x]]}S.o[id+j]=m}});
+save();show()};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.i)};
+$('task').onclick=e=>{const w=e.target.closest('[data-dk]');if(w){const k=w.dataset.dk,on=S.a[k]==='?';S.a[k]=on?'':'?';w.setAttribute('aria-pressed',!on);const c=w.parentNode,f=c.querySelector('input');if(f)f.value='';c.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',false));save();nav();tick();return}
+const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.k;S.a[k]=T[k.slice(0,2)].q[k[2]].o[b.dataset.o];save();for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);b.closest('.q').querySelector('.dk').setAttribute('aria-pressed',false);nav();tick()};
+$('task').oninput=e=>{S.a[e.target.dataset.k]=e.target.value;e.target.closest('.q').querySelector('.dk').setAttribute('aria-pressed',false);save();nav();tick()};
+$('prev').onclick=()=>goTo(S.i-1);
+$('next').onclick=()=>{if(S.i<ids().length-1)return goTo(S.i+1);
+const m=ids().map((id,i)=>T[id].q.some((_,j)=>!ans(id,j))?i+1:0).filter(Boolean);
+$('askt').textContent=(m.length?'Є запитання без відповіді у задачах: '+m.join(', ')+'. ':'Усі відповіді записано. ')+'Після завершення змінити відповіді не можна. Завершити роботу?';$('ask').hidden=false;$('yes').focus()};
+$('yes').onclick=finish;$('no').onclick=()=>{$('ask').hidden=true};
+$('copy').onclick=async()=>{const r=$('rep');let ok=false;try{await navigator.clipboard.writeText(r.value);ok=true}catch(e){r.focus();r.select();try{ok=document.execCommand('copy')}catch(_){}}
+$('cp').textContent=ok?'Скопійовано. Встав у повідомлення вчителю.':'Текст виділено. Скопіюй його вручну.'};
+$('again').onclick=()=>{S={v:'start',nm:S.nm,kl:S.kl,try:S.try,ver:VER};save();show()};
+setInterval(tick,1000);
+const h=window.claude?.hot;h?.snapshot?.(()=>S);
+const boot=d=>{if(d?.v&&d.ver===VER)S=d;show()};
+h?.ready?h.ready(boot):boot(h?.data);
+}
+</script></body></html>
