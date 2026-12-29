@@ -221,11 +221,11 @@ let S=null,act=null,sum=0,from=0;
 const show=id=>{for(const x of['home','intro','play','end'])$(x).hidden=x!=id;scrollTo(0,0)};
 const who=()=>({name:$('nm').value.trim().replace(/\s+/g,' '),cls:$('cl').value.trim()});
 const pk=()=>'best2-'+(who().name+'|'+who().cls).toLowerCase();
-function home(){
-  S=null;const best=mem.get(pk(),{});
+function tiles(){
+  const best=mem.get(pk(),{});
   $('lv').innerHTML=LV.map((l,i)=>`<button data-l="${i+1}"><span>${i+1}. ${l.t}</span>${l.e?`<span class="ex row" style="gap:.25em">${expr(l.e)}</span>`:''}${best[i+1]?`<small>Найкраще: ${best[i+1]}</small>`:''}</button>`).join('');
-  show('home');
 }
+function home(){S=null;tiles();show('home')}
 function intro(lv){
   const w=who();$('ask').hidden=!!(w.name&&w.cls);
   if(!w.name||!w.cls){(w.name?$('cl'):$('nm')).focus();return}
@@ -315,7 +315,7 @@ function over(){
 let busy=false;
 async function send(){
   const st=x=>$('es').textContent=x;
-  if(!ENDPOINT)return st('Запис результатів ще не підключено.');
+  if(!ENDPOINT)return st('Тут результати не записуються. Для запису відкрийте посилання для учнів.');
   if(busy)return;busy=true;
   try{
     let q;while((q=mem.get('queue',[])).length){
@@ -350,7 +350,7 @@ $('ok').onclick=check;$('nx').onclick=next;
 $('hp').onclick=()=>{const t=S.t;say('',t.ty=='one'?'Уяви цілу плитку, поділену на частини.':t.op=='+'?'Цілі додаємо до цілих, частинки до частинок.':t.shift?`Візьми одну цілу і поділи її на ${t.d} частин.`:'Цілі віднімаємо від цілих, частинки від частинок.',pic())};
 document.querySelectorAll('.bk').forEach(b=>b.onclick=home);
 $('lv').onclick=e=>{const b=e.target.closest('button');if(b)intro(+b.dataset.l)};
-for(const i of['nm','cl']){$(i).value=mem.get(i,'');$(i).oninput=()=>{mem.set(i,$(i).value);$('ask').hidden=true};$(i).onchange=home}
+for(const i of['nm','cl']){$(i).value=mem.get(i,'');$(i).oninput=()=>{mem.set(i,$(i).value);$('ask').hidden=true;tiles()}}
 $('sky').innerHTML=Array.from({length:18},(_,i)=>{const z=4+i%4*2,s=12+i*7%11;return`<i style="left:${(i*37+5)%100}%;width:${z}px;height:${z}px;animation-duration:${s}s;animation-delay:-${i*2.3%s}s"></i>`}).join('');
 home();if(ENDPOINT&&mem.get('queue',[]).length)send();
 </script></body></html>
