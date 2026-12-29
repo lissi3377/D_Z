@@ -238,7 +238,7 @@ function start(lv,fix){
   sum=0;from=document.hidden?0:Date.now();show('play');draw();
 }
 function draw(){
-  const t=S.t=S.list[S.i];S.try=0;S.nudge=0;S.done=false;S.pic=false;S.fi=S.fr=false;$('rem').hidden=S.i<4||S.lv==6||S.fix;$('rem').textContent='Перш ніж перевірити, подивись на свій дріб. '+(t.op=='+'?'Чисельник менший від знаменника? ':'')+'Дріб уже не скорочується?';
+  const t=S.t=S.list[S.i];S.try=0;S.nudge=0;S.done=false;S.pic=false;S.fi=S.fr=false;$('rem').hidden=S.i<4||S.lv==6||S.fix;$('rem').textContent='Перш ніж перевірити, подивись на свій дріб. '+(t.op=='+'?'Чисельник менший від знаменника? ':'')+'Дріб уже нескоротний?';
   $('pt').textContent=S.fix?'Виправляємо помилки':LV[S.lv-1].t;
   $('q').innerHTML=t.kind=='one'?'Запиши одиницю дробом.':t.kind=='fill'?'Скільки не вистачає до одиниці?':'Обчисли.';
   const inp=(id,l)=>`<input id="${id}" inputmode="none" maxlength="3" autocomplete="off" aria-label="${l}">`;

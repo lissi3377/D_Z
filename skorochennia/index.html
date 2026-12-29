@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тренажер скорочення дробів</title>
+<meta name="claude:search" content="Тренажер з математики для 5 класу: ознаки подільності, спільний дільник, НСД, скорочення дробів по кроках, через розклад на множники і в добутках. Учень вибирає рівень, розв'язує нові приклади й отримує підказки. Новорічний стиль зі сніговиком. Simplifying fractions practice, cross-cancelling game.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f5040;--snow:#f4fbf8;--ink:#14352b;--card:#fff;--choc:#d3263a;--edge:#8d1424;--pink:#ffc53d;--main:#d3263a;--on:#fff;--soft:#e3f2ec;--ok:#17663a;--bad:#b3182c;--gold:#ffc53d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--snow);min-height:100vh;font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{position:relative;z-index:1;max-width:920px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}h2{font-size:26px;line-height:1.15;margin:0 0 12px}p{margin:0 0 12px}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:10px 20px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.go{background:var(--main);color:var(--on)}
+input{color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.card :focus-visible{outline-color:#1668d8}
+#sky i{position:fixed;top:-12px;border-radius:50%;background:#fff;opacity:.75;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,105vh)}}
+.card{color:var(--ink);background:var(--card);border-radius:24px;padding:clamp(16px,4vw,32px)}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em}.f b{font-weight:inherit;padding:0 .18em}.f b:first-child{border-bottom:.09em solid currentColor}
+.m{display:inline-flex;align-items:center;white-space:nowrap}.m i{font-style:normal}
+.eq{white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div id="sky" aria-hidden="true"></div><main>
+
+<style>
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;margin-bottom:24px}
+.pic svg{display:block;width:100%;max-height:290px}
+.who{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:20px}
+.who label{font-weight:500;font-size:15px}.who input{display:block;width:100%;height:50px;border:2px solid var(--edge);border-radius:12px;background:var(--card);padding:0 12px;margin-top:4px}
+#lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#lv button{background:var(--choc);color:#fff;text-align:left;padding:28px 16px 14px;border-radius:14px;box-shadow:0 5px 0 var(--edge);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:136px}
+#lv button::before{content:'';position:absolute;inset:0 0 auto;height:18px;background:radial-gradient(circle at 16px 2px,var(--snow) 15px,transparent 15.5px) 0 0/32px 18px repeat-x}
+#lv .ex{font-size:24px;font-weight:500}#lv small{font-size:14px;font-weight:500}
+@media(max-width:620px){.hero{grid-template-columns:1fr}#lv{grid-template-columns:1fr 1fr}#lv button{padding:28px 12px 12px}#lv .ex{font-size:20px}}
+.bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.bar{display:flex;height:36px;border-radius:7px;overflow:hidden;border:2px solid var(--edge);background:var(--card)}
+.bar i{flex:1;border-right:2px solid var(--edge)}.bar i:last-child{border:0}
+.bar .a{background:var(--choc)}.bar .b{background:var(--pink)}
+.bar .x{background:repeating-linear-gradient(45deg,#7fa99b 0 3px,transparent 3px 8px)}
+</style>
+<section id="home">
+ <div class="hero"><div><h1>Скорочення дробів</h1><p>Від ознак подільності до складних дробів. Тренажер підкаже, якщо щось не виходить.</p></div>
+ <div class="pic"><svg viewBox="0 0 400 270" role="img" aria-label="Сніговик у шарфі біля засніжених ялинок">
+  <circle cx="70" cy="50" r="24" fill="#fff3c9"/><circle cx="80" cy="44" r="22" fill="#0f5040"/>
+  <path d="M0 200Q100 160 210 192T400 176V270H0Z" fill="#a9d6c8"/>
+  <g fill="#1f8a5b"><path d="M318 70L276 140H360Z"/><path d="M318 108L262 188H374Z"/><path d="M318 150L250 236H386Z"/><path d="M76 130L48 178H104Z"/><path d="M76 158L36 214H116Z"/></g>
+  <g fill="#146b45"><path d="M318 70L360 140H318Z"/><path d="M318 108L374 188H318Z"/><path d="M318 150L386 236H318Z"/><path d="M76 130L104 178H76Z"/><path d="M76 158L116 214H76Z"/></g>
+  <g fill="#f4fbf8"><path d="M318 70l-15 25q8 6 15 0 8 6 15 0z"/><path d="M76 130l-11 19q6 5 11 0 6 5 11 0z"/></g>
+  <path d="M0 232Q120 206 230 228T400 220V270H0Z" fill="#f4fbf8"/>
+  <g><circle cx="196" cy="196" r="54" fill="#fff"/><path d="M196 142a54 54 0 0 1 0 108q34-22 34-54t-34-54z" fill="#d5e9e3"/><circle cx="196" cy="120" r="37" fill="#fff"/><path d="M196 83a37 37 0 0 1 0 74q22-14 22-37t-22-37z" fill="#d5e9e3"/></g>
+  <path d="M160 146q36 20 72 0l3 14q-39 20-78 0z" fill="#d3263a"/><path d="M216 156l22 44-17 6-17-46z" fill="#a81a2c"/>
+  <rect x="158" y="80" width="76" height="9" rx="4" fill="#14352b"/><rect x="171" y="38" width="50" height="44" rx="4" fill="#14352b"/><rect x="171" y="67" width="50" height="10" fill="#ffc53d"/>
+  <g fill="#14352b"><circle cx="184" cy="113" r="4.5"/><circle cx="208" cy="113" r="4.5"/><circle cx="194" cy="184" r="5"/><circle cx="194" cy="206" r="5"/></g>
+  <path d="M195 121l36 9-36 5z" fill="#ff8a2b"/><path d="M184 137q11 8 23 1" fill="none" stroke="#14352b" stroke-width="3" stroke-linecap="round"/>
+  <g fill="none" stroke="#6b3a1e" stroke-width="6" stroke-linecap="round"><path d="M146 184L104 152m14 11l-17 3"/><path d="M247 184L276 160"/></g>
+ </svg></div></div>
+ <div class="who"><label>Прізвище<input id="nm" maxlength="40" autocomplete="off"></label><label>Клас<input id="cl" maxlength="8" placeholder="5-А" autocomplete="off"></label></div>
+ <p id="ask" role="alert" hidden style="color:var(--gold);font-weight:700">Спочатку впиши прізвище і клас.</p>
+ <div id="lv"></div>
+</section>
+
+<section id="intro" class="card" hidden>
+ <h2 id="it"></h2><p>Подивись, як це робити.</p><div id="ip" class="big"></div><ol id="is" class="steps"></ol>
+ <div class="row"><button class="go" id="st">Почати</button><button class="bk">До рівнів</button></div>
+</section>
+
+<style>
+.big{font-size:clamp(30px,7.5vw,48px);font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:.3em;margin:8px 0 20px}
+details{margin-bottom:18px}summary{font-weight:700;font-size:18px;cursor:pointer;padding:10px 0}
+.steps{padding-left:24px;font-size:19px;margin:18px 0}.steps li{margin-bottom:12px}
+#dots{display:flex;justify-content:space-between;gap:4px;margin:0 0 18px;padding:0 4px;background:linear-gradient(var(--gold),var(--gold)) 0 50%/100% 3px no-repeat}#dots i{flex:0 1 22px;aspect-ratio:1;border-radius:50%;border:2px solid var(--gold);background:var(--bg)}#dots .g{background:#5fd68f}#dots .r{background:#ff5a6e}#dots .n{background:var(--gold);box-shadow:0 0 0 4px #ffc53d66}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.top b{font-size:18px}.top button{flex:none}
+.ans{display:inline-flex;align-items:center;gap:8px}.ans input{width:1.6em;height:1.45em;padding:0;text-align:center;font-weight:700;border:3px solid var(--edge);border-radius:12px;background:var(--soft)}
+.ans .f{gap:6px}.ans .f hr{width:100%;margin:0;border:0;border-top:4px solid var(--ink)}
+#pad{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:520px;margin-bottom:14px}#pad button{padding:0;font-size:22px}
+#fb{margin-top:18px;font-size:18px}#fb .t{font-weight:700}.good{color:var(--ok)}.bad{color:var(--bad)}
+.key{font-size:15px;margin:10px 0}
+#rem{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:16px}
+#dv button{min-width:52px;padding:8px 12px;font-size:20px}#dv .on{background:var(--main);color:var(--on)}#dr{margin-top:12px;min-height:3em}
+
+#pick{gap:10px;margin:0 0 18px}#pick button{min-width:60px;font-size:22px}#pick .on{background:var(--ink);color:#fff}
+.pr{display:inline-flex;flex-direction:column;gap:8px;align-items:center}.pr hr{width:100%;margin:0;border:0;border-top:4px solid var(--ink)}.pr div{display:flex;align-items:flex-end;gap:.18em}
+.pr div:last-child{align-items:flex-start}
+.pr button{padding:4px 10px;min-width:48px;font-size:inherit;font-weight:700;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.pr .dn{flex-direction:column-reverse}
+.pr .on{background:var(--gold)}.pr .cut{background:none}
+.pr s{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--choc);opacity:.7}.pr small{font-size:.66em;line-height:1.2}.pr small s{text-decoration-thickness:2px}
+#tool{margin-bottom:14px}#tool p{margin-bottom:10px}#tool .row button{min-width:52px;font-size:20px;padding:8px 12px}
+.fl{font-size:24px;font-weight:700}.sm{font-size:19px}
+</style>
+<section id="play" hidden>
+ <div class="top"><b id="pt"></b><button class="bk">До рівнів</button></div>
+ <div id="dots" aria-hidden="true"></div>
+ <div class="card"><p id="q"></p><div id="ex" class="big"></div><div id="pick" class="row"></div><div id="tool"></div><div id="pad"></div>
+  <div class="row"><button class="go" id="ok">Перевірити</button><button id="no">Дріб нескоротний</button><button id="hp">Підказка</button><button class="go" id="nx" hidden>Далі</button></div>
+  <div id="fb" aria-live="polite"></div></div>
+</section>
+
+<section id="end" class="card" hidden>
+ <h2 id="eh"></h2><p id="ec" style="font-size:20px"></p><p id="es" role="status"></p><div id="ef"></div>
+ <div class="row"><button class="go" id="fx">Виправити помилки</button><button id="ag">Ще раз</button><button class="bk">До рівнів</button></div>
+</section>
+</main>
+<script>
+// Адреса вебзастосунку Google Apps Script, який записує результати в таблицю.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbx4dWRpKn9fqrxHUuWDZOUttjkg1QH4rDUjrdwINtEzXYUUTxVrdjraPKzB5SNqU2R_/exec";
+
+const $=i=>document.getElementById(i);
+const mem={get(k,z){try{return JSON.parse(localStorage.getItem('red5-'+k))??z}catch{return z}},set(k,v){try{localStorage.setItem('red5-'+k,JSON.stringify(v))}catch{}}};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const any=a=>a[R(0,a.length-1)];
+const rep=(n,c)=>Array(n).fill(c);
+const mix=a=>{for(let i=a.length;i-->1;){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const mul=a=>a.reduce((x,y)=>x*y,1);
+const F=(n,d)=>`<span class="f"><b>${n}</b><b>${d}</b></span>`;
+const Q=h=>`<span class="eq">${h}</span>`;
+const factors=n=>{const f=[];for(let p=2;n>1;p++)while(n%p==0){f.push(p);n/=p}return f};
+const K=[2,3,4,5,9,10];
+
+/* ---------- ознаки подільності ---------- */
+function sign(n,k){
+  const y=n%k==0,l=n%10,D=[...String(n)],s=D.reduce((a,b)=>a+ +b,0);
+  const end=y?`${n} ділиться на ${k}`:`${n} не ділиться на ${k}`;
+  if(k==2)return`остання цифра ${l} ${y?'парна':'непарна'}, тому ${end}`;
+  if(k==5||k==10)return`остання цифра ${l}, тому ${end}`;
+  if(k==3||k==9)return D.length>1?`сума цифр ${D.join(' + ')} = ${s} ${y?'ділиться':'не ділиться'} на ${k}, тому ${end}`:end;
+  if(k==4&&n>99)return`дві останні цифри утворюють число ${String(n).slice(-2)}, воно ${y?'ділиться':'не ділиться'} на 4, тому ${end}`;
+  return y?`${n} = ${k} · ${n/k}`:end;
+}
+const note=h=>h.length<2?`<span>${h[0]}</span>`:h.slice(1).reverse().map((v,i)=>`<small>${i?`<s>${v}</s>`:v}</small>`).join('')+`<s>${h[0]}</s>`;
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+
+/* ---------- завдання ---------- */
+function gen(q){
+  for(;;){
+    if(q=='div'||q=='div3'){const n=q=='div'?R(12,99):R(102,990);if(K.some(k=>n%k==0))return{q,ty:'div',n}}
+    if(q=='com'){const k=any([2,3,5,6,9,10,4]),a=k*R(2,9),b=k*R(2,9);if(a!=b&&a<100&&b<100&&K.some(x=>a%x==0&&b%x==0))return{q,ty:'com',a,b}}
+    if(q=='gcd'){const k=any([4,6,8,9,10,12,14,15]),a=k*R(1,6),b=k*R(2,7);if(a!=b&&gcd(a,b)==k&&a<=100&&b<=100)return{q,ty:'gcd',a,b,g:k}}
+    if(q=='r1'||q=='r2'||q=='fac'){
+      const k=q=='r1'?any([2,3,5]):q=='r2'?any([4,6,8,9,10,12,15]):any([4,6,9,10,12,14,15]),d=R(2,q=='fac'?10:12),n=R(1,d-1);
+      if(gcd(n,d)>1||d*k>100||q=='r1'&&d*k>45||q=='fac'&&n<2)continue;
+      return{q,ty:q=='fac'?'fac':'red',n:n*k,d:d*k,rn:n,rd:d,g:k};
+    }
+    if(q=='irr'||q=='firr'){const d=any([9,14,15,16,20,21,25,27,28,33,35]),n=R(4,d-1);if(gcd(n,d)==1&&factors(n).length>1)return{q,ty:q=='irr'?'red':'fac',n,d,rn:n,rd:d,g:1}}
+    if(q=='p1'||q=='p2'||q=='p3'){
+      const x=R(2,9),y=R(2,6),a=R(1,7),b=R(1,7),c=R(1,7),e=R(1,7);
+      let A,B;
+      if(q=='p1'){A=[a,x];B=[x,c]}
+      if(q=='p2'){A=[a*x,b];B=[c*x,e]}
+      if(q=='p3'){A=[a*x,b*y];B=[c*y,e*x]}
+      const N=mul(A),D=mul(B),g=gcd(N,D),rn=N/g,rd=D/g;
+      if([...A,...B].some(v=>v<2||v>48)||rn>=rd||rd>60)continue;
+      const same=A.some(v=>B.includes(v));
+      const pairs=A.map(u=>B.filter(v=>gcd(u,v)>1).length);
+      if(q=='p1'&&g!=x||q!='p1'&&same||q=='p2'&&g!=x||q=='p3'&&(!pairs[0]||!pairs[1]))continue;
+      return{q,ty:'prod',A:mix(A),B:mix(B),rn,rd,g,n:N,d:D};
+    }
+  }
+}
+const LV=[
+ {t:'Дільники числа (на що ділиться?)',x:'45',l:()=>[...rep(4,'div'),...rep(4,'div3')],p:'45',
+  s:()=>['На 2: остання цифра парна. 5 непарна, тож не ділиться.','На 5: остання цифра 0 або 5. Ділиться.','На 10: остання цифра 0. Не ділиться.','На 3: сума цифр ділиться на 3. 4 + 5 = 9, ділиться.','На 9: сума цифр ділиться на 9. 9 ділиться.','На 4: на 4 ділиться число з двох останніх цифр. 45 не ділиться.','Відповідь: на 3, 5 і 9.']},
+ {t:'Шукаємо спільний дільник',x:'18 і 24',l:()=>[...rep(4,'com'),...rep(4,'gcd')],p:'18 і 24',
+  s:()=>['Спільний дільник ділить обидва числа. 18 і 24 парні, отже це 2.','Сума цифр 1 + 8 = 9 і 2 + 4 = 6, отже це ще й 3.','Щоб знайти найбільший, розкладаємо на множники: 18 = 2 · 3 · 3, 24 = 2 · 2 · 2 · 3.','Спільні множники 2 і 3, тому НСД = 2 · 3 = 6.']},
+ {t:'Скорочуємо дріб (крок за кроком)',x:F(18,24),l:()=>[...rep(4,'r1'),'r2',...mix(['r2','r2','irr'])],p:F(18,24),
+  s:()=>[`Обидва числа парні. Ділимо на 2: ${Q(F(18,24)+' = '+F(9,12))}`,`9 і 12 діляться на 3: ${Q(F(9,12)+' = '+F(3,4))}`,`3 і 4 не мають спільних дільників, крім 1. Дріб ${F(3,4)} нескоротний. Готово.`,`Можна й одразу поділити на НСД, він дорівнює 6: ${Q(F(18,24)+' = '+F(3,4))}`]},
+ {t:'Скорочуємо дріб (розклади і закресли)',x:F('10 · 2','10 · 3'),l:()=>[...rep(3,'fac'),...mix(['fac','fac','fac','firr','firr'])],p:F(20,30),
+  s:()=>['Шукаємо число, на яке діляться і 20, і 30. Це 10.','Розкладаємо обидва: 20 = 10 · 2 і 30 = 10 · 3',`Закреслюємо 10 згори і знизу: ${Q(F('<s>10</s> · 2','<s>10</s> · 3')+' = '+F(2,3))}`,'Можна ділити й частинами: спочатку на 2, потім на 5. Вийде те саме.']},
+ {t:'Скорочуємо дріб (з множенням)',x:F('4 · 15','25 · 8'),l:()=>['p1','p1','p2','p2','p3',...mix(['p3','p3','p2'])],p:F('4 · 15','25 · 8'),
+  s:()=>['Не множ одразу: спочатку скорочуємо число згори з числом знизу.','4 і 8 ділимо на 4: закреслюємо їх і пишемо поруч маленькі 1 і 2.','15 і 25 ділимо на 5: закреслюємо і пишемо 3 і 5.',`Тепер множимо: ${Q(F('1 · 3','5 · 2')+' = '+F(3,10))}`]},
+ {t:'Перевір себе',l:()=>mix(['r1','r2','r2','r2','irr','irr','p1','p2','p3','p3'])}
+];
+const key=t=>[t.ty,t.n,t.d,t.a,t.b,t.A,t.B].join();
+function round(lv){const seen=new Set;return LV[lv-1].l().map(q=>{let t,c=0;do t=gen(q);while(seen.has(key(t))&&c++<200);seen.add(key(t));return t})}
+
+/* ---------- розв'язки ---------- */
+const bar=(n,d)=>`<div class="bar">${rep(n,'a').concat(rep(d-n,'')).map(x=>`<i class="${x}"></i>`).join('')}</div>`;
+const pic=(n,d,a,b)=>d<=30?`<p class="key">Плитка та сама, лише частини більші: дріб не змінився.</p><div style="display:grid;gap:8px;max-width:520px">${bar(n,d)}${bar(a,b)}</div>`:'';
+function steps(t){
+  if(t.ty=='div')return K.map(k=>cap(sign(t.n,k))+'.');
+  if(t.ty=='com')return[...K.filter(k=>t.a%k==0&&t.b%k==0).map(k=>`На ${k}: ${t.a} = ${k} · ${t.a/k}, ${t.b} = ${k} · ${t.b/k}`),'Інші числа ділять лише одне з двох або жодного.'];
+  if(t.ty=='gcd')return[`${t.a} = ${factors(t.a).join(' · ')}`,`${t.b} = ${factors(t.b).join(' · ')}`,`Спільні множники: ${factors(t.g).join(' · ')} = ${t.g}`,`НСД = ${t.g}`];
+  if(t.rd&&t.ty!='prod'&&t.g==1)return[`${t.n} = ${factors(t.n).join(' · ')}`,`${t.d} = ${factors(t.d).join(' · ')}`,'Спільних множників немає, тому дріб нескоротний.'];
+  if(t.ty=='red'){
+    let n=t.n,d=t.d;const s=factors(t.g).map(p=>{const o=`Ділимо на ${p}: ${Q(F(n,d)+' = '+F(n/p,d/p))}`;n/=p;d/=p;return o});
+    if(s.length>1)s.push(`Або одразу на НСД, він дорівнює ${t.g}: ${Q(F(t.n,t.d)+' = '+F(n,d))}`);
+    return s;
+  }
+  if(t.ty=='fac')return[`Шукаємо число, на яке діляться обидва. Це ${t.g}.`,`${t.n} = ${t.g} · ${t.rn}`,`${t.d} = ${t.g} · ${t.rd}`,`Закреслюємо ${t.g} згори і знизу. Залишається ${Q(F(t.rn,t.rd))}`,'Можна було розкласти й на менші множники, відповідь буде та сама.'];
+  const A=[...t.A],B=[...t.B],s=[];
+  for(let i=0;i<A.length;i++)for(let j=0;j<B.length;j++){const g=gcd(A[i],B[j]);if(g>1){s.push(`${A[i]} і ${B[j]} ділимо на ${g}: замість них ${A[i]/g} і ${B[j]/g}.`);A[i]/=g;B[j]/=g}}
+  s.push(`Множимо: ${Q(F(A.join(' · '),B.join(' · '))+' = '+F(t.rn,t.rd))}`);return s;
+}
+function why(c,n,d){ // c — дріб, який скорочували
+  if(n==c.n&&d==c.d)return'Дріб не змінився. Поділи чисельник і знаменник на спільний дільник.';
+  if(n&&c.n%n==0&&d==c.d)return'Поділено тільки чисельник. Ділити треба обидва числа.';
+  if(d&&c.d%d==0&&n==c.n)return'Поділено тільки знаменник. Ділити треба обидва числа.';
+  if(n&&d&&c.n%n==0&&c.d%d==0)return`Чисельник поділено на ${c.n/n}, а знаменник на ${c.d/d}. Ділити треба на одне й те саме число.`;
+  if(c.n-n==c.d-d&&n<c.n)return`Від обох чисел відняли ${c.n-n}. Але дріб скорочують діленням, а не відніманням.`;
+  if(n&&c.n%n==0)return`Чисельник поділено на ${c.n/n}. Перевір знаменник: ${c.d} : ${c.n/n}.`;
+  if(d&&c.d%d==0)return`Знаменник поділено на ${c.d/d}. Перевір чисельник: ${c.n} : ${c.d/d}.`;
+  return'Перевір ділення. Чисельник і знаменник треба поділити на одне й те саме число.';
+}
+
+/* ---------- гра ---------- */
+let S=null,act=null,sum=0,from=0;
+const show=id=>{for(const x of['home','intro','play','end'])$(x).hidden=x!=id;scrollTo(0,0)};
+const who=()=>({name:$('nm').value.trim().replace(/\s+/g,' '),cls:$('cl').value.trim()});
+const pk=()=>'best-'+(who().name+'|'+who().cls).toLowerCase();
+function tiles(){
+  const best=mem.get(pk(),{});
+  $('lv').innerHTML=LV.map((l,i)=>`<button data-l="${i+1}"><span>${i+1}. ${l.t}</span>${l.x?`<span class="ex">${l.x}</span>`:''}${best[i+1]?`<small>Найкраще: ${best[i+1]}</small>`:''}</button>`).join('');
+}
+function home(){S=null;tiles();show('home')}
+function intro(lv){
+  const w=who();$('ask').hidden=!!(w.name&&w.cls);
+  if(!w.name||!w.cls){(w.name?$('cl'):$('nm')).focus();return}
+  const l=LV[lv-1];if(!l.s)return start(lv);
+  $('it').textContent=l.t;$('ip').innerHTML=l.p;$('is').innerHTML=l.s().map(x=>`<li>${x}</li>`).join('');
+  $('st').onclick=()=>start(lv);show('intro');$('st').focus({preventScroll:true});
+}
+function start(lv,fix){
+  S={lv,fix:!!fix,list:fix?fix.map(t=>gen(t.q)):round(lv),i:0,res:[],red:0};
+  sum=0;from=document.hidden?0:Date.now();show('play');draw();
+}
+const dots=()=>$('dots').innerHTML=S.list.map((_,i)=>`<i class="${i<S.res.length?(S.res[i]?'g':'r'):i==S.i?'n':''}"></i>`).join('');
+const inp=(id,l)=>`<input id="${id}" inputmode="none" maxlength="4" autocomplete="off" aria-label="${l}">`;
+const box=()=>`<span class="ans"><span class="f">${inp('an','Чисельник')}<hr>${inp('ad','Знаменник')}</span></span>`;
+function say(c,h,x=''){$('fb').innerHTML=`<p class="t ${c}">${h}</p>${x}`}
+function keys(on){$('pad').hidden=$('ok').hidden=!on;if(on){act=document.querySelector('#ex .ans input');act?.focus({preventScroll:true})}}
+function draw(){
+  const t=S.t=S.list[S.i];S.try=0;S.miss=false;S.done=false;S.fr=false;S.chain=[{n:t.n,d:t.d}];
+  $('pt').textContent=S.fix?'Виправляємо помилки':LV[S.lv-1].t;
+  for(const i of['fb','tool','pick','ex'])$(i).innerHTML='';
+  $('hp').hidden=false;$('nx').hidden=true;$('no').hidden=t.ty!='red';dots();
+  if(t.ty=='div'||t.ty=='com'){
+    $('q').textContent=t.ty=='div'?'На які з цих чисел воно ділиться? Познач усі.':'На які з цих чисел діляться обидва? Познач усі.';
+    $('ex').innerHTML=t.ty=='div'?t.n:`${t.a} і ${t.b}`;
+    $('pick').innerHTML=K.map(k=>`<button data-k="${k}" aria-pressed="false">${k}</button>`).join('');
+    keys(false);$('ok').hidden=false;
+  }
+  if(t.ty=='gcd'){$('q').textContent='Знайди найбільший спільний дільник.';$('ex').innerHTML=`<span>НСД (${t.a}; ${t.b}) =</span><span class="ans">${inp('an','НСД')}</span>`;keys(true)}
+  if(t.ty=='red'){$('q').textContent='Скороти дріб. Якщо він нескоротний, натисни «Дріб нескоротний».';chain()}
+  if(t.ty=='fac'){S.f={a:[t.n],b:[t.d],x:[],y:[],s:null,k:0,end:false};fac()}
+  if(t.ty=='prod'){S.p={A:t.A.map(v=>[v]),B:t.B.map(v=>[v]),i:null,j:null};prod()}
+}
+function chain(){$('ex').innerHTML=S.chain.map(c=>F(c.n,c.d)+'<span>=</span>').join('')+box();keys(true)}
+
+/* розкладаємо обидва числа одночасно: a — згори, b — знизу; x, y — закреслені; s — вибране число; k — множник, який треба закреслити */
+const rest=(a,c)=>a[a.findIndex((_,i)=>!c.includes(i))];
+function fac(){
+  const t=S.t,f=S.f,u=rest(f.a,f.x),v=rest(f.b,f.y),left=!f.k&&!f.end;
+  $('q').textContent=f.k?`Закресли однакові множники: натисни ${f.k} згори і ${f.k} знизу.`:left?(f.x.length?'Шукай наступне спільне число. Якщо його немає, натисни «Дріб нескоротний».':'Знайди число, на яке діляться і чисельник, і знаменник. Якщо такого немає, натисни «Дріб нескоротний».'):'Запиши дріб, який залишився.';
+  const line=(a,c,s)=>`<div>${a.map((n,i)=>`<button data-${s}="${i}" class="${s=='w'?'dn ':''}${c.includes(i)?'cut':f.s&&f.s[0]==s&&f.s[1]==i?'on':''}">${note(c.includes(i)?[n,1]:[n])}</button>`).join('<span>·</span>')}</div>`;
+  const o=['an','ad'].map(i=>$(i)?.value||'');
+  $('ex').innerHTML=(f.a.length>1?F(t.n,t.d)+`<span>=</span><span class="pr">${line(f.a,f.x,'u')}<hr>${line(f.b,f.y,'w')}</span>`:F(t.n,t.d))+(f.k||left?'':`<span>=</span>${box()}`);
+  if($('an')){$('an').value=o[0];$('ad').value=o[1]}
+  $('tool').innerHTML=left?`<p class="fl">На що діляться і ${u}, і ${v}?</p><div class="row">${[2,3,4,5,6,7,8,9,10].map(k=>`<button data-p="${k}">${k}</button>`).join('')}</div>`:'';
+  $('no').hidden=!left;keys(!f.k&&!left);
+}
+/* добутки */
+const cur=a=>a.map(h=>h[h.length-1]);
+function prod(){
+  const p=S.p,A=cur(p.A),B=cur(p.B),left=A.some(u=>B.some(v=>gcd(u,v)>1));
+  $('q').textContent=left?'Спочатку скороти: натисни число згори, число знизу і вибери, на що їх поділити.':'Скоротили все, що можна. Тепер перемнож числа, що залишилися, і запиши дріб.';
+  const line=(a,s,o)=>`<div>${a.map((h,i)=>`<button data-${s}="${i}" class="${s=='w'?'dn ':''}${o===i?'on':''}">${note(h)}</button>`).join('<span>·</span>')}</div>`;
+  const v=['an','ad'].map(i=>$(i)?.value||'');
+  $('ex').innerHTML=`<span class="pr">${line(p.A,'u',p.i)}<hr>${line(p.B,'w',p.j)}</span><span>=</span>${box()}`;
+  $('an').value=v[0];$('ad').value=v[1];
+  $('tool').innerHTML=p.i!==null&&p.j!==null?`<p class="fl">На що діляться і ${A[p.i]}, і ${B[p.j]}?</p><div class="row">${[2,3,4,5,6,7,8,9,10].map(k=>`<button data-c="${k}">${k}</button>`).join('')}</div>`:'';
+  keys(p.i===null||p.j===null);
+}
+$('ex').addEventListener('click',e=>{
+  const b=e.target.closest('.pr button');if(!b||!S||S.done)return;const t=S.t,s=b.dataset.u!==undefined?'u':'w',i=+b.dataset[s];
+  if(t.ty=='prod'){const p=S.p,k=s=='u'?'i':'j';p[k]=p[k]===i?null:i;$('fb').innerHTML='';return prod()}
+  const f=S.f;if((s=='u'?f.x:f.y).includes(i))return;
+  if(!f.k)return;
+  const o=f.s;
+  if(o&&o[0]!=s){
+    const u=s=='u'?i:o[1],w=s=='w'?i:o[1];f.s=null;
+    if(f.a[u]!=f.b[w])say('bad',`${f.a[u]} і ${f.b[w]} різні. Закреслюємо лише однакові множники.`);
+    else{
+      if(f.a[u]!=f.k){say('bad',`Закресли спочатку ${f.k}.`);return fac()}
+      f.x.push(u);f.y.push(w);say('good',`Чисельник і знаменник поділили на ${f.k}.`);f.k=0;
+    }
+    return fac();
+  }
+  f.s=o&&o[1]==i?null:[s,i];$('fb').innerHTML='';fac();
+});
+$('tool').addEventListener('click',e=>{
+  const x=e.target.dataset;if(!S||S.done)return;
+  if(x.p){
+    const f=S.f,p=+x.p,u=rest(f.a,f.x),v=rest(f.b,f.y),bad=[u,v].filter(n=>n%p);
+    if(bad.length)return say('bad',bad.length>1?`Ні ${u}, ні ${v} на ${p} не ділиться. Спробуй інше число.`:`${u+v-bad[0]} ділиться на ${p}, а ${bad[0]} не ділиться. Потрібне число, на яке діляться обидва.`);
+    f.a.splice(f.a.length-1,1,p,u/p);f.b.splice(f.b.length-1,1,p,v/p);f.k=p;f.s=null;
+    say('good',`Так! ${u} = ${p} · ${u/p}, ${v} = ${p} · ${v/p}`);fac();
+  }
+  if(x.c){
+    const p=S.p,k=+x.c,a=cur(p.A)[p.i],b=cur(p.B)[p.j];
+    if(a%k||b%k)return say('bad',[a,b].filter(v=>v%k).map(v=>cap(sign(v,k))).join('. ')+'. Спробуй інше число.');
+    p.A[p.i].push(a/k);p.B[p.j].push(b/k);const more=gcd(a/k,b/k)>1;if(!more)p.i=p.j=null;
+    prod();say('good',`${a} : ${k} = ${a/k}, ${b} : ${k} = ${b/k}. `+(more?'Ці числа можна скоротити ще.':'Так!'));
+  }
+  if(x.v){
+    const k=+x.v,c=S.chain[S.chain.length-1];for(const b of e.target.parentNode.children)b.className=b==e.target?'on':'';
+    const y=c.n%k==0&&c.d%k==0;
+    $('dr').innerHTML=`<p>${cap(sign(c.n,k))}.<br>${cap(sign(c.d,k))}.</p><p class="t ${y?'good':''}">${y?`Підходить! Поділи обидва числа на ${k}.`:'Не підходить, спробуй інше.'}</p>`;
+  }
+});
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b||S.done)return;b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'))};
+const tester=()=>{$('tool').innerHTML=`<p>Перевір, на що діляться обидва числа:</p><div class="row">${[2,3,5,7,9,10].map(k=>`<button data-v="${k}">${k}</button>`).join('')}</div><div id="dr" style="margin-top:12px"></div>`};
+
+function wrong(h,help){S.try++;if(S.try>2)return finish(false);say('bad',h);if(S.try==2&&help)help()}
+function check(){
+  if(!S||S.done)return;const t=S.t;
+  if(t.ty=='div'||t.ty=='com'){
+    const on=[...$('pick').querySelectorAll('.on')].map(b=>+b.dataset.k),nums=t.ty=='div'?[t.n]:[t.a,t.b],yes=k=>nums.every(n=>n%k==0);
+    if(!on.length)return say('','Познач хоча б одне число.');
+    const bad=on.find(k=>!yes(k)),lost=K.filter(k=>yes(k)&&!on.includes(k));
+    if(bad)return wrong(cap(sign(nums.find(n=>n%bad),bad))+'.');
+    if(lost.length)return wrong(S.try?`Позначено не все. Перевір ${lost[0]}.`:'Усе позначене правильне, але це ще не всі числа.');
+    return finish(true);
+  }
+  const n=$('an')&&$('an').value!==''?+$('an').value:null,d=$('ad')&&$('ad').value!==''?+$('ad').value:null;
+  if(t.ty=='gcd'){
+    if(!n)return say('','Впиши число.');
+    if(n==t.g)return finish(true);
+    if(t.g%n==0){const k=factors(t.g/n)[0];return wrong(`${n} — спільний дільник, але не найбільший. ${t.a} : ${n} = ${t.a/n}, ${t.b} : ${n} = ${t.b/n}, і вони ще діляться на ${k}.`)}
+    const b=[t.a,t.b].find(v=>v%n);return wrong(`${b} не ділиться на ${n}.`,()=>$('tool').innerHTML=`<p class="fl">${t.a} = ${factors(t.a).join(' · ')}<br>${t.b} = ${factors(t.b).join(' · ')}</p>`);
+  }
+  if(!n||!d)return say('','Заповни чисельник і знаменник.');
+  const c=S.chain[S.chain.length-1],eq=n*t.rd==d*t.rn;
+  if(t.ty=='red'){
+    if(eq&&gcd(n,d)==1&&t.g>1&&S.lv!=6)return finish(true);
+    if(eq&&n<c.n){
+      S.chain.push({n,d});$('tool').innerHTML='';chain();
+      if(S.lv==6)return say('good','Поділено правильно. Якщо дріб скоротний, скорочуй далі. Якщо вже ні, натисни «Дріб нескоротний».');
+      return say('good','Правильно! Але ще не кінець: на що діляться ці числа?');
+    }
+    if(eq&&n>c.n)return wrong('Числа стали більшими. Щоб скоротити, треба ділити, а не множити.');
+    return wrong(t.g==1&&n==t.n&&d==t.d?'Якщо дріб нескоротний, натисни «Дріб нескоротний».':why(c,n,d),tester);
+  }
+  if(eq&&gcd(n,d)==1)return finish(true);
+  if(eq){if(!S.fr)S.red++;S.fr=S.miss=true;return say('bad',t.ty=='prod'?'Значення правильне, але дріб ще скоротний. Краще спочатку скоротити числа згори і знизу, а потім множити.':'Значення правильне, але дріб ще скоротний. Знайди, що ще можна закреслити.')}
+  if(t.ty=='prod'){const A=mul(cur(S.p.A)),B=mul(cur(S.p.B));
+    return wrong(n==A&&d!=B?'Чисельник правильний. Перевір знаменник.':d==B&&n!=A?'Знаменник правильний. Перевір чисельник.':'Перевір множення: згори множимо числа чисельника, знизу числа знаменника. Замість закресленого числа бери маленьке біля нього.')}
+  const f=S.f,A=rest(f.a,f.x),B=rest(f.b,f.y);
+  return wrong(gcd(A,B)>1?why({n:A,d:B},n,d):`Подивись, що залишилося незакресленим: ${A} згори і ${B} знизу.`);
+}
+$('no').onclick=()=>{
+  if(S.done)return;
+  if(S.t.ty=='fac'){
+    const f=S.f,u=rest(f.a,f.x),v=rest(f.b,f.y),g=gcd(u,v);
+    if(g==1){if(S.t.g==1)return finish(true);f.end=true;say('good','Так, спільних дільників, крім 1, більше немає.');return fac()}
+    if(!S.fr)S.red++;S.fr=S.miss=true;const p=factors(g)[0];
+    return wrong(S.try?`Дріб скоротний. ${cap(sign(u,p))}. ${cap(sign(v,p))}.`:'Цей дріб ще скоротний. Перевір ознаки для обох чисел.');
+  }
+  const c=S.chain[S.chain.length-1],g=gcd(c.n,c.d);
+  if(g==1)return finish(true);
+  if(!S.fr)S.red++;S.fr=S.miss=true;const p=factors(g)[0];
+  wrong(S.try?`Дріб скоротний. ${cap(sign(c.n,p))}. ${cap(sign(c.d,p))}.`:'Цей дріб скоротний: чисельник і знаменник мають спільний дільник. Знайди його.',tester);
+};
+$('hp').onclick=()=>{
+  const t=S.t;
+  if(t.ty=='div'||t.ty=='com')return say('','Пригадай ознаки.','<p>На 2: остання цифра парна.<br>На 5: остання цифра 0 або 5.<br>На 10: остання цифра 0.<br>На 3 і на 9: дивись на суму цифр.<br>На 4: дивись на дві останні цифри.</p>');
+  if(t.ty=='gcd')return say('','Розклади обидва числа на прості множники й перемнож спільні.',`<p class="fl">${t.a} = ${factors(t.a).join(' · ')}<br>${t.b} = ${factors(t.b).join(' · ')}</p>`);
+  if(t.ty=='red')return tester();
+  if(t.ty=='fac'){
+    const f=S.f,u=rest(f.a,f.x),v=rest(f.b,f.y),g=gcd(u,v);
+    if(f.k)return say('',`Число ${f.k} є і згори, і знизу. Натисни на обидва, і вони закресляться.`);
+    if(f.end)return say('','Запиши те, що залишилося незакресленим.');
+    if(g==1)return say('','Перевір по черзі 2, 3, 5 і 7. Якщо жодне не ділить обидва числа, дріб нескоротний.');
+    const k=factors(g)[0];return say('','Пригадай ознаки подільності для обох чисел.',`<p>${cap(sign(u,k))}.<br>${cap(sign(v,k))}.</p>`);
+  }
+  const A=cur(S.p.A),B=cur(S.p.B);for(const u of A)for(const v of B)if(gcd(u,v)>1)return say('',`Подивись на ${u} згори і ${v} знизу. На що діляться обидва?`);
+  say('','Усе скорочено. Перемнож числа згори, а потім числа знизу.');
+};
+function finish(ok){
+  const t=S.t;S.done=true;const good=ok&&!S.try&&!S.miss;S.res.push(good);dots();
+  if(ok)say('good',good?'Правильно!':'Тепер правильно!',t.ty=='red'&&t.g>1?pic(t.n,t.d,t.rn,t.rd):'');
+  else say('','Розберімо разом.',`<ol class="steps">${steps(t).map(x=>`<li>${x}</li>`).join('')}</ol>`+(t.ty=='red'&&t.g>1?pic(t.n,t.d,t.rn,t.rd):''));
+  $('tool').innerHTML='';for(const i of['ok','no','hp','pad'])$(i).hidden=true;$('nx').hidden=false;$('nx').focus({preventScroll:true});
+  document.querySelectorAll('#ex input').forEach(e=>e.readOnly=true);
+  if(S.res.length==S.list.length&&from){sum+=Date.now()-from;from=0}
+}
+function next(){if(!S||!S.done)return;S.i++;S.i<S.list.length?draw():over()}
+function over(){
+  const good=S.res.filter(Boolean).length,N=S.list.length,miss=S.list.filter((_,i)=>!S.res[i]);
+  $('eh').textContent=S.fix?(miss.length?'Уже краще!':'Помилки виправлено!'):good==N?'Усе правильно!':good>=N*.7?'Гарна робота!':'Потренуймося ще';
+  $('ec').textContent=`Правильно ${good} із ${N}.`;$('es').textContent='';
+  $('ef').innerHTML=S.red?`<p><b>Не скорочено до кінця: ${S.red}.</b> Наприкінці перевіряй, чи діляться чисельник і знаменник на 2, 3, 5 або 7.</p>`:'';
+  $('fx').hidden=!miss.length;$('fx').onclick=()=>start(S.lv,miss);$('ag').onclick=()=>start(S.lv);
+  if(!S.fix){
+    const b=mem.get(pk(),{}),o=parseInt(b[S.lv])||0;if(good>=o){b[S.lv]=`${good} із ${N}`;mem.set(pk(),b)}
+    const u=who();
+    mem.set('queue',[...mem.get('queue',[]),{id:Date.now().toString(36)+Math.random().toString(36).slice(2),name:u.name,cls:u.cls,right:good,wrong:N-good,sec:Math.round(sum/1000),level:`Скорочення: ${S.lv}. ${LV[S.lv-1].t}`,imp:0,red:S.red}].slice(-50));
+    send();
+  }
+  show('end');
+}
+
+/* ---------- запис у таблицю ---------- */
+let busy=false;
+async function send(){
+  const st=x=>$('es').textContent=x;
+  if(!ENDPOINT)return st('Тут результати не записуються. Для запису відкрийте посилання для учнів.');
+  if(busy)return;busy=true;
+  try{
+    let q;while((q=mem.get('queue',[])).length){
+      st('Надсилаємо результат…');
+      const r=await(await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(q[0])})).json();
+      if(!r.ok)throw 0;
+      mem.set('queue',mem.get('queue',[]).filter(x=>x.id!=q[0].id));
+    }
+    st('Результат надіслано вчителю.');
+  }catch{st('Немає зв\'язку. Результат збережено, він надішлеться пізніше.')}
+  busy=false;
+}
+
+/* ---------- кнопки ---------- */
+document.addEventListener('visibilitychange',()=>{
+  if(!S||S.res.length==S.list.length)return;
+  if(document.hidden){if(from)sum+=Date.now()-from;from=0}else if(!from)from=Date.now();
+});
+$('pad').innerHTML=[1,2,3,4,5,'⌫',6,7,8,9,0,'→'].map(k=>`<button data-k="${k}"${k=='⌫'?' aria-label="Стерти"':k=='→'?' aria-label="Наступна клітинка"':''}>${k}</button>`).join('');
+$('pad').onpointerdown=e=>e.preventDefault();
+$('pad').onclick=e=>{
+  const k=e.target.dataset.k;if(!k||!act)return;
+  if(k=='→'){const a=[...document.querySelectorAll('.ans input')];act=a[(a.indexOf(act)+1)%a.length]}
+  else if(k=='⌫')act.value=act.value.slice(0,-1);
+  else if(act.value.length<4)act.value+=k;
+  act.focus({preventScroll:true});
+};
+$('ex').addEventListener('focusin',e=>{if(e.target.matches('input'))act=e.target});
+$('ex').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,''));
+$('ex').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('input')){e.preventDefault();check()}});
+$('ok').onclick=check;$('nx').onclick=next;
+document.querySelectorAll('.bk').forEach(b=>b.onclick=home);
+$('lv').onclick=e=>{const b=e.target.closest('button');if(b)intro(+b.dataset.l)};
+for(const i of['nm','cl']){$(i).value=mem.get(i,'');$(i).oninput=()=>{mem.set(i,$(i).value);$('ask').hidden=true;tiles()}}
+$('sky').innerHTML=Array.from({length:18},(_,i)=>{const z=4+i%4*2,s=12+i*7%11;return`<i style="left:${(i*37+5)%100}%;width:${z}px;height:${z}px;animation-duration:${s}s;animation-delay:-${i*2.3%s}s"></i>`}).join('');
+home();if(ENDPOINT&&mem.get('queue',[]).length)send();
+</script></body></html>
