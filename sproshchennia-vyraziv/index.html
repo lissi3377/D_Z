@@ -179,7 +179,9 @@ const parse=s=>{
   return s.match(/[+-]?[^+-]+/g).map(m=>{const[,g,n,r]=m.match(/^([+-]?)(\d*)(.*)$/),e={};for(const[,l,p]of r.matchAll(/([a-z])(\d*)/g))e[l]=(e[l]||0)+(p===''?1:+p);return{k:(g=='-'?-1:1)*(n===''?1:+n),e}});
 };
 const showBuf=s=>s.replace(/([a-z])(\d+)/g,'$1<sup>$2</sup>').replace(/\+/g,' + ').replace(/-/g,(m,i)=>i?' − ':'−');
+let wait=0;
 function put(k){
+  clearTimeout(wait);
   if(!S||S.done)return;let b=S.buf;
   // Знак після готового добутку: перевіряємо його й переходимо до наступної пари
   if(/[+-]/.test(k)&&S.st=='p'&&cells(S.list[S.i])){
@@ -187,6 +189,7 @@ function put(k){
     if(U){
       const p=ps[S.n];
       if(S.n==ps.length-1)return say('','Це останній добуток. Натисни «Перевірити».');
+      if(S.n&&!/^[+-]/.test(b))return say('',NOSIGN);
       if(!same(U[0],p.c))return wrong(...whyProd(p.a,p.b,U[0]));
       step(U);S.buf=k;$('in').innerHTML=showBuf(k);return;
     }
@@ -195,7 +198,13 @@ function put(k){
   else if(/[+-]/.test(k))b=/[+-]$/.test(b)?b.slice(0,-1)+k:b+k;
   else if(b.length<40)b+=k;
   S.buf=b;$('in').innerHTML=showBuf(b);
+  // Добуток правильний: коротка пауза, і виділення переходить до наступної пари, щоб учень побачив її до вибору знака
+  if(S.st=='p'&&cells(S.list[S.i])){
+    const g=S,{i,n}=S,ps=prods(S.list[i]),U=parse(b);
+    if(n<ps.length-1&&U?.length==1&&same(U[0],ps[n].c)&&(!n||/^[+-]/.test(b)))wait=setTimeout(()=>{if(S===g&&!S.done&&S.i==i&&S.n==n&&S.buf==b&&S.st=='p')step(U)},900);
+  }
 }
+const NOSIGN='Постав перед добутком знак: + або −.';
 
 /* ---------- пояснення помилок ---------- */
 const sg=t=>t.k<0?'мінус':'плюс';
@@ -263,7 +272,7 @@ function draw(){
   $('way').hidden=ps.length<2;$('w1').className=S.st=='p'?'on':'';$('w2').className=S.st=='c'?'on':'';
   $('w2').hidden=!likes(ps.map(p=>p.c));
   $('ex').innerHTML=expr(t,cell&&!S.done&&ps.length>1?ps[S.n].at:null);
-  $('q').innerHTML=S.done?'Готово.':S.st=='c'?(t.parts?'Дужки розкрито. Тепер зведи подібні доданки.':'Зведи подібні доданки.'):ps.length==1?'Виконай множення.':cell?`Помнож виділене: ${one(ps[S.n].a)} · ${br(ps[S.n].b)}. ${S.n<ps.length-1?'Потім став знак і пиши наступний добуток.':'Це останній добуток.'}`:'Розкрий дужки: запиши всі добутки.';
+  $('q').innerHTML=S.done?'Готово.':S.st=='c'?(t.parts?'Дужки розкрито. Тепер зведи подібні доданки.':'Зведи подібні доданки.'):ps.length==1?'Виконай множення.':cell?`Помнож виділене: ${one(ps[S.n].a)} · ${br(ps[S.n].b)}. ${S.n?'Запиши знак і добуток.':'Запиши добуток.'}${S.n==ps.length-1?' Він останній.':''}`:'Розкрий дужки: запиши всі добутки.';
   $('ru').hidden=S.st!='p'||S.lv==6;$('re').innerHTML='x<sup>2</sup> · x<sup>3</sup> = x<sup>2 + 3</sup> = x<sup>5</sup>';
   const box=S.done?'':`<span id="in" role="textbox" tabindex="0" aria-label="Твоя відповідь">${showBuf(S.buf)}</span>`;
   const L=S.got.length?(S.col&&S.st=='c'?color(S.got):join(S.got)):'';
@@ -285,7 +294,7 @@ function wrong(type,h){
 }
 function step(ts,h){
   const t=S.list[S.i],ps=prods(t);S.got.push(...ts);S.n++;S.buf='';S.tr=0;
-  if(S.n<ps.length){draw();return say(h?'':'good',h||'Так!')}
+  if(S.n<ps.length){draw();return say(h?'':'good',h||'Так! Подивись на наступне виділене: який буде знак?')}
   opened(S.got,h);
 }
 /* усі добутки записано */
@@ -300,7 +309,7 @@ function check(){
   if(!S.buf)return say('','Запиши відповідь.');
   if(!U)return say('','Запис не закінчений. Перевір знаки.');
   if(S.st=='p'&&cells(t)){
-    const p=ps[S.n];if(U.length>1)return say('','Тут потрібен один доданок: результат одного множення.');
+    const p=ps[S.n];if(S.n&&!/^[+-]/.test(S.buf))return say('',NOSIGN);if(U.length>1)return say('','Тут потрібен один доданок: результат одного множення.');
     return same(U[0],p.c)?step(U):wrong(...whyProd(p.a,p.b,U[0]));
   }
   if(S.st=='p'){
