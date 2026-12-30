@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тренажер «Новий знаменник»</title>
+<meta name="claude:search" content="Тренажер з математики для 5 класу: зведення дробу до нового знаменника, додатковий множник, рівні дроби. Учень вибирає рівень, заповнює пропуски, а анімована смужка ділиться на дрібніші або більші частини. Стиль дорожніх знаків. Equivalent fractions practice, converting a fraction to a new denominator.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#a9e0f5;--ink:#1d2440;--sign:#1457a8;--deep:#0d3f7d;--sun:#ffce2e;--red:#dd3b2a;--teal:#0b7a75;--soft:#e4f3fa;--ok:#17663a;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--sky);color:var(--ink);min-height:100vh;font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{max-width:920px;margin:auto;padding:20px 16px 48px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}h2{font-size:26px;line-height:1.15;margin:0 0 12px}p{margin:0 0 12px}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:12px;padding:10px 20px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.go{background:var(--sign);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.card{background:#fff;border-radius:20px;padding:clamp(14px,4vw,28px)}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 .15em;font-weight:700}.f b{padding:0 .18em}.f b:first-child{border-bottom:.09em solid currentColor}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+sub{font-size:.65em;line-height:0}
+svg text{font-family:Rubik,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+.hero{margin:0 0 14px}.hero p{font-size:18px;max-width:36em}
+#pic{width:100vw;margin-left:calc(50% - 50vw);background:var(--deep);padding:22px max(16px,calc(50vw - 444px))}#pic svg{display:block;width:100%}
+.who{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:16px 0}
+.who label{font-weight:500;font-size:15px}.who input{display:block;width:100%;height:50px;border:2px solid var(--sign);border-radius:12px;background:#fff;padding:0 12px;margin-top:4px}
+#lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#lv button{background:var(--sign);color:#fff;text-align:left;padding:14px;border-radius:12px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:150px}
+#lv .x{font-size:22px;color:var(--sun);font-weight:700;min-height:52px;display:flex;align-items:center;gap:.2em}#lv small{font-weight:500;font-size:14px}
+@media(max-width:620px){#lv{grid-template-columns:1fr 1fr}}
+</style>
+<section id="home">
+ <div class="hero"><h1>Новий знаменник</h1><p>Частин стає більше або менше, а дріб лишається рівним. Подивись на смужку і переконайся.</p></div>
+ <div id="pic" aria-hidden="true"></div>
+ <div class="who"><label>Прізвище<input id="nm" maxlength="40" autocomplete="off"></label><label>Клас<input id="cl" maxlength="8" placeholder="5-А" autocomplete="off"></label></div>
+ <p id="ask" role="alert" hidden style="color:var(--bad);font-weight:700">Спочатку впиши прізвище і клас.</p>
+ <div id="lv"></div>
+</section>
+
+<style>
+.rule{border:3px solid #35aee2;background:#f3fbfe;border-radius:6px;padding:14px;margin:0 0 14px;font-weight:700;font-size:18px}.rule ol{margin:0;padding-left:1.3em}
+.sc svg{display:block;width:100%;margin:0 0 8px}
+.cap{font-weight:500;margin:0 0 12px;min-height:3em}
+.k{font-size:max(14px,.55em);line-height:1;color:var(--red);align-self:flex-start;font-weight:700;display:inline-flex;align-items:flex-start;margin:-.45em -.3em 0 .1em}.k svg{width:.75em;height:1.5em;margin-left:.02em}.k u{display:block;width:1.15em;height:1.15em;border:2px dashed currentColor;border-radius:4px;text-decoration:none}
+.q:has(.k){padding-top:.45em}
+.q{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap}.e{white-space:nowrap}
+</style>
+<section id="intro" class="card" hidden><h2 id="it"></h2><div id="ib"></div>
+ <div class="row"><button class="go" id="st">Почати</button><button id="re">Показати ще раз</button><button class="bk">До рівнів</button></div></section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.top b{font-size:18px}.top button{flex:none;background:#fff}
+#dots{display:flex;gap:6px;margin:0 0 14px}#dots i{flex:1;height:10px;border-radius:5px;background:#fff}#dots .g{background:#27964f}#dots .r{background:var(--red)}#dots .n{background:var(--sun);box-shadow:0 0 0 2px var(--ink)}
+#q{font-size:19px;font-weight:500}
+.eqn{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:clamp(30px,8vw,42px);font-weight:700;margin:0 0 16px}
+.eqn input{width:2.3em;height:1.5em;padding:0;text-align:center;font-weight:700;border:3px solid var(--sign);border-radius:10px;background:var(--soft)}
+.eqn .s{font-size:.72em;display:inline-flex;align-items:center;gap:8px}.f .in{padding-bottom:6px}
+#ch{margin-bottom:16px}#ch button{flex:1 1 60px;max-width:120px;padding:10px 6px;font-size:24px}#ch .w{font-size:18px;max-width:180px}#ch .no{opacity:.45;text-decoration:line-through}
+#pad{display:grid;grid-template-columns:repeat(30,1fr);gap:8px 0;max-width:520px;margin:0 -4px 14px}#pad button{padding:0;font-size:22px;grid-column:span 5;margin:0 4px}#pad .o{grid-column:span 6;background:#fff3c4;font-size:26px}#pad.n .o{display:none}
+.calc{font-size:clamp(24px,6.6vw,34px);gap:8px;flex-wrap:nowrap}.calc input{width:2.1em}.calc .op{width:1.5em;background:#fff3c4}
+#fb{font-size:18px}#sc{scroll-margin-top:8px}.t{font-weight:700;margin-bottom:10px}.good{color:var(--ok)}.badt{color:var(--bad)}
+</style>
+<section id="play" hidden>
+ <div class="top"><b id="pt"></b><button class="bk">До рівнів</button></div><div id="dots" aria-hidden="true"></div>
+ <div class="card"><p id="q"></p><div id="sc" class="sc"></div><p id="cap" class="cap" hidden></p><div id="ex"></div><div id="ch" class="row"></div><div id="fb" aria-live="polite"></div><div id="pad"></div>
+  <div class="row"><button class="go" id="ok">Перевірити</button><button id="hp">Підказка</button><button class="go" id="nx" hidden>Далі</button></div></div>
+</section>
+<section id="end" class="card" hidden><h2 id="eh"></h2><p id="ec" style="font-size:20px"></p><p id="es" role="status"></p>
+ <div class="row"><button class="go" id="fx">Виправити помилки</button><button id="ag">Ще раз</button><button class="bk">До рівнів</button></div></section>
+</main>
+<script>
+{
+// Адреса вебзастосунку Google Apps Script, який записує результати в таблицю.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbx4dWRpKn9fqrxHUuWDZOUttjkg1QH4rDUjrdwINtEzXYUUTxVrdjraPKzB5SNqU2R_/exec";
+
+const $=i=>document.getElementById(i);
+const mem={get(k,z){try{return JSON.parse(localStorage.getItem('red5-'+k))??z}catch{return z}},set(k,v){try{localStorage.setItem('red5-'+k,JSON.stringify(v))}catch{}}};
+const gcd=(a,b)=>b?gcd(b,a%b):a,R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),any=a=>a[R(0,a.length-1)];
+const mix=a=>{for(let i=a.length;i-->1;){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const F=(n,d,k)=>`<span class="q">${k?`<span class="k">${k=='?'?'<u></u>':k}<svg viewBox="0 0 12 24" aria-hidden="true"><path d="M11 1Q10 15 1 23" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>`:''}<span class="f"><b>${n}</b><b>${d}</b></span></span>`;
+const pl=(n,a,b,c)=>n+' '+(n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<11||n%100>14)?b:c),parts=n=>pl(n,'частина','частини','частин');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- смужка: спершу (n, d), потім кожну частину ділимо на k (up) або збираємо по k (down) ---------- */
+let run=0;
+function bars(el,n,d,k,down,p,o={}){ // p від 0 до 1 — скільки вже поділено чи зібрано
+  const W=o.w||Math.max(260,Math.round(el.clientWidth||600)),x=2,w=W-4,B=down?d/k:d,S=B*k,big=down?n/k:n; // B — великі частини, S — дрібні
+  const bar=(y,D,fill,mark)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="54" rx="5" fill="#e4e9f2"/><rect x="${x}" y="${y}" width="${w*big/B}" height="54" fill="${fill}"/>`;return s+`<rect x="${x}" y="${y}" width="${w}" height="54" rx="5" fill="none" stroke="#1d2440" stroke-width="3"/>`};
+  const ln=(i,D,y,c,z,a=1)=>`<path d="M${x+w*i/D} ${y}v54" stroke="${c}" stroke-width="${z}" opacity="${a}"/>`;
+  let s=`<svg viewBox="0 0 ${W} 146" height="146" role="img" aria-label="Дві однакові смужки, зафарбовано однакову частину">`+bar(4,0,'#dd3b2a')+bar(88,0,'#0b7a75');
+  const D1=down?S:B;for(let i=1;i<D1;i++)s+=ln(i,D1,4,'#1d2440',D1>30?1.5:2.5);
+  for(let i=1;i<B;i++)s+=ln(i,B,88,'#1d2440',3);
+  if(down){for(let i=1;i<S;i++)if(i%k)s+=ln(i,S,88,'#1d2440',1.5,i/S<p?0:1)}
+  else for(let i=1;i<S;i++)if(i%k&&i/S<=p)s+=ln(i,S,88,'#fff',S>40?1.6:2.4);
+  if(!down)for(let i=1;i<S;i++)if(i%k&&i/S<=p&&i/S>big/B)s+=ln(i,S,88,'#7886a6',S>40?1.2:2);
+  s+=`<rect x="${x}" y="88" width="${w}" height="54" rx="5" fill="none" stroke="#1d2440" stroke-width="3"/>`;
+  for(const i of[0,big])s+=`<path d="M${x+w*i/B} 60v26" stroke="#8b96b2" stroke-width="2" stroke-dasharray="4 4"/>`;
+  el.innerHTML=s+'</svg>';
+}
+function play(el,n,d,k,down){const id=++run,t0=performance.now()+500,ms=still?1:2600;const f=t=>{if(id!=run||!el.isConnected)return;const p=Math.max(0,Math.min(1,(t-t0)/ms));bars(el,n,d,k,down,p);if(p<1)requestAnimationFrame(f)};bars(el,n,d,k,down,0);requestAnimationFrame(f)}
+
+/* ---------- завдання: дріб n/d звести до знаменника e ---------- */
+function gen(q){
+  for(;;){
+    const d=R(2,12),n=R(1,d-1),k=R(2,9);if(gcd(n,d)>1||d*k>72)continue;
+    const trap=q.endsWith('!');
+    if(/^(mul|up|one)/.test(q)){if(d<3||trap&&(n<2||d*k%n||d*k/n==k))continue;return{q:q.replace('!',''),g:q,n,d,e:d*k,k,a:n*k}}
+    if(/^(dn|done)/.test(q)){if(d<3||trap&&(n*k%d||n*k/d<2))continue;return{q:q.replace('!',''),g:q,n:n*k,d:d*k,e:d,k,a:n,down:true}}
+    if(q=='yes'){const e=any([24,36,48,60]);if(e%d||e==d||e/d>20||d<3)continue;return{q:'yes',can:1,n,d,e,k:e/d,a:n*e/d}}
+    if(q=='no'){const e=any([24,36,48,60]);if(!(e%d)||d<5)continue;return{q:'no',can:0,n,d,e}}
+    if(q=='eq'){if(d<3||d>9||k>5)continue;const o=[[n*k,d*k],[d,n],[n*k,d*(k+1)],[n+k,d+k]];const v=o.map(([a,b])=>a/b);if(new Set(v.map(z=>z.toFixed(6))).size<4||o.some(z=>z[0]==z[1])||n==1&&k==1)continue;return{q,n,d,k,e:d*k,a:n*k,o:mix(o)}}
+  }
+}
+const LV=[
+ {t:'Вчусь знаходити додатковий множник',x:'20 : 4 = ?',l:()=>mix(['mul!','mul!','mul!','mul!','mul!','mul','mul','mul']),ex:[3,4,5],
+  h:`<div class="rule">Додатковий множник показує, на скільки менших частин ділять кожну частину. Щоб його знайти, новий знаменник ділимо на старий.</div>`,e:()=>`Було 4 частини, стало 20. Отже, кожну частину поділили на 20 : 4 = 5. Записуємо 5 над чисельником через косу риску: ${F(3,4,5)}. На чисельник 3 не дивимося: він показує лише зафарбовані частини.`},
+ {t:'Вчусь зводити дріб до більшого знаменника',x:F(5,6)+' = '+F('?',48),l:()=>mix(['up!','up!','up!','up!','up!','up','up','up']),ex:[5,6,8],
+  h:`<div class="rule"><ol><li>Запиши новий знаменник.</li><li>Знайди додатковий множник: новий знаменник поділи на старий.</li><li>Помнож на нього чисельник.</li></ol></div><p>Додатковий множник пишемо ліворуч над чисельником, через косу риску.</p>`,e:()=>`48 : 6 = 8, 5 · 8 = 40, тому <span class="e">${F(5,6,8)} = ${F(40,48)}.</span> Такий запис є в зошиті на ст. 9.`},
+ {t:'Вчусь зводити дріб до меншого знаменника',x:F(27,45)+' = '+F('?',5),l:()=>mix(['dn!','dn!','dn!','dn!','dn','dn','dn','dn']),ex:[27,45,9,1],
+  h:`<div class="rule">Якщо новий знаменник менший, частини збираємо в більші. Тоді чисельник і знаменник ділимо на одне й те саме число. Це скорочення дробу.</div>`,e:()=>`45 : 5 = 9, тому й чисельник ділимо на 9: 27 : 9 = 3. Отже, <span class="e">${F(27,45)} = ${F(3,5)}.</span>`},
+ {t:'Можна чи не можна?',x:F(5,7)+' = '+F('?',36),l:()=>mix(['yes','yes','yes','yes','no','no','no','no']),ex:[3,4,9],
+  h:`<div class="rule">Нескоротний дріб можна звести до нового знаменника, якщо новий знаменник ділиться на старий.</div>`,e:()=>`${F(3,4)} можна звести до знаменника 36, бо 36 ділиться на 4: <span class="e">${F(3,4,9)} = ${F(27,36)}.</span> А ${F(5,7)} не можна, бо 36 на 7 не ділиться.`},
+ {t:'Знайди рівні дроби',x:F(2,5)+' = ?',l:()=>Array(8).fill('eq'),ex:[2,5,3],
+  h:`<div class="rule">Якщо чисельник і знаменник помножити на одне й те саме число, вийде рівний дріб.</div>`,e:()=>`<span class="e">${F(2,5)} = ${F(6,15)}</span>, бо 2 · 3 = 6 і 5 · 3 = 15. А ${F(4,15)} не підходить: чисельник помножили на 2, а знаменник на 3.`},
+ {t:'Перевір себе',x:'Усе разом',l:()=>['eq',...mix(['up!','one!','one','dn!','done','yes','no'])]}
+];
+const key=t=>[t.n,t.d,t.e].join();
+function round(lv){const s=new Set;return LV[lv-1].l().map(q=>{let t,c=0;do t=gen(q);while(s.has(key(t))&&c++<99);s.add(key(t));return t})}
+
+/* ---------- гра ---------- */
+let S=null,act=null,sum=0,from=0;
+const show=id=>{run++;for(const x of['home','intro','play','end'])$(x).hidden=x!=id;scrollTo(0,0)};
+const who=()=>({name:$('nm').value.trim().replace(/\s+/g,' '),cls:$('cl').value.trim()}),pk=()=>'znam-'+(who().name+'|'+who().cls).toLowerCase();
+function tiles(){const b=mem.get(pk(),{});$('lv').innerHTML=LV.map((l,i)=>`<button data-l="${i+1}"><span class="x">${l.x}</span><span>${i+1}. ${l.t}</span><small>${b[i+1]?`Найкраще: ${b[i+1]}`:'8 завдань'}</small></button>`).join('')}
+function home(){S=null;tiles();show('home')}
+function intro(lv){
+  const w=who();$('ask').hidden=!!(w.name&&w.cls);if(!w.name||!w.cls){(w.name?$('cl'):$('nm')).focus();return}
+  const l=LV[lv-1];if(!l.ex)return start(lv);
+  show('intro');$('it').textContent=l.t;$('ib').innerHTML=l.h+`<div id="is" class="sc"></div><p style="font-size:19px">${l.e()}</p>`;
+  const go=()=>play($('is'),...l.ex);$('re').onclick=go;go();$('st').onclick=()=>start(lv);$('st').focus({preventScroll:true});
+}
+function start(lv,fix){S={lv,fix:!!fix,list:fix?fix.map(t=>gen(t.g||t.q)):round(lv),i:0,res:[]};sum=0;from=document.hidden?0:Date.now();show('play');task()}
+const dots=()=>$('dots').innerHTML=S.list.map((_,i)=>`<i class="${i<S.res.length?(S.res[i]?'g':'r'):i==S.i?'n':''}"></i>`).join('');
+const say=(c,h)=>$('fb').innerHTML=h?`<p class="t ${c}">${h}</p>`:'';
+const cap=h=>{$('cap').hidden=!h;$('cap').innerHTML=h||''};
+const inp=l=>`<input inputmode="none" maxlength="3" autocomplete="off" aria-label="${l}">`;
+function task(){
+  const t=S.t=S.list[S.i];S.miss=S.done=false;S.try=0;run++;$('pt').textContent=S.fix?'Виправляємо помилки':LV[S.lv-1].t;
+  $('sc').innerHTML='';cap('');say('','');$('hp').hidden=false;$('nx').hidden=true;dots();
+  t.st=t.q=='eq'?['eq']:'can'in t?['can','new']:t.q=='mul'?['mul']:t.q=='one'||t.q=='done'?['new']:['mul','new'];S.j=0;step();
+}
+function step(){
+  const t=S.t,c=S.c=t.st[S.j];S.try=S.h=0;$('ch').innerHTML='';const b=c=='eq'||c=='can';$('pad').hidden=$('ok').hidden=b;
+  if(c=='eq'){$('q').textContent='Який із дробів дорівнює цьому?';$('ex').innerHTML=`<div class="eqn">${F(t.n,t.d)} = ?</div>`;$('ch').innerHTML=t.o.map((z,i)=>`<button data-i="${i}">${F(...z)}</button>`).join('')}
+  if(c=='can'){$('q').textContent=`Чи можна звести цей дріб до знаменника ${t.e}?`;$('ex').innerHTML=`<div class="eqn">${F(t.n,t.d)} = ${F('?',t.e)}</div>`;$('ch').innerHTML='<button class="w" data-c="1">Можна</button><button class="w" data-c="0">Не можна</button>'}
+  $('pad').className=c=='mul'?'':'n';
+  if(c=='mul'){$('q').textContent=t.down?'На яке число поділили знаменник? Запиши дію повністю.':'Знайди додатковий множник. Запиши дію повністю.';
+    $('ex').innerHTML=`<div class="eqn">${F(t.n,t.d,t.down?0:'?')} = ${F('?',t.e)}</div><div class="eqn calc">${inp('Перше число')}<input class="op" inputmode="none" autocomplete="off" aria-label="Знак дії">${inp('Друге число')}<span>=</span>${inp('Результат')}</div>`}
+  if(c=='new'){$('q').textContent=S.j&&t.q!='yes'?'Тепер знайди новий чисельник.':`Зведи дріб до знаменника ${t.e}.`;
+    $('ex').innerHTML=`<div class="eqn">${F(t.n,t.d,S.j&&t.q!='yes'&&!t.down?t.k:0)} = ${F(`<span class="in">${inp('Новий чисельник')}</span>`,t.e)}</div>`}
+  act=$('ex').querySelector('input');act?.focus({preventScroll:true});
+}
+const look=()=>setTimeout(()=>{const y=$('sc').getBoundingClientRect().top;if(y<0||y>innerHeight*.5)$('sc').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})},30);
+function hint(){
+  const t=S.t,c=S.c;look();
+  if(t.q=='no'||c=='can'){run++;$('sc').innerHTML='';const m=Math.floor(t.e/t.d);return cap(`Перевір, чи ділиться ${t.e} на ${t.d}. ${t.d} · ${m} = ${t.d*m}${t.d*m==t.e?'.':`, ${t.d} · ${m+1} = ${t.d*(m+1)}.`}`)}
+  play($('sc'),t.n,t.d,t.k,t.down);S.h++;
+  if(c=='mul'&&S.h<2)return cap(t.down?'Порахуй: скільки частин у верхній смужці і скільки в нижній? Якою дією дізнатися, по скільки їх зібрали?':'Порахуй: скільки частин було у всій смужці і скільки стало? Якою дією дізнатися, на скільки поділили кожну?');
+  if(c=='eq')return cap(`Зафарбовано ${F(t.n,t.d)} смужки. Кожну частину поділили на ${t.k} менші. Порахуй зафарбовані частини і всі частини внизу.`);
+  if(t.down)return cap(c=='mul'?`Угорі ${parts(t.d)}, унизу ${t.e}. По скільки дрібних частин зібрали в одну велику?`:`Кожні ${parts(t.k)} зібрали в одну велику: ${t.d} : ${t.k} = ${t.e}. Угорі зафарбовано ${t.n}. Скільки великих частин вийде?`);
+  cap(c=='mul'?`Було ${parts(t.d)}, стало ${t.e}. На скільки менших поділили кожну частину?`:`Кожну частину поділили на ${t.k}: ${t.e} : ${t.d} = ${t.k}. Зафарбовано було ${parts(t.n)}, і кожна тепер складається з ${t.k}. Скільки зафарбовано тепер?`);
+}
+const full=t=>t.q=='no'?`${t.e} не ділиться на ${t.d}, тому дріб ${F(t.n,t.d)} не можна звести до знаменника ${t.e}.`:t.down?`${t.d} : ${t.e} = ${t.k}, ${t.n} : ${t.k} = ${t.a}, тому <span class="e">${F(t.n,t.d)} = ${F(t.a,t.e)}</span>`:`${t.e} : ${t.d} = ${t.k}, ${t.n} · ${t.k} = ${t.a}, тому <span class="e">${F(t.n,t.d,t.k)} = ${F(t.a,t.e)}</span>`;
+function wrong(m){S.miss=true;S.try++;if(S.try>2)return finish(true);say('badt',m);hint()}
+function right(){S.j++;if(S.j>=S.t.st.length||S.t.q=='no')return finish();run++;$('sc').innerHTML='';cap('');say('good',S.c=='mul'?(S.t.down?`Так, на ${S.t.k}.`:`Так, додатковий множник ${S.t.k}.`):`Так, ${S.t.e} ділиться на ${S.t.d}.`);step()}
+function check(){
+  if(!S||S.done)return;const t=S.t,down=t.down,I=cells().map(e=>e.value);if(I.includes(''))return say('',S.c=='mul'?'Заповни всі клітинки: два числа, знак і результат.':'Заповни клітинку.');
+  if(S.c=='mul'){
+    const a=+I[0],o=I[1],b=+I[2],x=+I[3],big=down?t.d:t.e,sm=down?t.e:t.d;
+    if(o==':'&&a==big&&b==sm)return x==t.k?right():wrong(`Дію записано правильно. Перевір результат: ${sm} · ${x} = ${sm*x}, а має бути ${big}.`);
+    if(o=='·'&&(a==sm&&b==t.k||a==t.k&&b==sm))return wrong('Так можна перевірити відповідь. А якою дією знайти невідомий множник?');
+    if(o=='–'||o=='+')return wrong('Ця дія не підходить. Нам треба дізнатися не «на скільки більше», а «у скільки разів».');
+    if(o=='·')return wrong('Множення тут не допоможе: ми шукаємо множник, а не добуток.');
+    if(a==sm&&b==big)return wrong('Числа вибрано правильно, але в іншому порядку. Яке з них ділимо?');
+    if([a,b].includes(t.n))return wrong(`${t.n} — це чисельник. Він показує, скільки частин зафарбовано. А які числа показують, скільки частин у всій смужці?`);
+    return wrong('Подивись на дроби: які два числа показують, скільки частин було і скільки стало?')}
+  const x=+I[0];
+  if(x==t.a)return right();
+  wrong(x!=t.a&&t.down===undefined&&t.e%t.n==0&&x==t.e/t.n?`Схоже, це ${t.e} : ${t.n}, тобто поділено на чисельник. Множник шукаємо за знаменниками.`:x==t.n?'Чисельник не змінився. Знаменник інший, тому й чисельник має змінитися.':x==t.n+t.e-t.d?'До чисельника й знаменника не можна додавати чи від них віднімати. Дріб лишиться рівним, лише коли множимо або ділимо.':x==t.k?`${t.k} — це число, на яке треба ${down?'поділити':'помножити'} чисельник. Зроби останній крок.`:down?`Знаменник поділили на ${t.k}. Поділи чисельник на те саме число.`:`Знаменник помножили на ${t.k}. Помнож чисельник на те саме число.`);
+}
+$('ch').onclick=e=>{const b=e.target.closest('button');if(!b||!S||S.done)return;const t=S.t;
+  if(b.dataset.c){if(+b.dataset.c==t.can)return right();return wrong(t.can?`Можна: перевір таблицю множення на ${t.d}.`:`Не можна: ${t.e} не ділиться на ${t.d} без остачі.`)}
+  const[a,d]=t.o[+b.dataset.i];if(a==t.a&&d==t.e)return finish();b.className='no';b.disabled=true;
+  wrong(a==t.d?'Чисельник і знаменник поміняли місцями. Це інший дріб.':a-t.n==d-t.d?`До чисельника і знаменника додали ${a-t.n}. Так дріб змінюється, треба множити.`:`Чисельник помножили на ${a/t.n}, а знаменник на ${d/t.d}. Числа мають бути однакові.`)};
+function finish(shown){
+  const t=S.t;S.done=true;S.res.push(!S.miss);dots();for(const i of['ok','hp','pad'])$(i).hidden=true;$('ch').innerHTML='';
+  $('q').textContent='';$('ex').innerHTML=`<p style="font-size:21px;font-weight:500">${full(t)}</p>`;
+  if(t.q=='no'){run++;$('sc').innerHTML='';cap('')}else{play($('sc'),t.n,t.d,t.k,t.down);cap('Зафарбована частина та сама, отже, дроби рівні.')}
+  say(shown?'badt':'good',shown?'Ось як це зробити. Розглянь і рухайся далі.':S.miss?'Тепер правильно!':'Правильно!');look();
+  $('nx').hidden=false;$('nx').focus({preventScroll:true});if(S.res.length==S.list.length&&from){sum+=Date.now()-from;from=0}
+}
+function next(){if(!S||!S.done)return;S.i++;if(S.i<S.list.length){task();scrollTo({top:0})}else over()}
+function over(){
+  const good=S.res.filter(Boolean).length,N=S.list.length,miss=S.list.filter((_,i)=>!S.res[i]);
+  $('eh').textContent=S.fix?(miss.length?'Уже краще!':'Помилки виправлено!'):good==N?'Усе правильно!':good>=N*.7?'Гарна робота!':'Потренуймося ще';
+  $('ec').textContent=`Без помилок ${good} із ${N}.`;$('es').textContent='';$('fx').hidden=!miss.length;$('fx').onclick=()=>start(S.lv,miss);$('ag').onclick=()=>start(S.lv);show('end');
+  if(!S.fix){const b=mem.get(pk(),{}),o=parseInt(b[S.lv])||0;if(good>=o){b[S.lv]=`${good} із ${N}`;mem.set(pk(),b)}
+    const u=who();mem.set('queue',[...mem.get('queue',[]),{id:Date.now().toString(36)+Math.random().toString(36).slice(2),name:u.name,cls:u.cls,right:good,wrong:N-good,sec:Math.round(sum/1000),level:`Новий знаменник: ${S.lv}. ${LV[S.lv-1].t}`,imp:0,red:0}].slice(-50));send()}
+}
+/* ---------- запис у таблицю ---------- */
+let busy=false;
+async function send(){
+  const st=x=>$('es').textContent=x;
+  if(!ENDPOINT)return st('Тут результати не записуються. Для запису відкрийте посилання для учнів.');
+  if(busy)return;busy=true;
+  try{let q;while((q=mem.get('queue',[])).length){st('Надсилаємо результат…');const r=await(await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(q[0])})).json();if(!r.ok)throw 0;mem.set('queue',mem.get('queue',[]).filter(x=>x.id!=q[0].id))}st('Результат надіслано вчителю.')}
+  catch{st('Немає зв\'язку. Результат збережено, він надішлеться пізніше.')}
+  busy=false;
+}
+/* ---------- кнопки ---------- */
+document.addEventListener('visibilitychange',()=>{if(!S||S.res.length==S.list.length)return;if(document.hidden){if(from)sum+=Date.now()-from;from=0}else if(!from)from=Date.now()});
+$('pad').innerHTML=[1,2,3,4,5,'⌫',6,7,8,9,0,'→','+','–','·',':','='].map(k=>`<button data-k="${k}"${'+–·:='.includes(k)?' class="o"':''}${{'⌫':' aria-label="Стерти"','→':' aria-label="Наступна клітинка"','+':' aria-label="Плюс"','–':' aria-label="Мінус"','·':' aria-label="Помножити"',':':' aria-label="Поділити"'}[k]||''}>${k}</button>`).join('');
+$('pad').onpointerdown=e=>e.preventDefault();
+const cells=()=>[...$('ex').querySelectorAll('input')],go=n=>{const a=cells();act=a[Math.min(a.length-1,Math.max(0,n))];act.focus({preventScroll:true})};
+/* знак можна натиснути з будь-якої клітинки: він стане на місце, а далі пишемо друге число */
+function press(k){if(!act||S.done)return;const a=cells(),i=a.indexOf(act),op=a.length>1;
+  if('+–·:'.includes(k)){if(!op)return;a[1].value=k;return go(2)}
+  if(k=='=')return op&&go(3);if(k=='→')return go((i+1)%a.length);
+  if(k=='⌫'){if(!act.value&&i)go(i-1);act.value=act.value.slice(0,-1);return}
+  if(op&&i==1)go(2);if(act.value.length<3)act.value+=k;act.focus({preventScroll:true})}
+$('pad').onclick=e=>{const k=e.target.dataset.k;if(k)press(k)};
+$('ex').addEventListener('focusin',e=>{if(e.target.matches('input'))act=e.target});
+$('ex').addEventListener('beforeinput',e=>{if(e.data){e.preventDefault();const k={'-':'–','*':'·','/':':'}[e.data]||e.data;if(/^[0-9+–·:=]$/.test(k))press(k)}});
+$('ex').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('input')){e.preventDefault();check()}});
+$('ok').onclick=check;$('nx').onclick=next;$('hp').onclick=()=>{say('','');hint()};
+document.querySelectorAll('.bk').forEach(b=>b.onclick=home);
+$('lv').onclick=e=>{const b=e.target.closest('button');if(b)intro(+b.dataset.l)};
+for(const i of['nm','cl']){$(i).value=mem.get(i,'');$(i).oninput=()=>{mem.set(i,$(i).value);$('ask').hidden=true;tiles()}}
+/* малюнок на головній: 3/4 = 6/8 = 12/16 */
+{const G=(y,n,d,c)=>`<g transform="translate(0 ${y})">${Array.from({length:d},(_,i)=>`<rect x="${120+i*680/d}" width="${680/d-4}" height="44" rx="4" fill="${i<n?c:'#fff'}" opacity="${i<n?1:.22}"/>`).join('')}<text x="48" y="19" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">${n}</text><path d="M28 25h40" stroke="#fff" stroke-width="3"/><text x="48" y="48" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">${d}</text></g>`;
+$('pic').innerHTML=`<svg viewBox="0 0 800 176">${G(0,3,4,'#ffce2e')+G(62,6,8,'#ff8a75')+G(124,12,16,'#6fd3cb')}</svg>`}
+home();if(ENDPOINT&&mem.get('queue',[]).length)send();
+}
+</script></body></html>
