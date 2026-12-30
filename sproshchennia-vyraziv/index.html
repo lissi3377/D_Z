@@ -264,19 +264,23 @@ function start(lv,fix){
 /* st: p — множимо, c — зводимо; n — номер добутку; got — записані доданки */
 function load(){const t=S.list[S.i];Object.assign(S,{st:t.parts?'p':'c',n:0,got:t.list||[],buf:'',tr:0,miss:false,done:false,col:false});$('fb').innerHTML='';draw()}
 const cells=t=>t.cells||prods(t).length==1;
-const color=L=>{const ks=[...new Set(L.map(key))];return join(L,(s,i,t)=>`<span class="gr g${ks.indexOf(key(t))%4}">${s}</span>`)};
+// Групи подібних доданків: лише ті, де є що зводити
+const groups=L=>[...new Set(L.map(key))].map(k=>L.filter(t=>key(t)==k)).filter(g=>g.length>1);
+const color=L=>{const G=groups(L);return join(L,(s,i,t)=>{const n=G.findIndex(g=>key(g[0])==key(t));return n<0?s:`<span class="gr g${n%4}">${s}</span>`})};
+const pairs=L=>{const one1=L.filter(t=>!groups(L).some(g=>key(g[0])==key(t)));
+  return groups(L).map((g,n)=>`<p>Подібні: ${g.map(t=>`<span class="gr g${n%4}">${one(t)}</span>`).join(' і ')}</p>`).join('')+(one1.length?`<p>Без пари, просто переписуємо: ${one1.map(one).join(', ')}</p>`:'')};
 function draw(){
   const t=S.list[S.i],ps=prods(t),cell=S.st=='p'&&cells(t);
   $('pt').textContent=S.fix?'Виправляємо помилки':LV[S.lv-1].t;
   $('dots').innerHTML=S.list.map((_,i)=>`<i class="${i<S.res.length?(S.res[i]?'g':'r'):i==S.i?'n':''}"></i>`).join('');
   $('way').hidden=ps.length<2;$('w1').className=S.st=='p'?'on':'';$('w2').className=S.st=='c'?'on':'';
   $('w2').hidden=!likes(ps.map(p=>p.c));
-  $('ex').innerHTML=expr(t,cell&&!S.done&&ps.length>1?ps[S.n].at:null);
+  $('ex').innerHTML=!t.parts&&S.col?color(t.list):expr(t,cell&&!S.done&&ps.length>1?ps[S.n].at:null);
   $('q').innerHTML=S.done?'Готово.':S.st=='c'?(t.parts?'Дужки розкрито. Тепер зведи подібні доданки.':'Зведи подібні доданки.'):ps.length==1?'Виконай множення.':cell?`Помнож виділене: ${one(ps[S.n].a)} · ${br(ps[S.n].b)}. ${S.n?'Запиши знак і добуток.':'Запиши добуток.'}${S.n==ps.length-1?' Він останній.':''}`:'Розкрий дужки: запиши всі добутки.';
   $('ru').hidden=S.st!='p'||S.lv==6;$('re').innerHTML='x<sup>2</sup> · x<sup>3</sup> = x<sup>2 + 3</sup> = x<sup>5</sup>';
   const box=S.done?'':`<span id="in" role="textbox" tabindex="0" aria-label="Твоя відповідь">${showBuf(S.buf)}</span>`;
   const L=S.got.length?(S.col&&S.st=='c'?color(S.got):join(S.got)):'';
-  $('wk').innerHTML=S.st=='p'?`= ${L} ${box}`:(t.parts?`<div>= ${L}</div>`:S.col?`<div>${L}</div>`:'')+(S.done?`<div><b>= ${join(S.ans)}</b></div>`:`<div>= ${box}</div>`);
+  $('wk').innerHTML=S.st=='p'?`= ${L} ${box}`:(t.parts?`<div>= ${L}</div>`:'')+(S.done?`<div><b>= ${join(S.ans)}</b></div>`:`<div>= ${box}</div>`);
   if(S.done&&S.st=='p')$('wk').innerHTML=`<b>= ${join(S.ans)}</b>`;
   const ls=[...new Set((t.list||ps.flatMap(p=>[p.a,p.b])).flatMap(x=>Object.keys(x.e)))].sort();
   $('pad').innerHTML=[1,2,3,4,5,6,7,8,9,0].map(k=>`<button data-k="${k}">${k}</button>`).join('')+ls.map(l=>`<button class="l${ls.length<2?' w':''}" data-k="${l}">${l}</button>`).join('')+'<button data-k="+">+</button><button data-k="-" aria-label="мінус">−</button><button data-k="&lt;" aria-label="Стерти">⌫</button>';
@@ -324,7 +328,7 @@ function check(){
 }
 $('hp').onclick=()=>{
   if(!S||S.done)return;S.hints++;const t=S.list[S.i],ps=prods(t);
-  if(S.st=='c'){S.col=true;draw();return say('','Подібні доданки – це доданки, що мають однаковий буквений вираз.','<p>Щоб звести подібні доданки, треба додати їхні коефіцієнти і результат помножити на спільний буквений вираз.</p><p>(У виразі подібні доданки виділено одним кольором, щоб їх було легше побачити.)</p>')}
+  if(S.st=='c'){S.col=true;draw();return say('','Подібні доданки – це доданки, що мають однаковий буквений вираз.',pairs(S.got)+'<p>Щоб звести подібні доданки, треба додати їхні коефіцієнти і результат помножити на спільний буквений вираз.</p><p>(Подібні доданки виділено одним кольором.)</p>')}
   if(!cells(t))return say('','Випиши всі добутки. У кожному визнач знак, потім коефіцієнт, потім буквений вираз.',`<p>${ps.map(p=>`<span class="t">${one(p.a)} · ${br(p.b)}</span>`).join(', ')}</p>${ps.some(p=>key(p.a)&&key(p.b))?'<p>При множенні степенів з однаковою основою показники додаються: x<sup>2</sup> · x<sup>3</sup> = x<sup>2 + 3</sup> = x<sup>5</sup>.</p>':''}`);
   const{a,b}=ps[S.n],w=Object.keys(a.e).filter(l=>b.e[l]);
   say('','Іди по порядку: знак, коефіцієнт, буквений вираз.',`<ol class="steps"><li><b>Знак:</b> ${sg(a)} на ${sg(b)}. Однакові знаки дають плюс, різні дають мінус.</li><li><b>Коефіцієнт:</b> ${Math.abs(a.k)} · ${Math.abs(b.k)}</li><li><b>Буквений вираз:</b> ${w.length?w.map(l=>`${letters({e:{[l]:a.e[l]}})} · ${letters({e:{[l]:b.e[l]}})} = ${l}<sup>${a.e[l]} + ${b.e[l]}</sup>`).join(', ')+'. При множенні степенів з однаковою основою показники додаються.':key(a)||key(b)?`переписуємо ${letters(mul(a,b))} без змін.`:'тут його немає.'}</li></ol>`);
