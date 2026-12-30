@@ -157,18 +157,21 @@ const X=(k,p)=>T(k,'x',p),N=k=>T(k,'',0);
 const LV=[
  {t:'Множення одночлена на одночлен',l:['m1','m1','m2','m3','m3','m4','m4','m5'],g:0,p:{parts:[{A:[X(-3,2)],B:[X(4,3)]}]},
   s:['<b>Знак:</b> мінус на плюс дає мінус.','<b>Коефіцієнт:</b> 3 · 4 = 12.','<b>Буквений вираз:</b> x<sup>2</sup> · x<sup>3</sup> = x<sup>2 + 3</sup> = x<sup>5</sup>. При множенні степенів з однаковою основою показники додаються.','Відповідь: −12x<sup>5</sup>']},
- {t:'Множення одночлена на многочлен',l:['a1','a2','a2','a3','a2','a3','a3','a4'],g:8,p:{parts:[{A:[X(-2,1)],B:[X(3,1),N(-5)]}]},
+ {t:'Множення одночлена на многочлен',l:['a1','a1','a2','a2','a2','a3','a3','a4'],g:8,p:{parts:[{A:[X(-2,1)],B:[X(3,1),N(-5)]}]},
   s:['Одночлен множимо на кожний член многочлена, а не лише на перший.','У кожному добутку визначаємо знак, потім коефіцієнт, потім буквений вираз.','−2x · 3x = −6x<sup>2</sup>. При множенні степенів з однаковою основою показники додаються: x · x = x<sup>1 + 1</sup> = x<sup>2</sup>.','−2x · (−5) = +10x, бо мінус на мінус дає плюс.','Відповідь: −6x<sup>2</sup> + 10x']},
  {t:'Зводимо подібні доданки',l:['c1','c1','c2','c2','c3','c3','c3','c3'],g:0,p:{list:[X(5,2),X(3,1),X(-2,2),X(-7,1)]},
   s:['Подібні доданки – це доданки, що мають однаковий буквений вираз. 5x<sup>2</sup> і −2x<sup>2</sup> подібні, а 5x<sup>2</sup> і 3x ні.','Щоб звести подібні доданки, треба додати їхні коефіцієнти і результат помножити на спільний буквений вираз.','5x<sup>2</sup> − 2x<sup>2</sup> = 3x<sup>2</sup>','3x − 7x = −4x','Відповідь: 3x<sup>2</sup> − 4x']},
- {t:'Множення многочлена на многочлен',l:['b1','b1','b2','b2','b1','b2','b2','b3'],g:8,p:{parts:[{A:[X(1,1),N(3)],B:[X(1,1),N(-5)]}]},
+ {t:'Множення многочлена на многочлен',l:['b1','b1','b1','b2','b2','b2','b3','b3'],g:8,p:{parts:[{A:[X(1,1),N(3)],B:[X(1,1),N(-5)]}]},
   s:['Кожний член першого многочлена множимо на кожний член другого.','x · x = x<sup>2</sup>, x · (−5) = −5x','3 · x = 3x, 3 · (−5) = −15','Записуємо все: x<sup>2</sup> − 5x + 3x − 15','Зводимо подібні доданки: −5x + 3x = −2x','Відповідь: x<sup>2</sup> − 2x − 15']},
- {t:'Спрощуємо вираз',l:['s3','s1','s2','s3','s1','s1','s2','s2'],g:8,p:{parts:[{A:[X(3,1)],B:[X(1,1),N(-2)]},{A:[X(-2,1)],B:[X(1,1),N(4)]}]},
+ {t:'Спрощуємо вираз',l:['s3','s3','s1','s1','s1','s2','s2','s2'],g:8,p:{parts:[{A:[X(3,1)],B:[X(1,1),N(-2)]},{A:[X(-2,1)],B:[X(1,1),N(4)]}]},
   s:['<b>Розкриваємо дужки.</b><br>Перші дужки: 3x · x = 3x<sup>2</sup>, 3x · (−2) = −6x<br>Другі дужки множимо на −2x разом зі знаком: −2x · x = −2x<sup>2</sup>, −2x · 4 = −8x<br>Записуємо все: 3x<sup>2</sup> − 6x − 2x<sup>2</sup> − 8x','<b>Зводимо подібні доданки.</b><br>3x<sup>2</sup> − 2x<sup>2</sup> = x<sup>2</sup>, −6x − 8x = −14x<br>Відповідь: x<sup>2</sup> − 14x'],
   d:'Спростити вираз означає виконати дві дії: 1) розкрити дужки; 2) звести подібні доданки.',
   z:'Якщо перед дужками стоїть знак мінус, то всі знаки в дужках змінюються на протилежні (бо множимо на −1): −(5x − 3) = −5x + 3.'},
  {t:'Перевір себе',l:['m4','m5','a3','a4','c3','b1','b2','s3','s1','s2'],g:0}
 ];
+// Складність завдань: 0 – прості, 1 – середні, 2 – складні
+const HARD={m1:0,m2:0,m3:1,m4:2,m5:2,a1:0,a2:1,a3:2,a4:2,c1:0,c2:1,c3:2,b1:0,b2:1,b3:2,s3:0,s1:1,s2:2};
+const HARD6={m4:0,m5:0,a3:0,a4:0,c3:1,b1:1,b2:1,s3:2,s1:2,s2:2};
 const ERR={sign:'Знаки',pow:'Показники степеня',coef:'Коефіцієнти',lost:'Помножено не на кожний член многочлена',like:'Зведення подібних',other:'Інші помилки'};
 const TIP={sign:'Однакові знаки дають плюс, різні дають мінус.',pow:'При множенні степенів з однаковою основою показники додаються: x² · x³ = x⁵.',coef:'Коефіцієнти перемножуємо.',lost:'Множити треба на кожний член многочлена в дужках.',like:'Подібні доданки – це доданки, що мають однаковий буквений вираз. Додаємо їхні коефіцієнти, а буквений вираз не змінюється.',other:'Записуй добутки по одному й перевіряй кожний.'};
 
@@ -244,6 +247,9 @@ function whyLike(L,U){
 
 /* ---------- гра ---------- */
 let S=null,time=0,from=0;
+const act=()=>time+(from?Date.now()-from:0);
+const txt=h=>h.replace(/<sup>(\d+)<\/sup>/g,(m,d)=>[...d].map(x=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[x]).join('')).replace(/<[^>]+>/g,'').trim();
+const dur=ms=>{const c=Math.round(ms/1000);return(c>59?Math.floor(c/60)+' хв ':'')+c%60+' с'};
 const show=id=>{for(const x of['home','intro','play','end'])$(x).hidden=x!=id;scrollTo(0,0)};
 const who=()=>({name:$('nm').value.trim().replace(/\s+/g,' '),cls:$('cl').value.trim()});
 const pk=()=>'best-'+(who().name+'|'+who().cls).toLowerCase();
@@ -259,10 +265,10 @@ function intro(lv){
 function start(lv,fix){
   const L=LV[lv-1],seen=new Set;
   const list=(fix||L.l.map((q,i)=>({q,cells:i<L.g}))).map(o=>{let t,c=0;do t=gen(o.q);while(seen.has(expr(t))&&c++<50);seen.add(expr(t));return{...t,cells:!!o.cells}});
-  S={lv,fix:!!fix,list,i:0,res:[],err:{},hints:0};time=0;from=document.hidden?0:Date.now();show('play');load();
+  S={lv,fix:!!fix,list,i:0,res:[],err:{},hints:0,log:[],beg:Date.now()};time=0;from=document.hidden?0:Date.now();show('play');load();
 }
 /* st: p — множимо, c — зводимо; n — номер добутку; got — записані доданки */
-function load(){const t=S.list[S.i];Object.assign(S,{st:t.parts?'p':'c',n:0,got:t.list||[],buf:'',tr:0,miss:false,done:false,col:false});$('fb').innerHTML='';draw()}
+function load(){const t=S.list[S.i];Object.assign(S,{st:t.parts?'p':'c',n:0,got:t.list||[],buf:'',tr:0,miss:false,done:false,col:false});S.log[S.i]={h:0,bad:[],er:[],a:act()};$('fb').innerHTML='';draw()}
 const cells=t=>t.cells||prods(t).length==1;
 // Групи подібних доданків: лише ті, де є що зводити
 const groups=L=>[...new Set(L.map(key))].map(k=>L.filter(t=>key(t)==k)).filter(g=>g.length>1);
@@ -290,6 +296,9 @@ function draw(){
 const say=(c,h,x='')=>$('fb').innerHTML=`<p><b class="${c}">${h}</b></p>${x}`;
 function wrong(type,h){
   S.tr++;S.miss=true;S.err[type]=(S.err[type]||0)+1;
+  {const t=S.list[S.i],ps=prods(t),p=ps[S.n];
+   const [w,c]=S.st=='c'?[join(S.got),sum(S.got)]:cells(t)?[`${one(p.a)} · ${br(p.b)}`,[p.c]]:[expr(t),ps.map(x=>x.c)];
+   S.log[S.i].er.push([type,S.st+S.n]);S.log[S.i].bad.push(`${txt(w)}: відповідь «${txt(showBuf(S.buf))}», треба ${txt(join(c))} (${ERR[type].toLowerCase()})`)}
   if(S.tr<3)return say('bad',h);
   const t=S.list[S.i],ps=prods(t);
   if(S.st=='c'){S.col=true;S.ans=sum(S.got).sort((a,b)=>deg(b)-deg(a));return finish(false)}
@@ -327,14 +336,14 @@ function check(){
   S.ans=U;finish(!S.miss);
 }
 $('hp').onclick=()=>{
-  if(!S||S.done)return;S.hints++;const t=S.list[S.i],ps=prods(t);
+  if(!S||S.done)return;S.hints++;S.log[S.i].h++;const t=S.list[S.i],ps=prods(t);
   if(S.st=='c'){S.col=true;draw();return say('','Подібні доданки – це доданки, що мають однаковий буквений вираз.',pairs(S.got)+'<p>Щоб звести подібні доданки, треба додати їхні коефіцієнти і результат помножити на спільний буквений вираз.</p><p>(Подібні доданки виділено одним кольором.)</p>')}
   if(!cells(t))return say('','Випиши всі добутки. У кожному визнач знак, потім коефіцієнт, потім буквений вираз.',`<p>${ps.map(p=>`<span class="t">${one(p.a)} · ${br(p.b)}</span>`).join(', ')}</p>${ps.some(p=>key(p.a)&&key(p.b))?'<p>При множенні степенів з однаковою основою показники додаються: x<sup>2</sup> · x<sup>3</sup> = x<sup>2 + 3</sup> = x<sup>5</sup>.</p>':''}`);
   const{a,b}=ps[S.n],w=Object.keys(a.e).filter(l=>b.e[l]);
   say('','Іди по порядку: знак, коефіцієнт, буквений вираз.',`<ol class="steps"><li><b>Знак:</b> ${sg(a)} на ${sg(b)}. Однакові знаки дають плюс, різні дають мінус.</li><li><b>Коефіцієнт:</b> ${Math.abs(a.k)} · ${Math.abs(b.k)}</li><li><b>Буквений вираз:</b> ${w.length?w.map(l=>`${letters({e:{[l]:a.e[l]}})} · ${letters({e:{[l]:b.e[l]}})} = ${l}<sup>${a.e[l]} + ${b.e[l]}</sup>`).join(', ')+'. При множенні степенів з однаковою основою показники додаються.':key(a)||key(b)?`переписуємо ${letters(mul(a,b))} без змін.`:'тут його немає.'}</li></ol>`);
 };
 function finish(ok,h,x){
-  S.done=true;S.res.push(ok);draw();
+  S.done=true;S.res.push(ok);S.log[S.i].s=act()-S.log[S.i].a;draw();
   say(ok?'good':'',ok?'Правильно!':h||(S.tr>2?'Розберімо разом. Подібні доданки – це доданки, що мають однаковий буквений вираз (їх виділено одним кольором).':'Тепер правильно!'),x);
   $('nx').focus({preventScroll:true});
   if(S.res.length==S.list.length&&from){time+=Date.now()-from;from=0}
@@ -347,10 +356,21 @@ function over(){
   $('ef').innerHTML=es.length?`<p><b>На що звернути увагу</b></p><ul class="steps">${es.map(([k,c])=>`<li><b>${ERR[k]}: ${c}.</b> ${TIP[k]}</li>`).join('')}</ul>`:'';
   $('fx').hidden=!miss.length;$('fx').onclick=()=>start(lv,miss);$('ag').onclick=()=>start(lv);
   const errs=es.map(([k,c])=>`${ERR[k]}: ${c}`).join('; ')||'немає';
-  $('rt').hidden=true;$('rt').value=`${u.name}, ${u.cls}\nНавчаємось спрощувати вирази. ${S.fix?'Виправлення помилок. ':''}Рівень ${lv}: ${LV[lv-1].t}\nПравильно з першої спроби: ${g} із ${n}\nЧас: ${Math.floor(sec/60)} хв ${sec%60} с\nПідказок: ${S.hints}\nПомилки: ${errs}`;
+  // Звіт: загальний результат, складність, види помилок, кожне завдання
+  const H=[0,1,2].map(k=>{const a=S.list.map((t,i)=>[(lv==6?HARD6:HARD)[t.q],S.res[i]]).filter(x=>x[0]==k);return a.length?`${a.filter(x=>x[1]).length} з ${a.length}`:'–'});
+  // Діагностика: у скількох випадках уміння застосовано без помилки
+  const SK={sign:'Визначення знака добутку',coef:'Множення коефіцієнтів',pow:'Множення степенів з однаковою основою',lost:'Множення на кожний член многочлена',like:'Зведення подібних доданків'},sk={};
+  S.list.forEach((t,i)=>{const ps=prods(t),e=S.log[i]?.er||[],add=(k,n)=>{if(!n)return;const c=sk[k]??=[0,0];c[1]+=n;c[0]+=Math.max(0,n-new Set(e.filter(x=>x[0]==k).map(x=>x[1])).size)};
+    add('sign',ps.length);add('coef',ps.length);add('pow',ps.filter(p=>Object.keys(p.a.e).some(l=>p.b.e[l])).length);add('lost',ps.length>1&&!cells(t)?1:0);add('like',likes(t.list||ps.map(p=>p.c))?1:0)});
+  const dg=[['Засвоєно',.85,2],['Засвоєно частково',.5,.85],['Потребує повторення',-1,.5]].flatMap(([h,a,b])=>{const x=Object.keys(SK).filter(k=>sk[k]&&sk[k][0]/sk[k][1]>=a&&sk[k][0]/sk[k][1]<b);return x.length?[h+':',...x.map(k=>`- ${SK[k]} (${sk[k][0]} з ${sk[k][1]})`)]:[]});
+  const hm=x=>new Date(x).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+  const rep=[`Алгебра, 8 клас. ${document.title}`,`Рівень ${lv}: ${LV[lv-1].t}${S.fix?' (виправлення помилок)':''}`,`Учень: ${u.name}, ${u.cls}`,`Дата: ${new Date(S.beg).toLocaleDateString('uk-UA')}, ${hm(S.beg)}–${hm(Date.now())}`,'',
+   `РЕЗУЛЬТАТ: ${g} з ${n} з першої спроби`,`З помилками: ${n-g}`,`Підказок: ${S.hints}`,`Загальний час: ${dur(time)}`,'','ДІАГНОСТИКА',...dg,'','ЗА СКЛАДНІСТЮ',`Прості: ${H[0]}`,`Середні: ${H[1]}`,`Складні: ${H[2]}`,'','ВИДИ ПОМИЛОК',...(es.length?es.map(([k,c])=>`${ERR[k]}: ${c}`):['Помилок немає']),'','ПО ЗАВДАННЯХ',
+   ...S.list.flatMap((t,i)=>{const o=S.log[i]||{bad:[],h:0,s:0};return[`${i+1}. ${txt(expr(t))} = ${txt(join(sum(t.list||prods(t).map(p=>p.c)).sort((a,b)=>deg(b)-deg(a))))}: ${S.res[i]?'правильно':'з помилками'}, ${dur(o.s||0)}${o.h?`, підказок: ${o.h}`:''}`,...o.bad.map(x=>'   - '+x)]})].join('\n');
+  $('rt').hidden=true;$('rt').value=rep;
   if(!S.fix){
     const b=mem.get(pk(),{});if(g>=(parseInt(b[lv])||0)){b[lv]=`${g} із ${n}`;mem.set(pk(),b)}
-    if(ENDPOINT){mem.set('queue',[...mem.get('queue',[]),{id:Date.now().toString(36)+Math.random().toString(36).slice(2),name:u.name,cls:u.cls,right:g,wrong:n-g,sec,level:`Спрощення виразів: ${lv}. ${LV[lv-1].t}`,hints:S.hints,errors:errs}].slice(-50));send()}
+    if(ENDPOINT){mem.set('queue',[...mem.get('queue',[]),{id:Date.now().toString(36)+Math.random().toString(36).slice(2),name:u.name,cls:u.cls,right:g,wrong:n-g,sec,level:`Спрощення виразів: ${lv}. ${LV[lv-1].t}`,subject:'Алгебра',test:'Спрощення виразів',step:`${lv}. ${LV[lv-1].t}`,easy:H[0],mid:H[1],hard:H[2],hints:S.hints,errors:errs,report:rep}].slice(-50));send()}
   }
   show('end');
 }
