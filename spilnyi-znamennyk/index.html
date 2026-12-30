@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тренажер «Спільний знаменник»</title>
+<meta name="claude:search" content="Тренажер з математики для 5 класу: найменший спільний знаменник, НСК, зведення двох дробів до спільного знаменника, порівняння дробів із різними знаменниками. Учень записує дії, а анімовані стрибки по числовій прямій і смужки пояснюють помилки. Стиль дорожніх знаків. Common denominator, LCM and comparing fractions practice.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#a9e0f5;--ink:#1d2440;--sign:#1457a8;--deep:#0d3f7d;--sun:#ffce2e;--red:#dd3b2a;--teal:#0b7a75;--soft:#e4f3fa;--ok:#17663a;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--sky);color:var(--ink);min-height:100vh;font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{max-width:920px;margin:auto;padding:20px 16px 48px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}h2{font-size:26px;line-height:1.15;margin:0 0 12px}p{margin:0 0 12px}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:12px;padding:10px 20px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.go{background:var(--sign);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.card{background:#fff;border-radius:20px;padding:clamp(14px,4vw,28px)}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 .15em;font-weight:700}.f b{padding:0 .18em}.f b:first-child{border-bottom:.09em solid currentColor}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+sub{font-size:.65em;line-height:0}
+svg text{font-family:Rubik,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+.hero{margin:0 0 14px}.hero p{font-size:18px;max-width:36em}
+#pic{width:100vw;margin-left:calc(50% - 50vw);background:var(--deep);padding:22px max(16px,calc(50vw - 444px))}#pic svg{display:block;width:100%}
+.who{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:16px 0}
+.who label{font-weight:500;font-size:15px}.who input{display:block;width:100%;height:50px;border:2px solid var(--sign);border-radius:12px;background:#fff;padding:0 12px;margin-top:4px}
+#lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#lv button{background:var(--sign);color:#fff;text-align:left;padding:14px;border-radius:12px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:150px}
+#lv .x{font-size:22px;color:var(--sun);font-weight:700;min-height:52px;display:flex;align-items:center;gap:.2em}#lv small{font-weight:500;font-size:14px}
+@media(max-width:620px){#lv{grid-template-columns:1fr 1fr}}
+</style>
+<section id="home">
+ <div class="hero"><h1>Спільний знаменник</h1><p>Поділи обидва дроби на однакові частини, і стане видно, який із них більший.</p></div>
+ <div id="pic" aria-hidden="true"></div>
+ <div class="who"><label>Прізвище<input id="nm" maxlength="40" autocomplete="off"></label><label>Клас<input id="cl" maxlength="8" placeholder="5-А" autocomplete="off"></label></div>
+ <p id="ask" role="alert" hidden style="color:var(--bad);font-weight:700">Спочатку впиши прізвище і клас.</p>
+ <div id="lv"></div>
+</section>
+
+<style>
+.rule{border:3px solid #35aee2;background:#f3fbfe;border-radius:6px;padding:14px;margin:0 0 14px;font-weight:700;font-size:18px}.rule ol{margin:0;padding-left:1.3em}
+.sc svg{display:block;width:100%;margin:0 0 8px}
+.cap{font-weight:500;margin:0 0 12px;min-height:3em}
+.k{font-size:max(14px,.55em);line-height:1;color:var(--red);align-self:flex-start;font-weight:700;display:inline-flex;align-items:flex-start;margin:-.45em -.3em 0 .1em}.k svg{width:.75em;height:1.5em;margin-left:.02em}.k u{display:block;width:1.15em;height:1.15em;border:2px dashed currentColor;border-radius:4px;text-decoration:none}
+.q:has(.k){padding-top:.45em}
+.q{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap}.e{white-space:nowrap}
+</style>
+<section id="intro" class="card" hidden><h2 id="it"></h2><div id="ib"></div>
+ <div class="row"><button class="go" id="st">Почати</button><button id="re">Показати ще раз</button><button class="bk">До рівнів</button></div></section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.top b{font-size:18px}.top button{flex:none;background:#fff}
+#dots{display:flex;gap:6px;margin:0 0 14px}#dots i{flex:1;height:10px;border-radius:5px;background:#fff}#dots .g{background:#27964f}#dots .r{background:var(--red)}#dots .n{background:var(--sun);box-shadow:0 0 0 2px var(--ink)}
+#q{font-size:19px;font-weight:500}
+.eqn{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:clamp(30px,8vw,42px);font-weight:700;margin:0 0 16px}
+.eqn input{width:2.3em;height:1.5em;padding:0;text-align:center;font-weight:700;border:3px solid var(--sign);border-radius:10px;background:var(--soft)}
+.eqn .s{font-size:.72em;display:inline-flex;align-items:center;gap:8px}.f .in{padding-bottom:6px}
+#ch{margin-bottom:16px}#ch button{flex:1 1 60px;max-width:120px;padding:10px 6px;font-size:24px}#ch .w{font-size:18px;max-width:180px}#ch .no{opacity:.45;text-decoration:line-through}
+#pad{display:grid;grid-template-columns:repeat(30,1fr);gap:8px 0;max-width:520px;margin:0 -4px 14px}#pad button{padding:0;font-size:22px;grid-column:span 5;margin:0 4px}#pad .o{grid-column:span 6;background:#fff3c4;font-size:26px}#pad.n .o{display:none}
+.calc{font-size:clamp(24px,6.6vw,34px);gap:8px;flex-wrap:nowrap}.calc input{width:2.1em}.calc .op{width:1.5em;background:#fff3c4}
+#fb{font-size:18px}#sc{scroll-margin-top:8px}.t{font-weight:700;margin-bottom:10px}.good{color:var(--ok)}.badt{color:var(--bad)}
+.two{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;font-size:clamp(26px,7vw,36px);font-weight:700;margin:0 0 14px}.two>span{display:inline-flex;align-items:center;gap:8px}.two input{width:2.2em;height:1.5em;padding:0;text-align:center;font-weight:700;border:3px solid var(--sign);border-radius:10px;background:var(--soft)}
+@media(max-width:620px){#lv button:last-child{grid-column:1/-1}}
+.sg{width:1.3em;height:1.3em;border:3px dashed var(--sign);border-radius:10px;justify-content:center}#ch .g{font-size:30px}
+</style>
+<section id="play" hidden>
+ <div class="top"><b id="pt"></b><button class="bk">До рівнів</button></div><div id="dots" aria-hidden="true"></div>
+ <div class="card"><p id="q"></p><div id="sc" class="sc"></div><p id="cap" class="cap" hidden></p><div id="ex"></div><div id="ch" class="row"></div><div id="fb" aria-live="polite"></div><div id="pad"></div>
+  <div class="row"><button class="go" id="ok">Перевірити</button><button id="hp">Підказка</button><button class="go" id="nx" hidden>Далі</button></div></div>
+</section>
+<section id="end" class="card" hidden><h2 id="eh"></h2><p id="ec" style="font-size:20px"></p><p id="es" role="status"></p>
+ <div class="row"><button class="go" id="fx">Виправити помилки</button><button id="ag">Ще раз</button><button class="bk">До рівнів</button></div></section>
+</main>
+<script>
+{
+// Адреса вебзастосунку Google Apps Script, який записує результати в таблицю.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbx4dWRpKn9fqrxHUuWDZOUttjkg1QH4rDUjrdwINtEzXYUUTxVrdjraPKzB5SNqU2R_/exec";
+
+const $=i=>document.getElementById(i);
+const mem={get(k,z){try{return JSON.parse(localStorage.getItem('red5-'+k))??z}catch{return z}},set(k,v){try{localStorage.setItem('red5-'+k,JSON.stringify(v))}catch{}}};
+const gcd=(a,b)=>b?gcd(b,a%b):a,R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),any=a=>a[R(0,a.length-1)];
+const mix=a=>{for(let i=a.length;i-->1;){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const F=(n,d,k)=>`<span class="q">${k?`<span class="k">${k=='?'?'<u></u>':k}<svg viewBox="0 0 12 24" aria-hidden="true"><path d="M11 1Q10 15 1 23" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>`:''}<span class="f"><b>${n}</b><b>${d}</b></span></span>`;
+const pl=(n,a,b,c)=>n+' '+(n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<11||n%100>14)?b:c),parts=n=>pl(n,'частина','частини','частин');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- малюнки ---------- */
+let run=0;
+const anim=(el,f,ms)=>{const id=++run,t0=performance.now()+400,m=still?1:ms;const g=t=>{if(id!=run||!el.isConnected)return;const p=Math.max(0,Math.min(1,(t-t0)/m));el.innerHTML=f(p);if(p<1)requestAnimationFrame(g)};el.innerHTML=f(0);requestAnimationFrame(g)};
+const wid=el=>Math.max(260,Math.round(el.clientWidth||600)),C=['#dd3b2a','#0b7a75'];
+/* стрибки: згори по a, знизу по b, доки не зустрінуться на НСК */
+function hops(el,a,b,L,open){const W=wid(el),x0=14,w=W-34,X=v=>x0+w*v/L;
+  anim(el,p=>{let s=`<svg viewBox="0 0 ${W} 150" height="150" role="img" aria-label="Стрибки по ${a} і по ${b}"><path d="M${x0} 75H${X(L)+12}" stroke="#1d2440" stroke-width="3"/>`;
+    for(const[st,c,u]of[[a,C[0],-1],[b,C[1],1]]){const n=L/st;for(let i=0;i<n;i++){const q=Math.max(0,Math.min(1,p*n-i));if(!q)break;const A=X(i*st),B=X((i+1)*st),h=Math.min(34,(B-A)*.6+8);
+      s+=`<path d="M${A} 75Q${(A+B)/2} ${75+u*h*2} ${B} 75" fill="none" stroke="${c}" stroke-width="3" pathLength="1" stroke-dasharray="${q} 2"/>`;
+      if(q==1&&i<n-1&&(w/n>21||i%2))s+=`<text x="${B}" y="${u<0?25:137}" font-size="14" font-weight="700" fill="${c}" text-anchor="middle">${(i+1)*st}</text><path d="M${B} 75v${u*(u<0?44:48)}" stroke="${c}" stroke-width="1" stroke-dasharray="3 3"/>`}}
+    if(p==1)s+=`<circle cx="${X(L)}" cy="75" r="15" fill="#ffce2e" stroke="#1d2440" stroke-width="2.5"/><text x="${X(L)}" y="80" font-size="14" font-weight="700" text-anchor="middle" fill="#1d2440">${open?L:'?'}</text>`;
+    return s+'</svg>'},3200)}
+/* дві однакові смужки, кожну ділимо на L частин */
+function pair(el,t){const W=wid(el),w=W-4,L=t.L;
+  anim(el,p=>{let s=`<svg viewBox="0 0 ${W} 132" height="132" role="img" aria-label="Два дроби на однакових смужках">`;
+    t.f.forEach(([n,d],k)=>{const y=4+k*70,X=v=>2+w*v;s+=`<rect x="2" y="${y}" width="${w}" height="50" rx="5" fill="#e4e9f2"/><rect x="2" y="${y}" width="${w*n/d}" height="50" fill="${C[k]}"/>`;
+      for(let i=1;i<L;i++)if(i%(L/d)&&i/L<=p)s+=`<path d="M${X(i/L)} ${y}v50" stroke="${i/L<n/d?'#fff':'#7886a6'}" stroke-width="${L>50?1.2:1.8}"/>`;
+      for(let i=1;i<d;i++)s+=`<path d="M${X(i/d)} ${y}v50" stroke="#1d2440" stroke-width="2.6"/>`;
+      s+=`<rect x="2" y="${y}" width="${w}" height="50" rx="5" fill="none" stroke="#1d2440" stroke-width="3"/>`});
+    const m=Math.max(...t.f.map(([n,d])=>n/d));s+=`<path d="M${2+w*m} 0v132" stroke="#1d2440" stroke-width="2" stroke-dasharray="5 4"/>`;
+    return s+'</svg>'},2600)}
+
+/* ---------- завдання: два дроби f = [[n, d], [n, d]], L — найменший спільний знаменник ---------- */
+const lcm=(a,b)=>a*b/gcd(a,b);
+function dens(kind){for(;;){const a=R(2,24),b=R(2,24),g=gcd(a,b),L=lcm(a,b);if(a==b||L>72||L<6||L/Math.min(a,b)>12)continue;const k=g==1?'co':g==Math.min(a,b)?'mu':'cf';if(k!=kind)continue;if(k=='co'&&Math.max(a,b)>11)continue;return[a,b,L]}}
+function gen(g){const[q,kind]=g.split('_');
+  for(;;){const[a,b,L]=dens(kind),f=[a,b].map(d=>{let n;do n=R(1,d-1);while(gcd(n,d)>1);return[n,d]}),k=f.map(z=>L/z[1]),a2=f.map((z,i)=>z[0]*k[i]),t={q,g,f,L,k,a:a2};
+    if(q!='nsk'&&q!='pick'&&q!='cls'&&(a2[0]==a2[1]||a==2&&b==2))continue;
+    if(q=='cmp'&&Math.abs(a2[0]-a2[1])>L*.25)continue;
+    if(q=='pick'){t.o=[L,a*b,a+b,gcd(a,b)];if(new Set(t.o).size<4)continue;mix(t.o)}
+    if(q=='cls'){t.w=any([0,1,2]);const G=gcd(a,b);if(t.w==0)t.v=L;if(t.w==1)t.v=a*b>L?any([a*b,2*L]):2*L;if(t.w==2){t.v=any([a+b,Math.max(a,b)*(L/Math.max(a,b)-1),L-G*2]);if(t.v<Math.max(a,b)||!(t.v%a)&&!(t.v%b))continue}}
+    return t}}
+const LV=[
+ {t:'Вчусь знаходити найменший спільний знаменник',x:'НСК (6; 8)',n:8,l:()=>mix(['nsk_cf','nsk_cf','nsk_cf','nsk_cf','nsk_mu','nsk_mu','nsk_co','nsk_co']),
+  h:`<div class="rule">Найменший спільний знаменник дробів дорівнює найменшому спільному кратному (НСК) їхніх знаменників.</div>`,d:el=>hops(el,8,6,24,1),
+  e:()=>`Шукаємо для ${F(1,6)} і ${F(5,8)}. Стрибаємо по 8 і по 6. Уперше зустрілися на числі 24, отже НСК (6; 8) = 24.</p><p style="font-size:19px"><b>Правило перебору.</b> Більший знаменник множимо на 1, 2, 3 і так далі, доки добуток не поділиться на менший. 8 на 6 не ділиться, 16 не ділиться, 24 ділиться. Це правило є в зошиті на ст. 41.`},
+ {t:'Вчусь зводити два дроби до спільного знаменника',x:F(1,6)+' і '+F(5,8),n:5,l:()=>mix(['new_cf','new_cf','new_cf','new_mu','new_co']),
+  h:`<div class="rule"><ol><li>Знайди НСК знаменників.</li><li>Для кожного дробу знайди додатковий множник.</li><li>Помнож чисельники на додаткові множники.</li></ol></div>`,d:el=>pair(el,{f:[[1,6],[5,8]],L:24}),
+  e:()=>`НСК (6; 8) = 24. Перша смужка: 24 : 6 = 4, друга: 24 : 8 = 3.<br><span class="e">${F(1,6,4)} = ${F(4,24)}</span>, &nbsp; <span class="e">${F(5,8,3)} = ${F(15,24)}</span>. Тепер частини однакові. Приклад із зошита, ст. 31.`},
+ {t:'Вчусь порівнювати дроби',x:F(3,8)+' ? '+F(1,6),n:5,l:()=>mix(['cmp_cf','cmp_cf','cmp_cf','cmp_mu','cmp_co']),
+  h:`<div class="rule">Щоб порівняти дроби з різними знаменниками, зводимо їх до спільного знаменника. Більший той, у якого більший чисельник.</div>`,d:el=>pair(el,{f:[[3,8],[1,6]],L:24}),
+  e:()=>`<span class="e">${F(3,8,3)} = ${F(9,24)}</span>, &nbsp; <span class="e">${F(1,6,4)} = ${F(4,24)}</span>. 9 > 4, тому <span class="e">${F(3,8)} > ${F(1,6)}</span>. Правило є в зошиті на ст. 32.`},
+ {t:'Найменший чи ні?',x:'48 для 6 і 8',n:8,l:()=>mix(['cls_cf','cls_cf','cls_cf','cls_cf','cls_cf','cls_mu','cls_mu','cls_co']),
+  h:`<div class="rule">Спільний знаменник ділиться на обидва знаменники. Найменший — це найменше з таких чисел.</div>`,d:el=>hops(el,8,6,24,1),
+  e:()=>`Для знаменників 6 і 8:<br>24 — найменший спільний;<br>48 — спільний, але не найменший, бо є 24;<br>32 — не спільний, бо на 6 не ділиться.`},
+ {t:'Перевір себе',x:'Усе разом',n:6,l:()=>['pick_cf',...mix(['new_co','new_cf','new_cf']),...mix(['cmp_mu','cmp_cf'])]}
+];
+const key=t=>t.f.map(z=>z[1]).sort().join()+t.q;
+function round(lv){const s=new Set;return LV[lv-1].l().map(q=>{let t,c=0;do t=gen(q);while(s.has(key(t))&&c++<99);s.add(key(t));return t})}
+
+/* ---------- гра ---------- */
+let S=null,act=null,sum=0,from=0;
+const show=id=>{run++;for(const x of['home','intro','play','end'])$(x).hidden=x!=id;scrollTo(0,0)};
+const who=()=>({name:$('nm').value.trim().replace(/\s+/g,' '),cls:$('cl').value.trim()}),pk=()=>'spil-'+(who().name+'|'+who().cls).toLowerCase();
+function tiles(){const b=mem.get(pk(),{});$('lv').innerHTML=LV.map((l,i)=>`<button data-l="${i+1}"><span class="x">${l.x}</span><span>${i+1}. ${l.t}</span><small>${b[i+1]?`Найкраще: ${b[i+1]}`:pl(l.n,'завдання','завдання','завдань')}</small></button>`).join('')}
+function home(){S=null;tiles();show('home')}
+function intro(lv){
+  const w=who();$('ask').hidden=!!(w.name&&w.cls);if(!w.name||!w.cls){(w.name?$('cl'):$('nm')).focus();return}
+  const l=LV[lv-1];if(!l.h)return start(lv);
+  show('intro');$('it').textContent=l.t;$('ib').innerHTML=l.h+`<div id="is" class="sc"></div><p style="font-size:19px">${l.e()}</p>`;
+  const go=()=>l.d($('is'));$('re').onclick=go;go();$('st').onclick=()=>start(lv);$('st').focus({preventScroll:true});
+}
+function start(lv,fix){S={lv,fix:!!fix,list:fix?fix.map(t=>gen(t.g||t.q)):round(lv),i:0,res:[]};sum=0;from=document.hidden?0:Date.now();show('play');task()}
+const dots=()=>$('dots').innerHTML=S.list.map((_,i)=>`<i class="${i<S.res.length?(S.res[i]?'g':'r'):i==S.i?'n':''}"></i>`).join('');
+const say=(c,h)=>$('fb').innerHTML=h?`<p class="t ${c}">${h}</p>`:'';
+const cap=h=>{$('cap').hidden=!h;$('cap').innerHTML=h||''};
+const inp=l=>`<input inputmode="none" maxlength="3" autocomplete="off" aria-label="${l}">`;
+function task(){
+  const t=S.t=S.list[S.i];S.miss=S.done=false;run++;$('pt').textContent=S.fix?'Виправляємо помилки':LV[S.lv-1].t;
+  $('sc').innerHTML='';cap('');say('','');$('hp').hidden=false;$('nx').hidden=true;dots();
+  t.st=t.q=='new'||t.q=='cmp'?[['nsk'],...[0,1].flatMap(i=>S.lv==2&&t.k[i]>1?[['calc',i],['num',i]]:[['num',i]]),...(t.q=='cmp'?[['cmp']]:[])]:[[t.q]];
+  S.nsk=false;S.k=[0,0];S.a=[0,0];S.j=0;step();
+}
+const cell=l=>`<span class="in">${inp(l)}</span>`;
+/* рядок із двома дробами: показує все, що вже знайдено */
+function eqs(){const t=S.t,[c,i]=S.c;return`<div class="two">${t.f.map((z,m)=>`<span>${F(...z,S.k[m]||(c=='calc'&&i==m?'?':0))}${S.nsk?` = ${F(c=='num'&&i==m?cell('Новий чисельник'):S.a[m]||'?',t.L)}`:''}</span>`).join(S.nsk?'':'<span>і</span>')}</div>${c=='cmp'?`<div class="two"><span>${F(...t.f[0])}<span class="sg">?</span>${F(...t.f[1])}</span></div>`:''}`}
+function step(){
+  const t=S.t,[c,i]=S.c=t.st[S.j],[a,b]=t.f.map(z=>z[1]);S.try=S.h=0;$('ch').innerHTML='';const bt=['cmp','pick','cls'].includes(c);
+  $('pad').hidden=$('ok').hidden=bt;$('pad').className=c=='calc'?'':'n';const nth=['першого','другого'][i];
+  $('q').textContent=c=='nsk'?'Знайди найменший спільний знаменник.':c=='calc'?`Знайди додатковий множник для ${nth} дробу. Запиши дію повністю.`:c=='num'?(S.lv==2?`Знайди новий чисельник ${nth} дробу.`:`Зведи ${i?'другий':'перший'} дріб до знаменника ${t.L}.`):c=='cmp'?'Який знак поставимо між дробами?':c=='pick'?'Чому дорівнює найменший спільний знаменник цих дробів?':`Число ${t.v} для цих дробів — це…`;
+  $('ex').innerHTML=eqs()+(c=='nsk'?`<div class="eqn calc"><span>НСК (${a}; ${b}) =</span>${inp('НСК')}</div>`:c=='calc'?`<div class="eqn calc">${inp('Перше число')}<input class="op" inputmode="none" autocomplete="off" aria-label="Знак дії">${inp('Друге число')}<span>=</span>${inp('Результат')}</div>`:'');
+  if(c=='cmp')$('ch').innerHTML=['<','=','>'].map(k=>`<button class="g" data-s="${k=='<'?-1:k=='>'?1:0}">${k.replace('<','&lt;')}</button>`).join('');
+  if(c=='pick')$('ch').innerHTML=t.o.map(v=>`<button data-v="${v}">${v}</button>`).join('');
+  if(c=='cls')$('ch').innerHTML=['Найменший спільний знаменник','Спільний, але не найменший','Не спільний знаменник'].map((v,n)=>`<button class="w" style="max-width:none;flex:1 1 200px" data-w="${n}">${v}</button>`).join('');
+  act=$('ex').querySelector('input');act?.focus({preventScroll:true});
+}
+const look=()=>setTimeout(()=>{const y=$('sc').getBoundingClientRect().top;if(y<0||y>innerHeight*.5)$('sc').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})},30);
+function hint(){
+  const t=S.t,[c,i]=S.c,[a,b]=t.f.map(z=>z[1]),hi=Math.max(a,b),lo=Math.min(a,b);look();S.h++;
+  if(c=='nsk'||c=='pick'||c=='cls'){hops($('sc'),hi,lo,t.L);
+    return cap(c=='cls'?`Перевір, чи ділиться ${t.v} на ${a} і на ${b}. Якщо так, подумай, чи немає меншого такого числа. На малюнку стрибки по ${hi} і по ${lo}.`:S.h<2?`Стрибаємо по ${hi} і по ${lo}. На якому числі зустрінемося вперше?`:`Перебираємо: ${hi} · 1 = ${hi}, ${hi} · 2 = ${hi*2}, ${hi} · 3 = ${hi*3}… Яке з цих чисел першим поділиться на ${lo}?`)}
+  pair($('sc'),t);const[n,d]=t.f[i||0];
+  if(c=='calc')return cap(S.h<2?`Дивись на ${i?'другу':'першу'} смужку. Скільки частин у ній було і скільки стало?`:`У ${i?'другій':'першій'} смужці було ${parts(d)}, а стало ${t.L}. На скільки поділили кожну?`);
+  if(c=='num'&&t.k[i]==1)return cap(`Знаменник ${d} уже такий, як треба. ${i?'Друга':'Перша'} смужка не змінилася. Який буде чисельник?`);
+  if(c=='num')return cap(S.lv!=2&&S.h<2?`Спочатку знайди додатковий множник. ${i?'Друга':'Перша'} смужка мала ${parts(d)}, а тепер ${t.L}.`:`Кожну частину поділили на ${t.k[i]}, а зафарбовано було ${n}. Скільки малих частин зафарбовано тепер?`);
+  cap(`Тепер усі частини однакові. Зафарбовано ${t.a[0]} і ${t.a[1]} частин із ${t.L}.`);
+}
+function full(t){const[a,b]=t.f.map(z=>z[1]);let s=`НСК (${a}; ${b}) = ${t.L}`;
+  if(t.q=='cls')s+=[`. Отже, ${t.v} — найменший спільний знаменник.`,`. Число ${t.v} ділиться на обидва знаменники, але ${t.L} менше.`,`. Число ${t.v} не ділиться на ${t.v%a?a:b}, тому воно не спільний знаменник.`][t.w];
+  if(t.q=='new'||t.q=='cmp')s+='<br>'+t.f.map((z,i)=>`<span class="e">${F(...z,t.k[i]>1?t.k[i]:0)} = ${F(t.a[i],t.L)}</span>`).join(', &nbsp; ');
+  if(t.q=='cmp'){const g=t.a[0]>t.a[1]?'>':'&lt;';s+=`<br>${t.a[0]} ${g} ${t.a[1]}, тому <span class="e">${F(...t.f[0])} ${g} ${F(...t.f[1])}</span>`}
+  return s}
+function wrong(m){S.miss=true;S.try++;if(S.try>2)return finish(true);say('badt',m);hint()}
+function right(){const t=S.t,[c,i]=S.c;
+  if(c=='nsk')S.nsk=true;if(c=='calc')S.k[i]=t.k[i];if(c=='num')S.a[i]=t.a[i],S.k[i]=t.k[i]>1?t.k[i]:0;
+  S.j++;if(S.j>=t.st.length)return finish();run++;$('sc').innerHTML='';cap('');say('good',c=='nsk'?`Так, найменший спільний знаменник ${t.L}.`:c=='calc'?`Так, додатковий множник ${t.k[i]}.`:'Правильно!');step()}
+function badNsk(x){const t=S.t,[a,b]=t.f.map(z=>z[1]);
+  if(x&&!(x%a)&&!(x%b))return`${x} ділиться і на ${a}, і на ${b}, тож це спільний знаменник. Але є менший.`;
+  if(x==gcd(a,b))return`${x} — це найбільший спільний дільник. А нам треба число, яке саме ділиться і на ${a}, і на ${b}.`;
+  if(x==a+b)return'Знаменники не додаємо. Шукаємо число, яке ділиться на обидва.';
+  return`${x} не ділиться на ${x%a?a:b}. Потрібне число, яке ділиться на обидва знаменники.`}
+function check(){
+  if(!S||S.done)return;const t=S.t,[c,i]=S.c,I=cells().map(e=>e.value);if(I.includes(''))return say('',c=='calc'?'Заповни всі клітинки: два числа, знак і результат.':'Заповни клітинку.');
+  if(c=='nsk')return+I[0]==t.L?right():wrong(badNsk(+I[0]));
+  const[n,d]=t.f[i],k=t.k[i];
+  if(c=='calc'){const a=+I[0],o=I[1],b=+I[2],x=+I[3];
+    if(o==':'&&a==t.L&&b==d)return x==k?right():wrong(`Дію записано правильно. Перевір результат: ${d} · ${x} = ${d*x}, а має бути ${t.L}.`);
+    if(o=='·'&&a*b==t.L&&(a==d||b==d))return wrong('Так можна перевірити відповідь. А якою дією знайти невідомий множник?');
+    if(o!=':')return wrong('Подумай про дію. Треба дізнатися, на скільки менших частин поділили кожну.');
+    if(a==d&&b==t.L)return wrong('Числа вибрано правильно, але в іншому порядку. Яке з них ділимо?');
+    if([a,b].includes(t.f[1-i][1])&&![a,b].includes(d))return wrong(`Це знаменник ${i?'першого':'другого'} дробу. А ми шукаємо множник для ${i?'другого':'першого'}.`);
+    if([a,b].includes(n))return wrong(`${n} — це чисельник. Додатковий множник шукаємо за знаменниками.`);
+    return wrong('Подивись на знаменники: який був у цього дробу і який став?')}
+  const x=+I[0];if(x==t.a[i])return right();
+  if(k==1)return wrong(`У цього дробу знаменник уже ${t.L}. Чи треба щось змінювати?`);
+  wrong(x==n?'Чисельник не змінився. Знаменник інший, тому й чисельник має змінитися.':x==k?`${k} — це додатковий множник. Зроби останній крок: помнож на нього чисельник.`:x==n*t.k[1-i]?`Схоже, це множник ${i?'першого':'другого'} дробу. У кожного дробу свій додатковий множник.`:x==n+t.L-d?'Додавати не можна: дріб зміниться. Чисельник множимо на додатковий множник.':`Знайди множник: на скільки треба помножити ${d}, щоб вийшло ${t.L}? Потім помнож на нього чисельник.`)
+}
+$('ch').onclick=e=>{const b=e.target.closest('button');if(!b||!S||S.done)return;const t=S.t,x=b.dataset;
+  if(x.s!==undefined){if(+x.s==Math.sign(t.a[0]-t.a[1]))return right();return wrong(+x.s?'Знаменники однакові, тож дивимося на чисельники. Який із них більший?':'Чисельники різні, тому дроби не рівні.')}
+  if(x.w!==undefined){if(+x.w==t.w)return right();const[a,c]=t.f.map(z=>z[1]);b.disabled=true;b.style.opacity=.45;return wrong(t.w==2?`Перевір, чи ділиться ${t.v} і на ${a}, і на ${c}.`:+x.w==2?`${t.v} ділиться і на ${a}, і на ${c}.`:t.w==1?`${t.v} ділиться на обидва, але є менше таке число.`:'Меншого числа, яке ділиться на обидва, немає. Перевір перебором.')}
+  if(+x.v==t.L)return right();b.className='no';b.disabled=true;wrong(badNsk(+x.v))};
+function finish(shown){
+  const t=S.t;S.done=true;S.res.push(!S.miss);dots();for(const i of['ok','hp','pad'])$(i).hidden=true;$('ch').innerHTML='';
+  $('q').textContent='';$('ex').innerHTML=`<p style="font-size:21px;font-weight:500">${full(t)}</p>`;const[a,b]=t.f.map(z=>z[1]);
+  if(t.q=='new'||t.q=='cmp'){pair($('sc'),t);cap(`Обидві смужки поділено на ${parts(t.L)}. Тепер їх легко порівняти.`)}else{hops($('sc'),Math.max(a,b),Math.min(a,b),t.L,1);cap(`Стрибки по ${Math.max(a,b)} і по ${Math.min(a,b)} вперше зустрілися на числі ${t.L}.`)}
+  say(shown?'badt':'good',shown?'Ось як це зробити. Розглянь і рухайся далі.':S.miss?'Тепер правильно!':'Правильно!');look();
+  $('nx').hidden=false;$('nx').focus({preventScroll:true});if(S.res.length==S.list.length&&from){sum+=Date.now()-from;from=0}
+}
+function next(){if(!S||!S.done)return;S.i++;if(S.i<S.list.length){task();scrollTo({top:0})}else over()}
+function over(){
+  const good=S.res.filter(Boolean).length,N=S.list.length,miss=S.list.filter((_,i)=>!S.res[i]);
+  $('eh').textContent=S.fix?(miss.length?'Уже краще!':'Помилки виправлено!'):good==N?'Усе правильно!':good>=N*.7?'Гарна робота!':'Потренуймося ще';
+  $('ec').textContent=`Без помилок ${good} із ${N}.`;$('es').textContent='';$('fx').hidden=!miss.length;$('fx').onclick=()=>start(S.lv,miss);$('ag').onclick=()=>start(S.lv);show('end');
+  if(!S.fix){const b=mem.get(pk(),{}),o=parseInt(b[S.lv])||0;if(good>=o){b[S.lv]=`${good} із ${N}`;mem.set(pk(),b)}
+    const u=who();mem.set('queue',[...mem.get('queue',[]),{id:Date.now().toString(36)+Math.random().toString(36).slice(2),name:u.name,cls:u.cls,right:good,wrong:N-good,sec:Math.round(sum/1000),level:`Спільний знаменник: ${S.lv}. ${LV[S.lv-1].t}`,imp:0,red:0}].slice(-50));send()}
+}
+/* ---------- запис у таблицю ---------- */
+let busy=false;
+async function send(){
+  const st=x=>$('es').textContent=x;
+  if(!ENDPOINT)return st('Тут результати не записуються. Для запису відкрийте посилання для учнів.');
+  if(busy)return;busy=true;
+  try{let q;while((q=mem.get('queue',[])).length){st('Надсилаємо результат…');const r=await(await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(q[0])})).json();if(!r.ok)throw 0;mem.set('queue',mem.get('queue',[]).filter(x=>x.id!=q[0].id))}st('Результат надіслано вчителю.')}
+  catch{st('Немає зв\'язку. Результат збережено, він надішлеться пізніше.')}
+  busy=false;
+}
+/* ---------- кнопки ---------- */
+document.addEventListener('visibilitychange',()=>{if(!S||S.res.length==S.list.length)return;if(document.hidden){if(from)sum+=Date.now()-from;from=0}else if(!from)from=Date.now()});
+$('pad').innerHTML=[1,2,3,4,5,'⌫',6,7,8,9,0,'→','+','–','·',':','='].map(k=>`<button data-k="${k}"${'+–·:='.includes(k)?' class="o"':''}${{'⌫':' aria-label="Стерти"','→':' aria-label="Наступна клітинка"','+':' aria-label="Плюс"','–':' aria-label="Мінус"','·':' aria-label="Помножити"',':':' aria-label="Поділити"'}[k]||''}>${k}</button>`).join('');
+$('pad').onpointerdown=e=>e.preventDefault();
+const cells=()=>[...$('ex').querySelectorAll('input')],go=n=>{const a=cells();act=a[Math.min(a.length-1,Math.max(0,n))];act.focus({preventScroll:true})};
+/* знак можна натиснути з будь-якої клітинки: він стане на місце, а далі пишемо друге число */
+function press(k){if(!act||S.done)return;const a=cells(),i=a.indexOf(act),op=a.length>1;
+  if('+–·:'.includes(k)){if(!op)return;a[1].value=k;return go(2)}
+  if(k=='=')return op&&go(3);if(k=='→')return go((i+1)%a.length);
+  if(k=='⌫'){if(!act.value&&i)go(i-1);act.value=act.value.slice(0,-1);return}
+  if(op&&i==1)go(2);if(act.value.length<3)act.value+=k;act.focus({preventScroll:true})}
+$('pad').onclick=e=>{const k=e.target.dataset.k;if(k)press(k)};
+$('ex').addEventListener('focusin',e=>{if(e.target.matches('input'))act=e.target});
+$('ex').addEventListener('beforeinput',e=>{if(e.data){e.preventDefault();const k={'-':'–','*':'·','/':':'}[e.data]||e.data;if(/^[0-9+–·:=]$/.test(k))press(k)}});
+$('ex').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('input')){e.preventDefault();check()}});
+$('ok').onclick=check;$('nx').onclick=next;$('hp').onclick=()=>{say('','');hint()};
+document.querySelectorAll('.bk').forEach(b=>b.onclick=home);
+$('lv').onclick=e=>{const b=e.target.closest('button');if(b)intro(+b.dataset.l)};
+for(const i of['nm','cl']){$(i).value=mem.get(i,'');$(i).oninput=()=>{mem.set(i,$(i).value);$('ask').hidden=true;tiles()}}
+/* малюнок на головній: 1/6 = 4/24, 5/8 = 15/24 */
+{const G=(y,n,d,c,m)=>`<g transform="translate(0 ${y})">${Array.from({length:24},(_,i)=>`<rect x="${120+i*680/24}" width="${680/24-((i+1)%(24/d)?1.5:5)}" height="58" rx="2" fill="${i<n*24/d?c:'#fff'}" opacity="${i<n*24/d?1:.22}"/>`).join('')}<text x="48" y="25" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">${n}</text><path d="M26 32h44" stroke="#fff" stroke-width="3"/><text x="48" y="59" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">${d}</text></g>`;
+$('pic').innerHTML=`<svg viewBox="0 0 800 146">${G(2,1,6,'#ffce2e')+G(84,5,8,'#ff8a75')}</svg>`}
+home();if(ENDPOINT&&mem.get('queue',[]).length)send();
+}
+</script></body></html>
