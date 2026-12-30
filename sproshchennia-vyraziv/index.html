@@ -35,7 +35,7 @@ button.go{background:var(--main);color:#fff}
 </style>
 <section id="home">
  <div class="hero"><div><h1>Навчаємось спрощувати вирази</h1>
-  <p class="rule">Спростити вираз означає зробити дві дії: розкрити дужки і звести подібні доданки.</p></div>
+  <p class="rule">Спростити вираз означає виконати дві дії: розкрити дужки і звести подібні доданки.</p></div>
   <svg viewBox="0 0 400 290" role="img" aria-label="Прямокутник зі сторонами x плюс 3 і x плюс 2 поділено на чотири частини: x у квадраті, 3x, 2x і 6">
    <g stroke="#1c1a17" stroke-width="3"><rect x="70" y="50" width="180" height="140" fill="#a9d3ff"/><rect x="250" y="50" width="110" height="140" fill="#ffb3a3"/><rect x="70" y="190" width="180" height="80" fill="#ffb3a3"/><rect x="250" y="190" width="110" height="80" fill="#fff"/></g>
    <g text-anchor="middle"><text x="160" y="36">x</text><text x="305" y="36">3</text><text x="44" y="128">x</text><text x="44" y="239">2</text><text x="160" y="129">x<tspan dy="-10" font-size="17">2</tspan></text><text x="305" y="129">3x</text><text x="160" y="239">2x</text><text x="305" y="239">6</text></g>
@@ -46,7 +46,7 @@ button.go{background:var(--main);color:#fff}
 </section>
 
 <section id="intro" class="card" hidden>
- <h2 id="it"></h2><div id="ip" class="big"></div><ol id="is" class="steps"></ol>
+ <h2 id="it"></h2><p id="id"></p><div id="ip" class="big"></div><ol id="is" class="steps"></ol><p id="iz"></p>
  <div class="row"><button class="go" id="st">Почати</button><button class="bk">До рівнів</button></div>
 </section>
 
@@ -162,9 +162,11 @@ const LV=[
  {t:'Зводимо подібні доданки',l:['c1','c1','c2','c2','c3','c3','c3','c3'],g:0,p:{list:[X(5,2),X(3,1),X(-2,2),X(-7,1)]},
   s:['Подібні доданки – це доданки, що мають однаковий буквений вираз. 5x<sup>2</sup> і −2x<sup>2</sup> подібні, а 5x<sup>2</sup> і 3x ні.','Щоб звести подібні доданки, треба додати їхні коефіцієнти і результат помножити на спільний буквений вираз.','5x<sup>2</sup> − 2x<sup>2</sup> = 3x<sup>2</sup>','3x − 7x = −4x','Відповідь: 3x<sup>2</sup> − 4x']},
  {t:'Множення многочлена на многочлен',l:['b1','b1','b2','b2','b1','b2','b2','b3'],g:4,p:{parts:[{A:[X(1,1),N(3)],B:[X(1,1),N(-5)]}]},
-  s:['Кожний член першого многочлена множимо на кожний член другого.','x · x = x<sup>2</sup>, x · (−5) = −5x','3 · x = 3x, 3 · (−5) = −15','Записуємо все: x<sup>2</sup> − 5x + 3x − 15','Зводимо подібні: −5x + 3x = −2x','Відповідь: x<sup>2</sup> − 2x − 15']},
+  s:['Кожний член першого многочлена множимо на кожний член другого.','x · x = x<sup>2</sup>, x · (−5) = −5x','3 · x = 3x, 3 · (−5) = −15','Записуємо все: x<sup>2</sup> − 5x + 3x − 15','Зводимо подібні доданки: −5x + 3x = −2x','Відповідь: x<sup>2</sup> − 2x − 15']},
  {t:'Спрощуємо вираз',l:['s3','s1','s2','s3','s1','s1','s2','s2'],g:3,p:{parts:[{A:[X(3,1)],B:[X(1,1),N(-2)]},{A:[X(-2,1)],B:[X(1,1),N(4)]}]},
-  s:['Спростити означає розкрити дужки і звести подібні доданки. Нічого нового тут немає.','Перші дужки: 3x · x = 3x<sup>2</sup>, 3x · (−2) = −6x','Другі дужки множимо на −2x разом зі знаком: −2x · x = −2x<sup>2</sup>, −2x · 4 = −8x','Записуємо все: 3x<sup>2</sup> − 6x − 2x<sup>2</sup> − 8x','Зводимо подібні: x<sup>2</sup> − 14x','Якщо перед дужками лише мінус, то множимо на −1: усі знаки в дужках змінюються.']},
+  s:['<b>Розкриваємо дужки.</b><br>Перші дужки: 3x · x = 3x<sup>2</sup>, 3x · (−2) = −6x<br>Другі дужки множимо на −2x разом зі знаком: −2x · x = −2x<sup>2</sup>, −2x · 4 = −8x<br>Записуємо все: 3x<sup>2</sup> − 6x − 2x<sup>2</sup> − 8x','<b>Зводимо подібні доданки.</b><br>3x<sup>2</sup> − 2x<sup>2</sup> = x<sup>2</sup>, −6x − 8x = −14x<br>Відповідь: x<sup>2</sup> − 14x'],
+  d:'Спростити вираз означає виконати дві дії: 1) розкрити дужки; 2) звести подібні доданки.',
+  z:'Якщо перед дужками стоїть знак мінус, то всі знаки в дужках змінюються на протилежні (бо множимо на −1): −(5x − 3) = −5x + 3.'},
  {t:'Перевір себе',l:['m4','m5','a3','a4','c3','b1','b2','s3','s1','s2'],g:0}
 ];
 const ERR={sign:'Знаки',pow:'Показники степеня',coef:'Коефіцієнти',lost:'Помножено не на кожний член многочлена',like:'Зведення подібних',other:'Інші помилки'};
@@ -242,7 +244,7 @@ function intro(lv){
   const w=who();$('ask').hidden=!!(w.name&&w.cls);
   if(!w.name||!w.cls)return(w.name?$('cl'):$('nm')).focus();
   const l=LV[lv-1];if(!l.p)return start(lv);
-  $('it').textContent=l.t;$('ip').innerHTML=expr(l.p);$('is').innerHTML=l.s.map(x=>`<li>${x}</li>`).join('');
+  $('it').textContent=l.t;$('id').textContent=l.d||'';$('iz').textContent=l.z||'';$('ip').innerHTML=expr(l.p);$('is').innerHTML=l.s.map(x=>`<li>${x}</li>`).join('');
   $('st').onclick=()=>start(lv);show('intro');$('st').focus({preventScroll:true});
 }
 function start(lv,fix){
