@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тренажер «Задачі на рух»</title>
+<meta name="claude:search" content="Тренажер з математики для 5 класу: задачі на рух у протилежних напрямках, в одному напрямку і назустріч. Учень вибирає рівень, розв'язує задачу по діях, а анімовані машини, велосипедисти й пішоходи показують швидкість віддалення та зближення. Стиль дорожніх знаків. Speed, distance and time word problems, motion practice.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#a9e0f5;--ink:#1d2440;--sign:#1457a8;--deep:#0d3f7d;--sun:#ffce2e;--red:#dd3b2a;--teal:#0b7a75;--soft:#e4f3fa;--ok:#17663a;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--sky);color:var(--ink);min-height:100vh;font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{max-width:920px;margin:auto;padding:20px 16px 48px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}h2{font-size:26px;line-height:1.15;margin:0 0 12px}p{margin:0 0 12px}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:12px;padding:10px 20px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.go{background:var(--sign);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.card{background:#fff;border-radius:20px;padding:clamp(14px,4vw,28px)}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 .15em;font-weight:700}.f b{padding:0 .18em}.f b:first-child{border-bottom:.09em solid currentColor}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+sub{font-size:.65em;line-height:0}
+svg text{font-family:Rubik,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+.hero{margin:0 0 16px}.hero p{font-size:18px;max-width:36em}
+#pic{width:100vw;margin-left:calc(50% - 50vw);height:190px;overflow:hidden}#pic svg{display:block;width:100%;height:100%}
+.who{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:16px 0}
+.who label{font-weight:500;font-size:15px}.who input{display:block;width:100%;height:50px;border:2px solid var(--sign);border-radius:12px;background:#fff;padding:0 12px;margin-top:4px}
+#lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#lv button{background:var(--sign);color:#fff;text-align:left;padding:14px;border-radius:12px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:138px}
+#lv svg{display:block;height:34px;width:100%}#lv small{font-weight:500;font-size:14px}
+@media(max-width:620px){#lv{grid-template-columns:1fr 1fr}#pic{height:150px}}
+</style>
+<section id="home">
+ <div class="hero"><h1>Задачі на рух</h1><p>Дивись, як рухаються герої задачі, і знаходь швидкість, відстань та час.</p></div>
+ <div id="pic" aria-hidden="true"></div>
+ <div class="who"><label>Прізвище<input id="nm" maxlength="40" autocomplete="off"></label><label>Клас<input id="cl" maxlength="8" placeholder="5-А" autocomplete="off"></label></div>
+ <p id="ask" role="alert" hidden style="color:var(--bad);font-weight:700">Спочатку впиши прізвище і клас.</p>
+ <div id="lv"></div>
+</section>
+
+<style>
+.rule{border:3px solid #35aee2;background:#f3fbfe;border-radius:6px;padding:14px;margin:0 0 14px;font-weight:700;text-align:center;font-size:18px}
+.sc{border-radius:12px;overflow:hidden;background:#d9f2fc;margin:0 0 8px}.sc svg{display:block;width:100%}
+.cap{min-height:3em;font-weight:500;margin:0 0 10px}
+.work{background:#fff linear-gradient(#cdeaf6 1px,transparent 1px) 0 0/100% 32px;list-style:none;margin:0 0 14px;padding:0 8px;font-size:18px;line-height:32px}.work:empty{display:none}
+</style>
+<section id="intro" class="card" hidden><h2 id="it"></h2><div id="ib"></div>
+ <div class="row"><button class="go" id="st">Почати</button><button id="re">Показати рух ще раз</button><button class="bk">До рівнів</button></div></section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.top b{font-size:18px}.top button{flex:none;background:#fff}
+#dots{display:flex;gap:6px;margin:0 0 14px}#dots i{flex:1;height:10px;border-radius:5px;background:#fff}#dots .g{background:#27964f}#dots .r{background:var(--red)}#dots .n{background:var(--sun);box-shadow:0 0 0 2px var(--ink)}
+#q{font-size:19px}
+.ask{font-weight:700;margin:0 0 8px;font-size:18px}
+.eqn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:clamp(22px,5.6vw,30px);font-weight:700;margin:0 0 14px}
+.eqn input{width:3.1em;height:1.8em;padding:0;text-align:center;font-weight:700;border:3px solid var(--sign);border-radius:10px;background:var(--soft)}.eqn input.s{width:2em}
+.eqn .op{min-width:48px;padding:4px;font-size:26px;line-height:1}.eqn .on,.kind .on{background:var(--ink);color:#fff}.eqn small{font-size:17px;font-weight:500}
+.kind{margin-bottom:14px}.kind button{flex:1 1 170px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;background:var(--sign)}.kind svg{height:26px;width:100%}
+#pad{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:520px;margin-bottom:14px}#pad button{padding:0;font-size:22px}
+#fb{font-size:18px}#sc{scroll-margin-top:8px}@media(max-width:480px){.eqn .op~small{display:none}}.t{font-weight:700;margin-bottom:8px}.good{color:var(--ok)}.badt{color:var(--bad)}
+</style>
+<section id="play" hidden>
+ <div class="top"><b id="pt"></b><button class="bk">До рівнів</button></div><div id="dots" aria-hidden="true"></div>
+ <div class="card"><p id="q"></p><div id="sc"></div><p id="cap" class="cap"></p><ol id="wk" class="work"></ol><div id="fb" aria-live="polite"></div>
+  <div id="ex"></div><div id="pad"></div>
+  <div class="row"><button class="go" id="ok">Перевірити</button><button id="hp">Підказка</button><button class="go" id="nx" hidden>Далі</button><button id="rp" hidden>Показати рух ще раз</button></div></div>
+</section>
+<section id="end" class="card" hidden><h2 id="eh"></h2><p id="ec" style="font-size:20px"></p><p id="es" role="status"></p><div id="ef"></div>
+ <div class="row"><button class="go" id="fx">Виправити помилки</button><button id="ag">Ще раз</button><button class="bk">До рівнів</button></div></section>
+</main>
+<script>
+{
+// Адреса вебзастосунку Google Apps Script, який записує результати в таблицю.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbx4dWRpKn9fqrxHUuWDZOUttjkg1QH4rDUjrdwINtEzXYUUTxVrdjraPKzB5SNqU2R_/exec";
+
+const $=i=>document.getElementById(i);
+const mem={get(k,z){try{return JSON.parse(localStorage.getItem('red5-'+k))??z}catch{return z}},set(k,v){try{localStorage.setItem('red5-'+k,JSON.stringify(v))}catch{}}};
+const gcd=(a,b)=>b?gcd(b,a%b):a,R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),any=a=>a[R(0,a.length-1)];
+const mix=a=>{for(let i=a.length;i-->1;){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const F=(n,d)=>`<span class="f"><b>${n}</b><b>${d}</b></span>`,V=i=>`<span>v<sub>${i}</sub></span>`,nb=x=>x.replace(/(\d) (км|год)/g,'$1\u00a0$2').replace(/км\/год/g,'км/\u2060год'),parts=n=>n+' '+(n==1?'частина':n<5?'частини':'частин'),cap1=x=>x[0].toUpperCase()+x.slice(1);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- герої: малюнок 60×40, дивиться праворуч, низ на y=40 ---------- */
+const wh=(x,r=6)=>`<circle cx="${x}" cy="${40-r}" r="${r}" fill="#1d2440"/><circle cx="${x}" cy="${40-r}" r="${r*.42}" fill="#fff"/>`;
+const bike=(x1,x2)=>`<g fill="none" stroke="#1d2440" stroke-width="2.2"><circle cx="${x1}" cy="31" r="8"/><circle cx="${x2}" cy="31" r="8"/></g>`;
+const ART={
+ car:c=>`<path d="M3 33V23q0-4 5-5l8-1 8-9q2-2 5-2h12q3 0 5 3l6 8 6 2q3 1 3 5v9z" fill="${c}"/><path d="M21 17l6-7q1-1 3-1h3v8zM36 9h5q2 0 3 2l4 6H36z" fill="#dff4ff"/><rect x="56" y="22" width="4" height="4" fill="#ffce2e"/>${wh(16)}${wh(47)}`,
+ bus:c=>`<rect x="1" y="4" width="58" height="30" rx="5" fill="${c}"/><g fill="#dff4ff"><rect x="6" y="9" width="9" height="10"/><rect x="18" y="9" width="9" height="10"/><rect x="30" y="9" width="9" height="10"/><rect x="44" y="9" width="12" height="13"/></g>${wh(15)}${wh(46)}`,
+ truck:c=>`<rect x="0" y="3" width="38" height="29" rx="2" fill="${c}"/><path d="M40 12h10l9 11v10H40z" fill="#1d2440"/><path d="M43 15h6l6 8H43z" fill="#dff4ff"/>${wh(10)}${wh(28)}${wh(49)}`,
+ cyc:c=>bike(14,46)+`<path d="M14 31L25 19H41L30 31ZM25 19L30 31M41 19L46 31M39 14L41 19" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"/><path d="M25 17L34 3L41 13" fill="none" stroke="${c}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 17L34 22L30 32" fill="none" stroke="#1d2440" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="-4" r="5" fill="#f2bd94"/><path d="M31-5q1-7 7-6 5 1 5 6z" fill="${c}"/>`,
+ moto:c=>`${wh(12,8)}${wh(48,8)}<path d="M12 32L20 20H38L48 32M20 20L30 32H40L38 20" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><path d="M42 11l-5 9" stroke="#1d2440" stroke-width="3"/><path d="M23 17L29 3L41 12" fill="none" stroke="#1d2440" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 18L33 21L31 31" fill="none" stroke="#3b466e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="-4" r="6.5" fill="${c}"/><path d="M33-6h6v4h-6z" fill="#dff4ff"/>`,
+ walk:c=>`<path d="M30 22L24 31L19 39M30 22L36 30L38 39" fill="none" stroke="#1d2440" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="5" width="8" height="14" rx="3" fill="#1d2440"/><path d="M30 6V21" stroke="${c}" stroke-width="10" stroke-linecap="round"/><path d="M31 8L38 16" stroke="${c}" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="-4" r="5.5" fill="#f2bd94"/><path d="M25-5q1-7 7-6 5 1 5 5z" fill="${c}"/>`};
+const COL=['#dd3b2a','#0b7a75'];
+const who1=(a,x,y,dir,i,k=1)=>`<g transform="translate(${x} ${y}) scale(${dir*k} ${k}) translate(-30 -40)">${ART[a](COL[i])}</g>`;
+
+/* ---------- сцена: дорога зверху, схема як у зошиті знизу ---------- */
+const T0={opp:'у протилежних напрямках',same:'в одному напрямку',meet:'назустріч'};
+function scene(t,h,o={}){
+  const W=o.w||600,[a,b]=t.p,k=W<460?.86:1.1,half=30*k,same=t.k=='same',m=2*half+8,L=m,Rr=W-m,span=Rr-L,T=t.T;
+  const gy=same?128:92,ly=gy+(same?26:30);
+  let xa,xb,s0,ea,eb,da,db;
+  if(t.k=='opp'){const c=span/((a.v+b.v)*T);s0=L+a.v*T*c;xa=s0-a.v*h*c;xb=s0+b.v*h*c;ea=L;eb=Rr;da=-1;db=1}
+  if(t.k=='meet'){const c=span/((a.v+b.v)*T);xa=L+a.v*h*c;xb=Rr-b.v*h*c;s0=L+a.v*T*c;ea=L;eb=Rr;da=1;db=-1}
+  if(same){const c=span/(Math.max(a.v,b.v)*T);s0=L;xa=L+a.v*h*c;xb=L+b.v*h*c;ea=L+a.v*T*c;eb=L+b.v*T*c;da=db=1}
+  const cx=(x,d)=>t.k=='opp'?x+d*half:t.k=='meet'?x-d*half:x-half*.4;
+  const fs=W<460?13.5:15,tx=(x,y,s,c='#1d2440',an='middle',z=fs)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="700" fill="${c}" text-anchor="${an}">${s}</text>`;
+  const vl=i=>`v${'₁₂'[i]}${t.p[i].un&&!o.known?' — ?':` = ${t.p[i].v} км/год`}`;
+  const H=ly+72;
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Схема руху ${T0[t.k]}"><path d="M0 ${gy-40}Q${W*.25} ${gy-74} ${W*.5} ${gy-42}T${W} ${gy-46}V${gy}H0z" fill="#8fd08a"/>`;
+  s+=same?`<rect y="${gy-46}" width="${W}" height="56" fill="#4a5270"/><path d="M0 ${gy-18}H${W}" stroke="#fff" stroke-width="2.5" stroke-dasharray="16 12"/>`:`<rect y="${gy-10}" width="${W}" height="20" fill="#4a5270"/><path d="M0 ${gy}H${W}" stroke="#fff" stroke-width="2" stroke-dasharray="16 12"/>`;
+  // схема
+  s+=`<rect y="${gy+10}" width="${W}" height="${H-gy-10}" fill="#fff"/><path d="M${Math.min(ea,s0,L)} ${ly}H${same?Math.max(ea,eb):Rr}" stroke="#1d2440" stroke-width="2.5"/>`;
+  const seg=(from,to,c,dy)=>h>0?`<path d="M${from} ${ly+dy}H${to}" stroke="${c}" stroke-width="5"/>`:'';
+  s+=seg(t.k=='meet'?L:s0,xa,COL[0],same?-3:0)+seg(t.k=='meet'?Rr:s0,xb,COL[1],same?3:0);
+  for(let q=1;q<=Math.floor(h+1e-6);q++)for(const[x,o0,d,c]of[[xa,t.k=='meet'?L:s0,0,0],[xb,t.k=='meet'?Rr:s0,0,1]]){const X=o0+(x-o0)*q/h;s+=`<path d="M${X} ${ly-7}v14" stroke="${COL[c]}" stroke-width="2.5"/>`}
+  s+=[...new Set([ea,eb,s0])].map(x=>`<circle cx="${x}" cy="${ly}" r="4.5" fill="#1d2440"/>`).join('')+`<path d="M${s0} ${ly}v-${same?18:24}l14 6-14 6" fill="#1457a8" stroke="#1457a8" stroke-width="2"/>`;
+  // дужка й підписи
+  let g1=ea,g2=eb;if(o.live){g1=xa;g2=xb}
+  const l=Math.min(g1,g2),r=Math.max(g1,g2),mid=(l+r)/2;
+  if(r-l>3)s+=`<path d="M${l} ${ly+10}q0 8 8 8H${mid-6}q6 0 6 7 0-7 6-7H${r-8}q8 0 8-8" fill="none" stroke="#1d2440" stroke-width="2"/>`;
+  const lab=o.gap??(t.k=='same'?(t.s===undefined||t.ask=='s'?'s — ? км':`s = ${t.S} км`):t.ask=='s'?'s — ? км':`s = ${t.S} км`);
+  s+=tx(Math.max(52,Math.min(W-52,mid)),ly+43,lab);
+  s+=tx(W/2,ly+64,o.time??(t.ask=='t'?'t — ? год':`t = ${T} год`),'#3b466e');
+  // швидкості й герої
+  const y1=same?gy-22:gy+4,y2=same?gy+6:gy+4,X1=cx(xa,da),X2=cx(xb,db);
+  s+=who1(a.a,X1,y1,da,0,same?k*.8:k)+who1(b.a,X2,y2,db,1,same?k*.8:k);
+  const tag=(x,an,i)=>`<g>${tx(x,20,vl(i),COL[i],an)}</g>`;
+  if(same)s+=`<rect width="${W}" height="30" fill="#fff" opacity=".75"/>`+tag(10,'start',0)+tag(W-10,'end',1);
+  else s+=`<rect width="${W}" height="30" fill="#fff" opacity=".75"/>`+tag(10,'start',0)+tag(W-10,'end',1);
+  if(!h){const ar=(x,y,d,c)=>`<path d="M${x} ${y}h${d*30}m${-d*8}-6l${d*8} 6 ${-d*8} 6" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const f=same?half*.9:half+6;s+=ar(X1+da*f,y1-16,da,same?'#ff9e92':COL[0])+ar(X2+db*f,y2-16,db,same?'#8ff0ea':COL[1])}
+  return s+'</svg>';
+}
+let run=0;
+const put=(el,t,h,o)=>{if(el.isConnected){let b=el.querySelector('.sc');if(!b){el.innerHTML='<div class="sc"></div>';b=el.firstChild}b.innerHTML=scene(t,h,{...o,w:Math.max(280,Math.round(b.clientWidth||600))})}};
+/* рух година за годиною; txt(k) — підпис після k-ї години */
+function move(el,cp,t,hours,opt,txt){
+  const id=++run,ms=still?0:1300,hold=still?900:650;let q=0;put(el,t,0,opt(0));cp.innerHTML=nb(txt(0));
+  const hour=()=>{if(id!=run)return;if(q>=hours)return;const t0=performance.now();
+    const fr=n=>{if(id!=run)return;let p=ms?Math.min(1,(n-t0)/ms):1;p=p<.5?2*p*p:1-2*(1-p)*(1-p);put(el,t,q+p,opt(q+p));if(p<1)return requestAnimationFrame(fr);q++;cp.innerHTML=nb(txt(q));setTimeout(hour,hold)};requestAnimationFrame(fr)};
+  setTimeout(hour,400);
+}
+const stop=()=>{run++};
+
+/* смужка для дробу швидкості: m — скільки частин у відомій, all — у всій */
+function strip(t){
+  const f=t.f,W=Math.max(280,Math.min(700,$('sc').clientWidth||600)),x0=8,w=(W-16)/f.d,whole=f.inv?t.p[1]:t.p[0],part=f.inv?t.p[0]:t.p[1],iw=f.inv?1:0,ip=1-iw;
+  let s=`<div class="sc"><svg viewBox="0 0 ${W} 164" height="164" role="img" aria-label="Швидкість поділено на ${f.d} рівних частин, взято ${f.n}"><style>.z{opacity:0;animation:z .5s forwards}@keyframes z{to{opacity:1}}@media(prefers-reduced-motion:reduce){.z{opacity:1}}</style><rect width="${W}" height="164" fill="#fff"/>`;
+  s+=`<text x="${x0}" y="20" font-size="15" font-weight="700" fill="${COL[iw]}">${cap1(whole.n)}: ${parts(f.d)} — ${f.inv?'?':whole.v} км/год</text>`;
+  const row=(y,n,c,d0,tag)=>Array.from({length:n},(_,i)=>`<g class="z" style="animation-delay:${d0+i*.28}s"><rect x="${x0+i*w}" y="${y}" width="${w-2}" height="34" rx="4" fill="${c}"/><text x="${x0+i*w+w/2-1}" y="${y+23}" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">${tag}</text></g>`).join('');
+  const pt='?';
+  s+=`<rect x="${x0}" y="28" width="${w*f.d-2}" height="34" rx="4" fill="#e4e9f2"/><rect x="${x0}" y="110" width="${w*f.n-2}" height="34" rx="4" fill="#e4e9f2"/>`;
+  s+=f.inv?row(110,f.n,COL[ip],.2,pt)+row(28,f.d,COL[iw],.6+f.n*.28,pt):row(28,f.d,COL[iw],.2,pt)+row(110,f.n,COL[ip],.6+f.d*.28,pt);
+  s+=`<text x="${x0}" y="102" font-size="15" font-weight="700" fill="${COL[ip]}">${cap1(part.n)}: ${parts(f.n)} — ${f.inv?part.v:'?'} км/год</text>`;
+  $('sc').innerHTML=s+'</svg></div>';
+}
+
+/* ---------- завдання ---------- */
+const P={car:['автомобіль','автомобіля',60,100],truck:['вантажівка','вантажівки',40,70],bus:['автобус','автобуса',40,75],moto:['мотоцикліст','мотоцикліста',36,64],cyc:['велосипедист','велосипедиста',10,20],walk:['пішохід','пішохода',3,6]};
+const PAIR=[['car','truck'],['car','bus'],['moto','cyc'],['cyc','walk'],['moto','bus'],['car','moto']];
+const mk=(a,v)=>({a,n:P[a][0],g:P[a][1],v});
+function gen(q){ // q: вид_що шукаємо_запис швидкості (p — обидві відомі, f — дріб від числа, i — число за дробом)
+  const[k,ask,m]=q.split('_');
+  for(;;){
+    const[A,B]=any(PAIR),va=R(P[A][2],P[A][3]),vb=R(P[B][2],P[B][3]);
+    if(va<=vb)continue;
+    const g=gcd(va,vb),d=va/g,n=vb/g;
+    if(m=='p'?(va+vb)%5&&A!='cyc'&&A!='moto':d>9||d<2)continue;
+    if(m=='i'&&n<2)continue;
+    const T=R(2,k=='same'?5:4);
+    let p=m=='i'?[mk(B,vb),mk(A,va)]:[mk(A,va),mk(B,vb)];
+    if(m=='p'&&Math.random()<.4)p.reverse();
+    const t={q,k,ask,T,p};if(m!='p'){t.f={n,d,inv:m=='i'};p[1].un=true}
+    t.D=k=='same'?va-vb:va+vb;t.S=t.D*T;
+    if(k=='frac'&&t.f.d<3)continue;
+    if(t.S>600||k=='same'&&t.D<3)continue;
+    return t;
+  }
+}
+const LV=[
+ {t:'Знаходимо другу швидкість',ic:'fr',l:()=>['frac_s_f','frac_s_f','frac_s_i','frac_s_i',...mix(['frac_s_f','frac_s_i'])]},
+ {t:'Протилежні напрямки',ic:'opp',l:()=>['opp_s_p','opp_t_p','opp_s_f','opp_s_f','opp_t_f','opp_s_i'],
+  ex:{k:'opp',ask:'s',T:3,p:[{a:'walk',n:'перший пішохід',v:4},{a:'walk',n:'другий пішохід',v:5}],D:9,S:27},
+  r:`Під час руху в протилежних напрямках об'єкти віддаляються. Щоб знайти швидкість віддалення, потрібно додати швидкості:<br>${V('в')} = ${V(1)} + ${V(2)}`,pg:10,e:['4 + 5 = 9 (км/год) — швидкість віддалення','9 · 3 = 27 (км) — відстань через 3 год']},
+ {t:'В одному напрямку',ic:'same',l:()=>['same_s_p','same_t_p','same_s_f','same_s_f','same_t_f','same_s_i'],
+  ex:{k:'same',ask:'s',T:3,p:[{a:'walk',n:'перший пішохід',v:4},{a:'walk',n:'другий пішохід',v:6}],D:2,S:6},
+  r:`Швидший обганяє повільнішого, і вони віддаляються. Щоб знайти швидкість віддалення, потрібно від більшої швидкості відняти меншу:<br>${V('в')} = ${V(2)} – ${V(1)}, якщо ${V(2)} &gt; ${V(1)}`,pg:32,e:['6 – 4 = 2 (км/год) — швидкість віддалення','2 · 3 = 6 (км) — відстань через 3 год']},
+ {t:'Назустріч',ic:'meet',l:()=>['meet_t_p','meet_s_p','meet_t_f','meet_s_f','meet_t_f','meet_t_i'],
+  ex:{k:'meet',ask:'t',T:2,p:[{a:'cyc',n:'перший велосипедист',v:12},{a:'cyc',n:'другий велосипедист',v:8}],D:20,S:40},
+  r:`Під час руху назустріч відстань зменшується. Щоб знайти швидкість зближення, потрібно додати швидкості:<br>${V('збл')} = ${V(1)} + ${V(2)}`,pg:58,e:['12 + 8 = 20 (км/год) — швидкість зближення','40 : 20 = 2 (год) — час до зустрічі']},
+ {t:'Ті самі швидкості, три задачі',ic:'all',three:true},
+ {t:'Перевір себе',ic:'all',kind:true,l:()=>mix(['opp_s_f','same_s_f','meet_t_f','opp_t_i','same_t_p','meet_s_f'])}
+];
+const key=t=>[t.k,t.ask,t.p[0].v,t.p[1].v].join();
+function round(lv){
+  if(LV[lv-1].three){const o=[];for(let i=0;i<2;i++){const b=gen('opp_s_p');for(const[k,ask]of mix([['meet','t'],['opp','s'],['same','s']])){const T=R(2,5),D=k=='same'?Math.abs(b.p[0].v-b.p[1].v):b.D;o.push({q:`${k}_${ask}_p`,k,ask,T,p:b.p,D,S:D*T})}}return o}
+  const seen=new Set;return LV[lv-1].l().map(q=>{let t,c=0;do t=gen(q);while(seen.has(key(t))&&c++<99);seen.add(key(t));return t});
+}
+function text(t){
+  const[a,b]=t.p,f=t.f,sp=!f?`Швидкість ${a.g} ${a.v} км/год, а швидкість ${b.g} ${b.v} км/год.`:f.inv?`Швидкість ${a.g} ${a.v} км/год, що становить ${F(f.n,f.d)} швидкості ${b.g}.`:`Швидкість ${a.g} ${a.v} км/год, а швидкість ${b.g} становить ${F(f.n,f.d)} швидкості ${a.g}.`;
+  if(t.k=='frac')return`${sp} Знайди швидкість ${b.g}.`;
+  const w=`${a.n} і ${b.n}`;
+  if(t.k=='opp')return`З одного пункту ${t.T%2?'в різних':'в протилежних'} напрямках одночасно вирушили ${w}. ${sp} ${t.ask=='s'?`Яка відстань буде між ними через ${t.T} год?`:`Через скільки годин відстань між ними буде ${t.S} км?`}`;
+  if(t.k=='same')return`З пункту A в пункт B одночасно вирушили ${w}. ${sp} ${t.ask=='s'?`Яка відстань буде між ними через ${t.T} год?`:`Через скільки годин відстань між ними буде ${t.S} км?`}`;
+  return`З двох пунктів одночасно назустріч одне одному вирушили ${w}. ${sp} ${t.ask=='s'?`Вони зустрілися через ${t.T} год. Яка відстань між пунктами?`:`Відстань між пунктами ${t.S} км. Через скільки годин вони зустрінуться?`}`;
+}
+/* дії розв'язання */
+function plan(t){
+  const s=[],[a,b]=t.p,f=t.f,vn=V(t.k=='meet'?'збл':'в'),what=t.k=='meet'?'зближення':'віддалення';
+  if(S.kind)s.push({y:'kind'});
+  if(f){const by=f.inv?f.n:f.d,ti=f.inv?f.d:f.n,one=a.v/by;
+    if(t.k=='frac')s.push({y:'one',ask:'Скільки кілометрів на годину припадає на одну частину?',by,ans:one,line:`${a.v} : ${by} = ${one} (км/год) — одна частина`},{y:'mul',ask:`Знайди швидкість ${b.g}: скільки таких частин у ній?`,by:ti,l:one,ans:b.v,line:`${one} · ${ti} = ${b.v} (км/год) — швидкість ${b.g}`});
+    else s.push({y:'f',ask:`Знайди швидкість ${b.g}.`,ans:b.v,line:`${a.v} : ${by}${ti>1?` · ${ti}`:''} = ${b.v} (км/год) — ${V(2)}`})}
+  if(t.k!='frac'){
+    const hi=Math.max(a.v,b.v),lo=Math.min(a.v,b.v),mi=t.k=='same',x=mi?hi:a.v,y=mi?lo:b.v,op=mi?'–':'+';
+    s.push({y:'v',ask:`Знайди швидкість ${what}. Яку дію вибереш?`,pre:vn+' =',l:x,r:y,op,ops:['+','–'],ans:t.D,un:'км/год',line:`${x} ${op} ${y} = ${t.D} (км/год) — ${vn}`});
+    s.push(t.ask=='s'?{y:'s',ask:t.k=='meet'?'Знайди відстань між пунктами.':`Знайди відстань через ${t.T} год.`,pre:'s =',l:t.D,r:t.T,op:'·',ops:['·',':'],ans:t.S,un:'км',line:`${t.D} · ${t.T} = ${t.S} (км)`}
+      :{y:'t',ask:t.k=='meet'?'Знайди час до зустрічі.':'Знайди час.',pre:'t =',l:t.S,r:t.D,op:':',ops:['·',':'],ans:t.T,un:'год',line:`${t.S} : ${t.D} = ${t.T} (год)`});
+  }
+  return s;
+}
+const answer=t=>t.k=='frac'?`${t.p[1].v} км/год`:t.ask=='s'?`${t.S} км`:`через ${t.T} год`;
+
+/* ---------- гра ---------- */
+let S=null,act=null,sum=0,from=0;
+const show=id=>{stop();for(const x of['home','intro','play','end'])$(x).hidden=x!=id;scrollTo(0,0)};
+const who=()=>({name:$('nm').value.trim().replace(/\s+/g,' '),cls:$('cl').value.trim()}),pk=()=>'ruh-'+(who().name+'|'+who().cls).toLowerCase();
+const sign=k=>{const a=(x,d,y=17)=>`<path d="M${x} ${y}h${d*34}m${-d*11}-9l${d*11} 9 ${-d*11} 9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,w=x=>`<svg viewBox="0 0 120 34" aria-hidden="true">${x}</svg>`;
+  return w(k=='opp'?a(52,-1)+a(68,1):k=='same'?a(12,1)+a(66,1):k=='meet'?a(12,1)+a(108,-1):k=='fr'?Array.from({length:5},(_,i)=>`<rect x="${8+i*21}" y="7" width="18" height="20" rx="3" fill="${i<3?'#ffce2e':'none'}" stroke="#fff" stroke-width="2.5"/>`).join(''):`<g transform="scale(.36) translate(0 30)">${a(52,-1)+a(68,1)}</g><g transform="translate(40 0) scale(.36) translate(0 30)">${a(12,1)+a(66,1)}</g><g transform="translate(80 0) scale(.36) translate(0 30)">${a(12,1)+a(108,-1)}</g>`)};
+function tiles(){const best=mem.get(pk(),{});$('lv').innerHTML=LV.map((l,i)=>`<button data-l="${i+1}">${sign(l.ic)}<span>${i+1}. ${l.t}</span><small>${best[i+1]?`Найкраще: ${best[i+1]}`:'6 задач'}</small></button>`).join('')}
+function home(){S=null;tiles();show('home')}
+const exCap=t=>q=>!q?`Рушаємо! ${t.p.map((x,i)=>`v${'₁₂'[i]} = ${x.v} км/год`).join(', ')}.`:t.k=='meet'?`Минуло ${q} год. Разом подолали ${t.D} · ${q} = ${t.D*q} км, залишилося ${t.S-t.D*q} км.`+(q==t.T?' Зустрілися!':''):`Минуло ${q} год. Відстань між ними ${t.D} · ${q} = ${t.D*q} км.`;
+const full=(el,cp,t)=>move(el,cp,t,t.T,h=>({known:1,live:h>0||t.k=='meet',gap:`${t.k=='meet'?Math.round(t.S-t.D*h):Math.round(t.D*h)} км`,time:`t = ${Math.floor(h+1e-6)} год`}),exCap(t));
+function intro(lv){
+  const w=who();$('ask').hidden=!!(w.name&&w.cls);if(!w.name||!w.cls){(w.name?$('cl'):$('nm')).focus();return}
+  const l=LV[lv-1];if(l.kind)return start(lv);
+  show('intro');$('it').textContent=l.t;$('re').hidden=!l.ex;
+  if(l.ex){$('ib').innerHTML=`<div class="rule">${l.r}</div><div id="is"></div><p id="ic" class="cap"></p><ol class="work">${l.e.map((x,i)=>`<li>${i+1}) ${x}</li>`).join('')}</ol><p>Це правило є в зошиті на ст. ${l.pg}.</p>`;const go=()=>full($('is'),$('ic'),l.ex);$('re').onclick=go;go()}
+  else if(l.three)$('ib').innerHTML=`<p>Швидкості однакові, а рух різний. Спочатку визнач вид руху, а потім дію:</p><div class="rule">Назустріч: ${V('збл')} = ${V(1)} + ${V(2)}<br>У різних напрямках: ${V('в')} = ${V(1)} + ${V(2)}<br>В одному напрямку: від більшої швидкості віднімаємо меншу</div><p>Далі, щоб знайти відстань, множимо швидкість на час. Щоб знайти час, ділимо відстань на швидкість.</p>`;
+  else $('ib').innerHTML=nb(`<p>У задачах другу швидкість часто задають дробом. Є два випадки.</p><div class="rule">Швидкість автомобіля 70 км/год, а швидкість автобуса становить ${F(6,7)} швидкості автомобіля.<br>70 : 7 · 6 = 60 (км/год)</div><p>Відомо всю швидкість. Ділимо її на 7 рівних частин і беремо 6 таких частин.</p><div class="rule">Швидкість велосипедиста 12 км/год, що становить ${F(3,4)} швидкості мотоцикліста.<br>12 : 3 · 4 = 16 (км/год)</div><p>Відомо лише 3 частини. Знаходимо одну частину і беремо всі 4.</p><p><b>Підказка:</b> подивись, після якого слова стоїть «швидкості». Швидкість саме цього героя поділили на частини.</p>`);
+  $('st').onclick=()=>start(lv);$('st').focus({preventScroll:true});
+}
+function start(lv,fix){
+  const l=LV[lv-1];S={lv,fix:!!fix,kind:!!(l.kind||l.three),list:fix?fix.map(t=>gen(t.q)):round(lv),i:0,res:[]};sum=0;from=document.hidden?0:Date.now();show('play');task();
+}
+const dots=()=>$('dots').innerHTML=S.list.map((_,i)=>`<i class="${i<S.res.length?(S.res[i]?'g':'r'):i==S.i?'n':''}"></i>`).join('');
+const say=(c,h)=>$('fb').innerHTML=h?`<p class="t ${c}">${h}</p>`:'';
+function task(){
+  const t=S.t=S.list[S.i];S.miss=false;S.done=false;S.st=plan(t);S.j=0;S.vk=!t.f;stop();
+  $('pt').textContent=S.fix?'Виправляємо помилки':LV[S.lv-1].t;$('q').innerHTML=nb(text(t));$('wk').innerHTML='';$('cap').textContent='';say('','');
+  $('hp').hidden=$('ok').hidden=false;$('nx').hidden=$('rp').hidden=true;dots();$('sc').innerHTML='';if(t.k!='frac'&&!S.kind)rest();step();
+}
+const rest=()=>put($('sc'),S.t,0,{known:S.vk});
+const inp=(l,c='')=>`<input class="${c}" inputmode="none" maxlength="4" autocomplete="off" aria-label="${l}">`;
+function step(){
+  const c=S.c=S.st[S.j],t=S.t;S.try=0;S.op=null;const n=S.st.length>1?`${S.j+1-(S.kind?1:0)}) `:'';
+  $('pad').hidden=$('ok').hidden=c.y=='kind';
+  if(c.y=='kind'){$('ex').innerHTML=`<p class="ask">Який це рух?</p><div class="row kind">${['opp','same','meet'].map(k=>`<button data-k="${k}">${sign(k)}<span>${{opp:'У протилежних напрямках',same:'В одному напрямку',meet:'Назустріч'}[k]}</span></button>`).join('')}</div>`;return}
+  let e;
+  if(c.y=='one')e=`${t.p[0].v} : ${inp('На скільки частин ділимо','s')} = ${inp('Одна частина')}`;
+  else if(c.y=='mul')e=`${c.l} · ${inp('Скільки частин','s')} = ${inp('Швидкість')}`;
+  else if(c.y=='f')e=`${V(2)} = ${inp('Друга швидкість')} <small>км/год</small>`;
+  else e=`<span>${c.pre} ${c.l}</span>${c.ops.map(o=>`<button class="op" data-o="${o}" aria-pressed="false" aria-label="${{'+':'додати','–':'відняти','·':'помножити',':':'поділити'}[o]}">${o}</button>`).join('')}<span>${c.r} =</span>${inp('Результат')} <small>${c.un}</small>`;
+  $('ex').innerHTML=`<p class="ask">${n}${c.ask}</p><div class="eqn">${e}</div>`;act=$('ex').querySelector('input');act.focus({preventScroll:true});
+}
+/* підказка для поточної дії */
+const look=()=>setTimeout(()=>{const e=$('sc').firstChild?$('sc'):$('q'),y=e.getBoundingClientRect().top;if(y<0||y>innerHeight*.35)e.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})},30);
+function hint(){
+  const t=S.t,c=S.c,[a,b]=t.p,f=t.f,cp=$('cap');stop();look();
+  if(c.y=='kind')return cp.innerHTML=t.k=='meet'?'Прочитай перше речення: вони рухаються одне до одного чи одне від одного?':'Прочитай перше речення: вони рушили з одного місця. А куди: в один бік чи в різні?';
+  if(['one','mul','f'].includes(c.y)){strip(t);cp.innerHTML=f.inv?`Швидкість ${b.g} поділили на ${f.d} рівних частин. Швидкість ${a.g} — це ${f.n<5?`${f.n} такі частини`:`${f.n} таких частин`}, разом ${a.v} км/год. `:`Швидкість ${a.g}, ${a.v} км/год, поділили на ${f.d} рівних частин. Швидкість ${b.g} — це ${f.n==1?'одна така частина':`${f.n} ${f.n<5?'такі частини':'таких частин'}`}. `;
+    cp.innerHTML+=c.y=='mul'?`Одна частина ${c.l} км/год. Скільки таких частин треба взяти?`:'Спочатку знайди одну частину.';return}
+  if(c.y=='v')return move($('sc'),cp,t,1,h=>({known:1,live:h>0||t.k=='meet',gap:h>0?(t.k=='meet'?'залишилося ? км':'? км'):undefined,time:h>=1?'минула 1 год':undefined}),q=>!q?'Подивись, що станеться за 1 годину.':`За 1 год ${a.n} долає ${a.v} км, а ${b.n} ${b.v} км. `+(t.k=='meet'?'На скільки кілометрів зменшилася відстань між ними?':t.k=='opp'?'Вони в різних боках від старту. На скільки кілометрів вони віддалилися?':'Обидва по один бік від старту. На скільки кілометрів швидший випередив повільнішого?'));
+  if(c.y=='s')return move($('sc'),cp,t,t.T,h=>({known:1,live:h>0||t.k=='meet',gap:h>0?(t.k=='meet'?'залишилося ? км':'? км'):undefined,time:`минуло ${Math.floor(h+1e-6)} год`}),q=>!q?'Рахуй години.':`Минуло ${q} год: `+Array(q).fill(t.D).join(' + ')+(q==t.T?`. Узяли по ${t.D} км ${q} ${q<5?'рази':'разів'}. Яка це дія?`:''));
+  move($('sc'),cp,t,1,h=>({known:1,live:h>0||t.k=='meet',gap:h>=1?(t.k=='meet'?`${t.S-t.D} км`:`${t.D} км`):h>0?'':undefined,time:h>=1?'минула 1 год':'t — ? год'}),q=>!q?'Подивись на першу годину.':`Кожної години по ${t.D} км. Скільки разів по ${t.D} км уміщується в ${t.S} км?`);
+}
+function wrong(m){S.miss=true;S.try++;
+  if(S.try>2){say('badt','Ось як це зробити. Розглянь і рухайся далі.');return pass(true)}
+  say('badt',m);hint()}
+function pass(shown){
+  const c=S.c,t=S.t;
+  if(c.y!='kind'){$('wk').insertAdjacentHTML('beforeend',`<li>${$('wk').children.length+1}) ${c.line}</li>`);if(!shown)say('good','Правильно!')}
+  if(c.y=='f'){S.vk=true}
+  S.j++;
+  if(S.j>=S.st.length)return finish();
+  stop();$('cap').textContent='';if(t.k!='frac')rest();
+  step();
+}
+function check(){
+  if(!S||S.done)return;const c=S.c,t=S.t,f=t.f,I=[...$('ex').querySelectorAll('input')].map(e=>e.value===''?null:+e.value),n=I[I.length-1];
+  if(c.ops&&!S.op)return say('','Спочатку вибери дію.');
+  if(I.includes(null))return say('','Заповни всі клітинки.');
+  if(c.y=='one'){if(I[0]!=c.by)return wrong(f.inv?`${t.p[0].v} км/год — це не вся швидкість, а лише ${f.n} з ${f.d} частин. На скільки частин ділимо ${t.p[0].v}?`:`${t.p[0].v} км/год — це вся швидкість. На скільки рівних частин її поділили? Подивись на знаменник.`);if(n!=c.ans)return wrong(`Ділимо правильно на ${c.by}. Перевір обчислення.`);return pass()}
+  if(c.y=='mul'){if(I[0]!=c.by)return wrong(`Подумай, скільки частин у швидкості ${t.p[1].g}: ${f.n} чи ${f.d}?`);if(n!=c.ans)return wrong('Перевір множення.');return pass()}
+  if(c.y=='f'){if(n==c.ans)return pass();const v=t.p[0].v,by=f.inv?f.n:f.d;
+    return wrong(n==v/by?'Це лише одна частина. Скільки таких частин треба взяти?':n==(f.inv?v*f.n/f.d:v*f.d/f.n)?(f.inv?`${v} км/год — це частина, а не вся швидкість. Друга швидкість має бути більшою.`:`Друга швидкість має бути меншою, бо вона становить лише частину від ${v} км/год.`):'Знайди спочатку одну частину, а потім потрібну кількість частин.')}
+  if(S.op!=c.op){
+    if(c.y=='v')return wrong(t.k=='same'?'Вони рухаються в один бік, тому відстань між ними менша за шлях швидшого. Подивись на рух.':t.k=='meet'?'Вони наближаються з двох боків, обидва зменшують відстань. Подивись на рух.':'Вони рухаються в різні боки, обидва збільшують відстань. Подивись на рух.');
+    return wrong(c.y=='s'?'Щоб знайти відстань, швидкість множать на час.':'Щоб знайти час, відстань ділять на швидкість.')}
+  if(n!=c.ans)return wrong('Дію вибрано правильно. Перевір обчислення.');
+  pass();
+}
+function finish(){
+  const t=S.t;S.done=true;S.res.push(!S.miss);dots();
+  $('wk').insertAdjacentHTML('beforeend',`<li><i>Відповідь:</i> ${answer(t)}.</li>`);$('ex').innerHTML='';
+  if(S.try<3)say('good',S.miss?'Тепер правильно!':'Правильно!');
+  for(const i of['ok','hp','pad'])$(i).hidden=true;$('nx').hidden=false;$('rp').hidden=t.k=='frac';
+  if(t.k=='frac')$('cap').textContent='';else{const go=()=>full($('sc'),$('cap'),t);$('rp').onclick=go;go();look()}
+  $('nx').focus({preventScroll:true});if(S.res.length==S.list.length&&from){sum+=Date.now()-from;from=0}
+}
+function next(){if(!S||!S.done)return;S.i++;if(S.i<S.list.length){task();scrollTo({top:0})}else over()}
+function over(){
+  const good=S.res.filter(Boolean).length,N=S.list.length,miss=S.list.filter((_,i)=>!S.res[i]);
+  $('eh').textContent=S.fix?(miss.length?'Уже краще!':'Помилки виправлено!'):good==N?'Усе правильно!':good>=N*.7?'Гарна робота!':'Потренуймося ще';
+  $('ec').textContent=`Без помилок ${good} із ${N}.`;$('es').textContent='';
+  $('fx').hidden=!miss.length;$('fx').onclick=()=>start(S.lv,miss);$('ag').onclick=()=>start(S.lv);show('end');
+  if(!S.fix){
+    const b=mem.get(pk(),{}),o=parseInt(b[S.lv])||0;if(good>=o){b[S.lv]=`${good} із ${N}`;mem.set(pk(),b)}
+    const u=who();mem.set('queue',[...mem.get('queue',[]),{id:Date.now().toString(36)+Math.random().toString(36).slice(2),name:u.name,cls:u.cls,right:good,wrong:N-good,sec:Math.round(sum/1000),level:`Рух: ${S.lv}. ${LV[S.lv-1].t}`,imp:0,red:0}].slice(-50));send();
+  }
+}
+/* ---------- запис у таблицю ---------- */
+let busy=false;
+async function send(){
+  const st=x=>$('es').textContent=x;
+  if(!ENDPOINT)return st('Тут результати не записуються. Для запису відкрийте посилання для учнів.');
+  if(busy)return;busy=true;
+  try{let q;while((q=mem.get('queue',[])).length){st('Надсилаємо результат…');const r=await(await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(q[0])})).json();if(!r.ok)throw 0;mem.set('queue',mem.get('queue',[]).filter(x=>x.id!=q[0].id))}st('Результат надіслано вчителю.')}
+  catch{st('Немає зв\'язку. Результат збережено, він надішлеться пізніше.')}
+  busy=false;
+}
+/* ---------- кнопки ---------- */
+document.addEventListener('visibilitychange',()=>{if(!S||S.res.length==S.list.length)return;if(document.hidden){if(from)sum+=Date.now()-from;from=0}else if(!from)from=Date.now()});
+$('pad').innerHTML=[1,2,3,4,5,'⌫',6,7,8,9,0,'→'].map(k=>`<button data-k="${k}"${k=='⌫'?' aria-label="Стерти"':k=='→'?' aria-label="Наступна клітинка"':''}>${k}</button>`).join('');
+$('pad').onpointerdown=e=>e.preventDefault();
+$('pad').onclick=e=>{const k=e.target.dataset.k;if(!k||!act)return;if(k=='→'){const a=[...$('ex').querySelectorAll('input')];act=a[(a.indexOf(act)+1)%a.length]}else if(k=='⌫')act.value=act.value.slice(0,-1);else if(act.value.length<4)act.value+=k;act.focus({preventScroll:true})};
+$('ex').addEventListener('focusin',e=>{if(e.target.matches('input'))act=e.target});
+$('ex').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,''));
+$('ex').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('input')){e.preventDefault();check()}});
+$('ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||S.done)return;
+  if(b.dataset.o){S.op=b.dataset.o;for(const x of $('ex').querySelectorAll('.op')){x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)}act?.focus({preventScroll:true})}
+  if(b.dataset.k){if(b.dataset.k==S.t.k){say('good','Так, це рух '+T0[S.t.k]+'.');pass()}else wrong(S.t.k=='meet'?'Ні. Вони рушили з двох різних пунктів одне до одного.':S.t.k=='same'?'Ні. Обидва рухаються з пункту A в той самий пункт B.':'Ні. Вони рушили з одного пункту, але в різні боки.')}});
+$('ok').onclick=check;$('nx').onclick=next;$('hp').onclick=()=>{say('','');hint()};
+document.querySelectorAll('.bk').forEach(b=>b.onclick=home);
+$('lv').onclick=e=>{const b=e.target.closest('button');if(b)intro(+b.dataset.l)};
+for(const i of['nm','cl']){$(i).value=mem.get(i,'');$(i).oninput=()=>{mem.set(i,$(i).value);$('ask').hidden=true;tiles()}}
+/* малюнок на головній */
+{const w=1200;$('pic').innerHTML=`<svg viewBox="0 0 ${w} 190" preserveAspectRatio="xMidYMax slice"><circle cx="840" cy="42" r="30" fill="#ffce2e"/><g fill="#fff"><ellipse cx="380" cy="40" rx="52" ry="15"/><ellipse cx="412" cy="28" rx="30" ry="17"/><ellipse cx="700" cy="56" rx="42" ry="12"/></g><path d="M0 110Q200 50 420 100T800 92T1200 80V190H0z" fill="#8fd08a"/><path d="M0 130Q260 92 560 124T1200 112V190H0z" fill="#58ad5c"/><rect y="140" width="${w}" height="50" fill="#4a5270"/><path d="M0 165H${w}" stroke="#fff" stroke-width="3" stroke-dasharray="30 22"/><path d="M600 156V64" stroke="#1d2440" stroke-width="5"/><path d="M590 70H486l-16 15 16 15h104z" fill="#1457a8" stroke="#fff" stroke-width="3"/><path d="M610 70h104l16 15-16 15H610z" fill="#1457a8" stroke="#fff" stroke-width="3"/><g font-size="19" font-weight="700" fill="#fff" text-anchor="middle"><text x="535" y="92">v₁</text><text x="665" y="92">v₂</text></g>${who1('bus',455,172,-1,1,2)}${who1('car',760,174,1,0,1.9)}${who1('cyc',985,172,1,1,1.7)}${who1('truck',215,174,-1,0,1.9)}</svg>`}
+home();if(ENDPOINT&&mem.get('queue',[]).length)send();
+}
+</script></body></html>
