@@ -350,7 +350,7 @@ function over(){
   $('rt').hidden=true;$('rt').value=`${u.name}, ${u.cls}\nНавчаємось спрощувати вирази. ${S.fix?'Виправлення помилок. ':''}Рівень ${lv}: ${LV[lv-1].t}\nПравильно з першої спроби: ${g} із ${n}\nЧас: ${Math.floor(sec/60)} хв ${sec%60} с\nПідказок: ${S.hints}\nПомилки: ${errs}`;
   if(!S.fix){
     const b=mem.get(pk(),{});if(g>=(parseInt(b[lv])||0)){b[lv]=`${g} із ${n}`;mem.set(pk(),b)}
-    if(ENDPOINT){mem.set('queue',[...mem.get('queue',[]),{id:Date.now().toString(36)+Math.random().toString(36).slice(2),name:u.name,cls:u.cls,right:g,wrong:n-g,sec,level:`Спрощення: ${lv}. ${LV[lv-1].t}`,hints:S.hints,errors:errs}].slice(-50));send()}
+    if(ENDPOINT){mem.set('queue',[...mem.get('queue',[]),{id:Date.now().toString(36)+Math.random().toString(36).slice(2),name:u.name,cls:u.cls,right:g,wrong:n-g,sec,level:`Спрощення виразів: ${lv}. ${LV[lv-1].t}`,hints:S.hints,errors:errs}].slice(-50));send()}
   }
   show('end');
 }
