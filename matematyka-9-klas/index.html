@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Математика, 9 клас</title>
+<meta name="claude:search" content="Підсумкова робота з математики для 9 класу: алгебра й геометрія разом. 17 завдань, 30 балів: нерівності, функції та їх графіки, системи рівнянь, трикутники, координати і вектори, правильні многокутники. Формули відкриваються кнопкою над кожним завданням. Учень розв'язує без таймера і наприкінці копіює звіт для вчителя. Синьо-біла сторінка з помаранчевим. Контрольна, тест, quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1430);--ink:light-dark(#141b3d,#eef1ff);--soft:light-dark(#525a80,#aab3dc);--line:light-dark(#cdd3ea,#333d70);--pale:light-dark(#eaeefc,#1b2550);--top:#22369a;--acc:light-dark(#c9400a,#ff9a66);--btn:#c9400a;--ok:light-dark(#0b6b45,#7fe0b0);--mid:light-dark(#8a5a00,#f2c464);--no:light-dark(#b3152b,#ff8f9c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,"Segoe UI",sans-serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}h2{font-size:22px;margin:0 0 12px}
+.w{max-width:1060px;margin:auto;padding-inline:max(16px,3vw)}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:46px;padding:10px 20px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+button.go{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}
+:focus-visible{outline:3px solid #ff9a4d;outline-offset:2px}
+.txt{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid var(--soft);border-radius:10px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--top);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;min-height:360px}
+.hero h1{font-size:clamp(32px,5vw,50px)}.hero p{margin:14px 0 0;font-size:18px;max-width:34ch}
+.hero svg{display:block;width:100%;height:360px}
+@media(max-width:640px){.hero .w{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:26px 0;gap:6px}.hero svg{height:230px}}
+.intro{padding-block:32px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+@media(max-width:640px){.intro{grid-template-columns:minmax(0,1fr)}}
+.intro label{display:grid;gap:6px;font-weight:500;margin-bottom:16px}.intro ul{margin:0;padding-left:20px}.intro li{margin:0 0 8px}
+.must{background:light-dark(#ffe3cf,#5a2a10);border-radius:12px;padding:14px 16px;margin:6px 0 10px}
+.err{color:var(--no);font-weight:500;min-height:1.5em;margin:0 0 6px}
+</style>
+<section id="start">
+<div class="hero"><div class="w"><div><h1>Математика, 9 клас</h1><p>Підсумкова робота з алгебри та геометрії: 17 завдань, 30 балів.</p></div>
+<svg viewBox="0 0 480 360" aria-hidden="true">
+<path d="M0 60H480M0 120H480M0 180H480M0 240H480M0 300H480M60 0V360M120 0V360M180 0V360M240 0V360M300 0V360M360 0V360M420 0V360" stroke="#4a5fc4" stroke-width="1"/>
+<path d="M0 240H468M180 360V12" stroke="#fff" stroke-width="2.5"/><path d="M468 240l-12-6v12zM180 8l-6 12h12z" fill="#fff"/>
+<path d="M30 20Q150 560 270 20" fill="none" stroke="#ff9a4d" stroke-width="6"/>
+<g fill="#fff"><circle cx="97" cy="240" r="7"/><circle cx="203" cy="240" r="7"/></g>
+<circle cx="360" cy="130" r="92" fill="#1a2a7d" stroke="#fff" stroke-width="3"/><path d="M452 130L406 209.700H314L268 130L314 50.300H406Z" fill="#ff9a4d" stroke="#fff" stroke-width="3"/><path d="M360 130L452 130M360 130V209.700" stroke="#1a2a7d" stroke-width="3.500"/>
+<g font-family="Georgia,serif" font-style="italic" font-size="24" fill="#1a2a7d"><text x="402" y="121">R</text><text x="341" y="178">r</text></g>
+<g font-family="Georgia,serif" font-style="italic" font-size="22" fill="#fff"><text x="452" y="266">x</text><text x="192" y="26">y</text></g>
+</svg></div></div>
+<div class="w intro"><div>
+<label for="nm">Прізвище та ім'я<input class="txt" id="nm" autocomplete="off" maxlength="40"></label>
+<label for="kl">Клас<input class="txt" id="kl" autocomplete="off" maxlength="12"></label>
+<p class="must"><b>Обов'язково:</b> наприкінці скопіюй звіт і надішли його вчителю. Без звіту вчитель не побачить твоєї роботи.</p><p class="err" id="e1" role="alert"></p><button class="go" id="go">Розпочати</button></div>
+<div><h2>Інструкція</h2><ul>
+<li><b>Підготуй чернетку й ручку:</b> завдання треба розв'язувати письмово. Калькулятор не потрібен.</li>
+<li>Завдання 1–7: по 1 балу. Завдання 8: 3 бали. Завдання 9–15: по 2 бали. Завдання 16–17: по 3 бали.</li>
+<li>Робота розрахована приблизно на годину, але час не обмежено.</li>
+<li>Не пам'ятаєш формулу? Натисни «Формули» вгорі завдання.</li><li>До завдань можна повертатися.</li>
+<li>Якщо закриєш сторінку, відповіді збережуться: відкрий її знову в тому самому браузері.</li></ul></div></div>
+</section>
+
+<style>
+.bar{background:var(--top);color:#fff;position:sticky;top:0;z-index:5}
+.who{padding:10px 0 0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 0 12px;scrollbar-width:none}
+nav button{flex:1 0 44px;height:44px;min-height:0;padding:0;border:1.5px solid #8b9be6;border-radius:8px;color:#fff;background:transparent;font-weight:700;font-size:15px}
+nav .d{background:#ffb47d;border-color:#ffb47d;color:#2b1200}nav [aria-current]{outline:3px solid #fff;outline-offset:-1px}
+.task{padding-block:22px 50px}.pt{color:var(--soft);margin:0 0 10px;font-size:15px}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:30px;align-items:start}.tg.nf{grid-template-columns:minmax(0,1fr)}
+@media(max-width:640px){.tg{grid-template-columns:minmax(0,1fr);gap:14px}.tg .fig{max-width:350px;margin:0 auto 18px}}
+.cond{font-size:20px;line-height:1.55;margin:0 0 20px}.katex{font-size:1.1em}.cond .katex,.hint .katex{white-space:nowrap}
+.fig{width:100%;display:block}.fig text{font:italic 17px "Times New Roman",Georgia,serif;fill:var(--ink)}.fig .ax{font:14px "Golos Text",sans-serif}
+.op{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.op.l{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.op button{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:8px 14px}
+.op b{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--soft);font-size:15px}
+[aria-pressed=true]{background:var(--top)!important;border-color:var(--top)!important;color:#fff}[aria-pressed=true] b{border-color:#fff}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 30px;margin-bottom:22px}.mt h3{margin:0 0 6px;font-size:16px;color:var(--soft);font-weight:500}.mt div div{display:flex;gap:12px;align-items:center;min-height:46px;border-top:1px solid var(--line);padding:6px 0}.mt div div>b{flex:none;width:1.2em}
+.gr{display:grid;grid-template-columns:28px repeat(5,minmax(44px,58px));gap:8px;align-items:center;justify-items:center;margin-bottom:8px}.gr button{width:100%;padding:0}
+@media(max-width:480px){.mt{grid-template-columns:minmax(0,1fr)}.gr{gap:6px;grid-template-columns:20px repeat(5,minmax(0,1fr))}}
+.hint{background:var(--pale);border-radius:12px;margin:0 0 20px;overflow:hidden}.hint summary{min-height:46px;padding:10px 16px;cursor:pointer;font-weight:700}.hint summary:focus-visible{outline-offset:-4px}.hint ul{margin:0;padding:0 16px 12px;list-style:none;display:flex;flex-wrap:wrap;gap:0 34px}.hint li{padding:5px 0;overflow-x:auto;overflow-y:hidden;max-width:100%}
+.num{max-width:230px;font-size:22px;display:block;margin-top:6px}.note{color:var(--soft);font-size:15px;margin:8px 0 0}
+.ft{display:flex;justify-content:space-between;margin-top:30px;padding-top:18px;border-top:1.5px solid var(--line)}@media(max-width:480px){#fin{order:3;flex:1 1 100%}}
+.ask{background:var(--pale);border-radius:12px;padding:18px;margin-top:18px}.ask p{margin:0 0 12px}
+</style>
+<section id="test" hidden>
+<div class="bar"><div class="w"><div class="who" id="who"></div><nav id="nav" aria-label="Завдання"></nav></div></div>
+<div class="w task"><div id="task"></div>
+<div class="row ft"><button id="prev">Назад</button><button id="fin">Завершити роботу</button><button class="go" id="next">Далі</button></div>
+<div class="ask" id="ask" hidden><p id="askt"></p><div class="row"><button class="go" id="yes">Так, завершити</button><button id="no">Повернутися до завдань</button></div></div></div>
+</section>
+
+<style>
+.sc{background:var(--top);color:#fff;padding-block:34px}.sc h1{font-size:clamp(24px,4vw,36px)}
+.sc dl{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:16px 44px;justify-content:start;margin:22px 0 0}.sc dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.sc dt{font-size:15px}.sc dd{margin:0;font:600 clamp(28px,5vw,42px)/1.15 Unbounded,sans-serif}
+@media(max-width:700px){.sc dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res{padding-block:34px 60px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-bottom:38px}@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.b{padding:10px 0;border-top:1px solid var(--line)}.b p{display:flex;justify-content:space-between;gap:14px;margin:0 0 6px}.b p b{white-space:nowrap;flex:none}
+.t{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.t i{display:block;height:100%;background:#ff8a3d}
+.y{color:var(--ok)}.n{color:var(--no)}.m{color:var(--mid)}
+table{border-collapse:collapse;width:100%;margin-bottom:30px}th,td{text-align:left;padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--soft);font-size:15px;border:0}td:last-child,td:first-child{white-space:nowrap}
+@media(max-width:600px){table{font-size:15px}}
+#rep{height:320px;resize:vertical;font-size:16px;line-height:1.45;margin-bottom:12px}
+</style>
+<section id="end" hidden>
+<div class="sc"><div class="w"><h1 id="h"></h1><dl id="sc"></dl></div></div>
+<div class="w res">
+<h2>Звіт для вчителя</h2><p class="must"><b>Останній крок:</b> натисни «Скопіювати звіт» і надішли його вчителю в повідомленні.</p><textarea class="txt" id="rep" readonly aria-label="Звіт"></textarea>
+<div class="row" style="margin-bottom:38px"><button class="go" id="copy">Скопіювати звіт</button><button id="send" hidden>Надіслати</button><span id="cp" role="status"></span></div>
+<div class="two"><div><h2>За рівнем складності</h2><div id="lv"></div></div><div><h2>За темами</h2><div id="tp"></div></div></div>
+<h2>Що зроблено, а що ні</h2><table><thead><tr><th>№</th><th>Тема</th><th>Результат</th><th>Час</th></tr></thead><tbody id="tb"></tbody></table>
+<button id="again">Пройти ще раз</button></div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+{
+const L='АБВГД';
+const TP=['Нерівності','Функції та їх графіки','Системи рівнянь','Тригонометрія і розв\'язування трикутників','Координати і вектори','Правильні многокутники і площі'];
+const LV=['Прості','Середні','Складні'];
+/* ---------- рисунки ---------- */
+const tx=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const pl=(d,w=2.2,e='')=>`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="${w}" ${e}/>`;
+const R='style="stroke:var(--acc)"';
+const sv=(w,h,l,s)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${s}</svg>`;
+const ax=(x,y,t,a='middle')=>`<text class="ax" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const graph=()=>{const u=32,X=x=>170+x*u,Y=y=>128-y*u;let g='';
+for(let x=-5;x<=5;x++)g+=`<path d="M${X(x)} ${Y(3.7)}V${Y(-2.8)}" stroke="var(--line)"/>`;for(let y=-2;y<=3;y++)g+=`<path d="M${X(-5)} ${Y(y)}H${X(5.3)}" stroke="var(--line)"/>`;
+g+=pl(`M${X(-5)} ${Y(0)}H${X(5.3)}M${X(0)} ${Y(-2.8)}V${Y(3.8)}`,1.6)+`<path d="M${X(5.5)} ${Y(0)}l-10-4v8zM${X(0)} ${Y(3.95)}l-4 10h8z" fill="var(--ink)"/>`;
+/* вузли: x, y, нахил */
+const P=[[-4,-2,2],[-3,0,2],[-1,3,0],[1,0,-1.7],[3,-2,0],[4,0,2.2],[5,2,1.8]];let d=`M${X(-4)} ${Y(-2)}`;
+P.slice(1).forEach((b,i)=>{const a=P[i],h=(b[0]-a[0])/3;d+=`C${X(a[0]+h)} ${Y(a[1]+a[2]*h)} ${X(b[0]-h)} ${Y(b[1]-b[2]*h)} ${X(b[0])} ${Y(b[1])}`});
+g+=pl(d,3.2,R)+[P[0],P[6]].map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.500" fill="var(--acc)"/>`).join('');
+g+=[-4,-3,-2,-1,1,2,3,4,5].map(x=>ax(X(x)+(x==-3||x==4?8:x==1?-8:0),Y(0)+16,String(x).replace('-','−'))).join('')+[-2,-1,1,2,3].map(y=>ax(X(0)-6,Y(y)+5,String(y).replace('-','−'),'end')).join('')+ax(X(0)-6,Y(0)+16,'0','end')+tx(X(5.3),Y(0)-8,'x')+tx(X(0)+14,Y(3.6),'y');
+return sv(350,226,'Графік функції y = f(x) на проміжку від −4 до 5',g)};
+const F={
+5:sv(300,210,'Прямокутний трикутник ABC: катети 6 і 8, гіпотенуза 10',pl('M40 170H240V20ZM224 170V154H240')+tx(28,184,'A')+tx(254,184,'C')+tx(250,18,'B')+tx(140,192,'8')+tx(256,102,'6')+tx(128,86,'10')),
+6:sv(300,200,'Трикутник ABC: кут A 45 градусів, кут B 30 градусів',pl('M30 165H270L118 77Z')+tx(18,178,'A')+tx(284,178,'B')+tx(116,66,'C')+tx(68,156,'45°')+tx(214,158,'30°')+tx(210,112,'6√2')+tx(62,112,'?')),
+7:sv(240,220,'Квадрат, вписаний у коло',`<circle cx="120" cy="110" r="92" fill="none" stroke="var(--ink)" stroke-width="2.200"/>`+pl('M55 45H185V175H55Z')+pl('M120 110L185 45',2.4,R)+`<circle cx="120" cy="110" r="3.500" fill="var(--ink)"/>`+tx(142,76,'R')+tx(120,168,'4√2')+tx(112,128,'O')),
+8:graph(),
+14:sv(260,220,'Правильний трикутник і вписане в нього коло',pl('M30 200H230L130 26.800Z')+`<circle cx="130" cy="142.300" r="57.700" fill="none" stroke="var(--ink)" stroke-width="2.200"/><circle cx="130" cy="142.300" r="3.500" fill="var(--ink)"/>`+pl('M130 142.300V200',2.4,R)+tx(156,178,'2√3')),
+15:sv(300,190,'Трикутник зі сторонами 5 і 8 та кутом 60 градусів між ними',pl('M40 165H264L110 43.800Z')+pl('M66 165A26 26 0 0 0 53 142.500',1.8,R)+tx(84,152,'60°')+tx(60,100,'5')+tx(152,186,'8')+tx(204,98,'?')),
+17:sv(330,170,'Паралелограм зі сторонами 6 і 10 та більшою діагоналлю 14',pl('M30 145H230L290 41H90Z')+pl('M30 145L290 41',2.2,'stroke-dasharray="7 5" '+R)+tx(130,166,'10')+tx(48,92,'6')+tx(172,82,'14'))};
+/* ---------- завдання: t тема, l рівень, c умова, o варіанти, w широкі варіанти; r/v колонки відповідності; n число; e[варіант] імовірна помилка ---------- */
+const T=[
+{t:0,l:0,c:'Розв\'яжіть нерівність $3x-7\\le 5x+1$.',o:['$(-\\infty;\\,-4]$','$[-4;\\,+\\infty)$','$(-4;\\,+\\infty)$','$[3;\\,+\\infty)$','$(-\\infty;\\,4]$'],e:['не змінено знак нерівності при діленні на від\'ємне число',,'нестрога нерівність: число −4 не включено','помилка у знаку при перенесенні доданка','помилка у знаку числа та нерівності']},
+{t:1,l:0,c:'Знайдіть область визначення функції $y=\\sqrt{6-2x}$.',o:['$(-\\infty;\\,3)$','$[3;\\,+\\infty)$','$[0;\\,3]$','$(-\\infty;\\,3]$','$(-\\infty;\\,-3]$'],e:['не враховано, що під коренем може бути нуль','не змінено знак нерівності при діленні на від\'ємне число','додано зайву умову x ≥ 0',,'помилка у знаку числа']},
+{t:1,l:0,c:'Графік функції $y=\\sqrt{x}$ перенесли на 3 одиниці вправо і на 2 одиниці вниз. Графік якої функції отримали?',o:['$y=\\sqrt{x+3}-2$','$y=\\sqrt{x-3}+2$','$y=\\sqrt{x-3}-2$','$y=\\sqrt{x-2}-3$','$y=\\sqrt{x+3}+2$'],e:['сплутано перенесення вправо і вліво','сплутано перенесення вгору і вниз',,'переплутано перенесення вздовж осей x та y','сплутано обидва напрямки перенесення']},
+{t:4,l:0,w:1,c:'Запишіть рівняння кола з центром у точці $(2;\\,-3)$ і радіусом 4.',o:['$(x-2)^2+(y+3)^2=16$','$(x+2)^2+(y-3)^2=16$','$(x-2)^2+(y+3)^2=4$','$(x-2)^2+(y-3)^2=16$','$(x-2)^2+(y+3)^2=8$'],e:[,'помилка у знаках координат центра','радіус не піднесено до квадрата','помилка у знаку ординати центра','радіус помножено на 2 замість піднесення до квадрата']},
+{t:3,l:0,f:5,c:'У прямокутному трикутнику $ABC$ ($\\angle C=90^\\circ$) $AC=8$ см, $BC=6$ см, $AB=10$ см. Знайдіть $\\sin A$.',o:['$\\dfrac45$','$\\dfrac34$','$\\dfrac43$','$\\dfrac53$','$\\dfrac35$'],e:['знайдено косинус замість синуса','знайдено тангенс замість синуса','катет поділено на катет','гіпотенузу поділено на катет',]},
+{t:3,l:0,f:6,c:'У трикутнику $ABC$ $BC=6\\sqrt2$ см, $\\angle A=45^\\circ$, $\\angle B=30^\\circ$. Знайдіть $AC$.',o:['$3\\sqrt2$ см','$12$ см','$6$ см','$6\\sqrt3$ см','$12\\sqrt2$ см'],e:['враховано лише синус кута B','переплутано протилежні кути в теоремі синусів',,'неправильне значення синуса','сторону лише поділено на синус кута B']},
+{t:5,l:0,f:7,c:'Сторона квадрата дорівнює $4\\sqrt2$ см. Знайдіть радіус кола, описаного навколо цього квадрата.',o:['$2\\sqrt2$ см','$4$ см','$8$ см','$4\\sqrt2$ см','$16$ см'],e:['знайдено радіус вписаного кола',,'знайдено діагональ (діаметр) замість радіуса','за радіус узято сторону','помилка в обчисленні']},
+{t:1,l:1,f:8,c:'На рисунку зображено графік функції $y=f(x)$, заданої на проміжку $[-4;\\,5]$. Установіть відповідність між властивістю функції (1–3) та її значенням (А–Д).',h:['Властивість','Значення'],r:['нулі функції','проміжок спадання функції','усі значення $x$, при яких $f(x)<0$'],v:['$[-1;\\,3]$','$-3;\\ 1;\\ 4$','$[-4;\\,-3)\\cup(1;\\,4)$','$[-4;\\,-1]$ і $[3;\\,5]$','$(-3;\\,1)\\cup(4;\\,5]$'],s:['нулі функції за графіком','проміжок спадання за графіком','проміжки знакосталості за графіком']},
+{t:0,l:1,c:'Розв\'яжіть нерівність $-x^2+3x+10\\ge 0$.',w:1,o:['$[-5;\\,2]$','$(-2;\\,5)$','$(-\\infty;\\,-2]\\cup[5;\\,+\\infty)$','$[-2;\\,5]$','$(-\\infty;\\,-5]\\cup[2;\\,+\\infty)$'],e:['помилка у знаках коренів','нестрога нерівність: кінці проміжку не включено','обрано не той проміжок (не враховано знак при x²)',,'помилка у знаках коренів і виборі проміжку']},
+{t:2,l:1,w:1,c:'Розв\'яжіть систему рівнянь $\\begin{cases}x-y=1,\\\\x^2+y=5.\\end{cases}$',o:['$(2;\\,1)$','$(-2;\\,-3),\\ (3;\\,2)$','$(1;\\,2),\\ (-4;\\,-3)$','$(2;\\,1),\\ (-3;\\,4)$','$(2;\\,1),\\ (-3;\\,-4)$'],e:['втрачено другий розв\'язок','помилка у знаках коренів квадратного рівняння','переплутано місцями x та y','помилка у знаку y в другому розв\'язку',]},
+{t:2,l:1,u:'м',c:'Периметр прямокутної ділянки дорівнює 26 м, а її площа – 40 м². Знайдіть довжину більшої сторони ділянки.',n:1,e:{5:'знайдено меншу сторону замість більшої'}},
+{t:4,l:1,c:'При якому значенні $x$ вектори $\\vec a\\,(2;\\,-3)$ і $\\vec b\\,(x;\\,4)$ перпендикулярні?',n:1,e:{'-6':'помилка у знаку в скалярному добутку','-2.67':'використано умову колінеарності замість перпендикулярності','-2.7':'використано умову колінеарності замість перпендикулярності'}},
+{t:4,l:1,w:1,c:'Запишіть рівняння прямої, що проходить через точки $A(1;\\,5)$ і $B(3;\\,1)$.',o:['$y=-2x+7$','$y=2x+3$','$y=-2x+5$','$y=-\\dfrac12x+\\dfrac{11}2$','$y=2x-5$'],e:[,'помилка у знаку кутового коефіцієнта, враховано лише точку A','неправильно знайдено число b','у кутовому коефіцієнті переплутано чисельник і знаменник','помилка у знаку кутового коефіцієнта, враховано лише точку B']},
+{t:5,l:1,f:14,u:'см',c:'Радіус кола, вписаного в правильний трикутник, дорівнює $2\\sqrt3$ см. Знайдіть периметр трикутника.',n:1,e:{12:'знайдено сторону, а не периметр',18:'використано формулу радіуса описаного кола',6:'використано формулу радіуса описаного кола і не знайдено периметр'}},
+{t:3,l:1,f:15,u:'см',c:'Дві сторони трикутника дорівнюють 5 см і 8 см, а кут між ними – $60^\\circ$. Знайдіть третю сторону трикутника.',n:1,e:{49:'не добуто квадратний корінь',13:'сторони просто додано'}},
+{t:1,l:2,w:1,c:'Знайдіть область визначення функції $y=\\sqrt{8+2x-x^2}+\\dfrac{3}{x-1}$.',o:['$[-2;\\,4]$','$(-2;\\,1)\\cup(1;\\,4)$','$[-2;\\,1)\\cup(1;\\,4]$','$(-\\infty;\\,-2]\\cup[4;\\,+\\infty)$','$[-4;\\,1)\\cup(1;\\,2]$'],e:['не враховано, що знаменник не дорівнює нулю','не враховано, що під коренем може бути нуль',,'неправильно розв\'язано квадратичну нерівність','помилка у знаках коренів']},
+{t:5,l:2,f:17,c:'Сторони паралелограма дорівнюють 6 см і 10 см, а його більша діагональ – 14 см. Знайдіть площу паралелограма.',o:['$60$ см²','$30\\sqrt3$ см²','$30$ см²','$15\\sqrt3$ см²','$60\\sqrt3$ см²'],e:['сторони перемножено, не враховано синус кута',,'замість синуса використано косинус кута','знайдено площу трикутника, а не паралелограма','помилка у значенні синуса']}
+];
+/* ---------- формули до кожного завдання ---------- */
+const QD='$ax^2+bx+c=0$: $\\;D=b^2-4ac$, $\\;x_{1,2}=\\dfrac{-b\\pm\\sqrt D}{2a}$',CT='Теорема косинусів: $a^2=b^2+c^2-2bc\\cos\\alpha$',RT='Вираз під коренем: $f(x)\\ge0$';
+const H=[
+['Якщо обидві частини нерівності поділити на від\'ємне число, знак нерівності змінюється на протилежний'],
+['$y=\\sqrt{f(x)}$ існує, якщо $f(x)\\ge 0$'],
+['$y=f(x-a)$: перенесення вздовж осі $x$; вправо, якщо $a>0$','$y=f(x)+b$: перенесення вздовж осі $y$; вгору, якщо $b>0$'],
+['Коло з центром $(a;\\,b)$ і радіусом $R$: $\\;(x-a)^2+(y-b)^2=R^2$'],
+['$\\sin\\alpha=\\dfrac{\\text{протилежний катет}}{\\text{гіпотенуза}}$','$\\cos\\alpha=\\dfrac{\\text{прилеглий катет}}{\\text{гіпотенуза}}$','$\\mathrm{tg}\\,\\alpha=\\dfrac{\\text{протилежний катет}}{\\text{прилеглий катет}}$'],
+['Теорема синусів: $\\dfrac{a}{\\sin A}=\\dfrac{b}{\\sin B}=\\dfrac{c}{\\sin C}$','$\\sin30^\\circ=\\dfrac12$, $\\;\\sin45^\\circ=\\dfrac{\\sqrt2}2$'],
+['Квадрат зі стороною $a$: $\\;R=\\dfrac{a\\sqrt2}2$, $\\;r=\\dfrac a2$','$R$ – радіус описаного кола, $r$ – вписаного'],
+['Нулі функції – значення $x$, при яких $f(x)=0$','Функція спадає, якщо більшому $x$ відповідає менше $y$','$f(x)<0$ там, де графік нижче від осі $x$'],
+[QD,'Вітки параболи $y=ax^2+bx+c$ напрямлені вгору, якщо $a>0$, і вниз, якщо $a<0$'],
+['Спосіб підстановки: з одного рівняння виражаємо змінну і підставляємо в інше',QD],
+['Прямокутник: $\\;P=2(a+b)$, $\\;S=ab$',QD],
+['$\\vec a\\cdot\\vec b=x_1x_2+y_1y_2$','Ненульові вектори перпендикулярні, якщо $\\vec a\\cdot\\vec b=0$'],
+['Рівняння прямої: $y=kx+b$','$k=\\dfrac{y_2-y_1}{x_2-x_1}$','Координати точки прямої задовольняють її рівняння'],
+['Правильний трикутник зі стороною $a$: $\\;r=\\dfrac{a\\sqrt3}6$, $\\;R=\\dfrac{a\\sqrt3}3$','$P=3a$'],
+[CT,'$\\cos60^\\circ=\\dfrac12$'],
+[RT,'Знаменник дробу не дорівнює нулю',QD],
+[CT,'Площа паралелограма: $S=ab\\sin\\alpha$','$\\cos120^\\circ=-\\dfrac12$, $\\;\\sin120^\\circ=\\dfrac{\\sqrt3}2$','Сума сусідніх кутів паралелограма $180^\\circ$']];
+const KEY=JSON.parse(atob('WzEsIDMsIDIsIDAsIDQsIDIsIDEsIFsxLCAwLCAyXSwgMywgNCwgOCwgNiwgMCwgMzYsIDcsIDIsIDFd'));
+const mx=q=>q.r?3:q.l+1,ALL=T.reduce((a,q)=>a+mx(q),0);
+const $=i=>document.getElementById(i),MEM='k9-test-1',VER=1;
+let S={v:'start',try:0,ver:VER};try{const x=JSON.parse(localStorage.getItem(MEM));if(x&&x.ver===VER)S=x}catch(e){}
+const save=()=>{try{localStorage.setItem(MEM,JSON.stringify(S))}catch(e){}};
+const mh=t=>t.replace(/\$(.+?)\$/g,(_,b)=>window.katex?katex.renderToString(b,{throwOnError:false}):b);
+const tm=ms=>{const s=Math.round(ms/1000),h=s/3600|0,m=(s%3600)/60|0;return(h?h+' год ':'')+(h||m?m+' хв ':'')+s%60+' с'};
+const clk=ms=>{const s=Math.round(ms/1000);return(s/60|0)+':'+String(s%60).padStart(2,'0')};
+const num=v=>(v=String(v).replace(/[−–]/g,'-').replace(/\s|см|м|=|x|х/gi,''),/^[+-]?\d+([.,]\d+)?$/.test(v)?+v.replace(',','.'):NaN);
+const A=i=>S.a[i]??(T[i].r?['','','']:'');
+const filled=i=>T[i].r?A(i).every(x=>x!==''):String(A(i)).trim()!=='';
+const empty=i=>T[i].r?A(i).every(x=>x===''):!filled(i);
+const pts=i=>{const q=T[i],a=A(i),k=KEY[i];return q.r?a.filter((x,j)=>x===k[j]).length:(q.o?a===k:num(a)===k)?mx(q):0};
+const used=()=>S.t.reduce((a,b)=>a+b,0);
+
+/* ---------- час не обмежено; секунди належать відкритому завданню, час із закритою сторінкою не рахується ---------- */
+function tick(){if(S.v!='test')return;const n=Date.now();S.t[S.i]+=Math.max(0,n-S.last);S.last=n;save()}
+function nav(){$('nav').innerHTML=T.map((_,i)=>`<button data-i="${i}" class="${empty(i)?'':'d'}" aria-label="Завдання ${i+1}${empty(i)?'':', є відповідь'}" ${i==S.i?'aria-current="step"':''}>${i+1}</button>`).join('')}
+function task(){const i=S.i,q=T[i];nav();const n=$('nav'),b=n.children[i];n.scrollLeft=b.offsetLeft-n.offsetLeft-n.clientWidth/2+b.offsetWidth/2;
+let h=`<p class="pt">Завдання ${i+1} із ${T.length}. ${['','1 бал','2 бали','3 бали'][mx(q)]}</p><details class="hint" id="hn"><summary>Формули</summary><ul>${H[i].map(x=>`<li>${mh(x)}</li>`).join('')}</ul></details><div class="tg${q.f?'':' nf'}"><div class="cond">${mh(q.c)}</div>${q.f?F[q.f]:''}</div>`;
+if(q.o)h+=`<div class="op${q.w?' l':''}" role="group" aria-label="Варіанти відповіді">${q.o.map((o,j)=>`<button data-o="${j}" aria-pressed="${A(i)===j}"><b>${L[j]}</b><span>${mh(o)}</span></button>`).join('')}</div>`;
+else if(q.r)h+=`<div class="mt"><div><h3>${q.h[0]}</h3>${q.r.map((x,j)=>`<div><b>${j+1}</b><span>${mh(x)}</span></div>`).join('')}</div><div><h3>${q.h[1]}</h3>${q.v.map((x,j)=>`<div><b>${L[j]}</b><span>${mh(x)}</span></div>`).join('')}</div></div>`+[0,1,2].map(r=>`<div class="gr" role="group" aria-label="Відповідь для ${r+1}"><b>${r+1}</b>${[0,1,2,3,4].map(j=>`<button data-r="${r}" data-o="${j}" aria-pressed="${A(i)[r]===j}" aria-label="${r+1} – ${L[j]}">${L[j]}</button>`).join('')}</div>`).join('');
+else h+=`<label for="num">Відповідь${q.u?', '+q.u:''}</label><input class="txt num" id="num" inputmode="text" autocomplete="off" maxlength="12"><p class="note" id="nt">Запиши число.</p>`;
+$('task').innerHTML=h;$('hn').ontoggle=e=>{if(e.target.open&&S.v=='test'){(S.h??={})[i]=1;save()}};if(q.n)$('num').value=A(i);
+$('prev').style.visibility=i?'':'hidden';$('next').hidden=i==T.length-1;$('fin').className=i==T.length-1?'go':'';$('ask').hidden=true;tick()}
+function goTo(i){tick();S.i=i;save();task();scrollTo(0,0)}
+function finish(){if(S.v!='test')return;tick();S.v='end';S.fin=Date.now();save();show()}
+
+/* ---------- результат і звіт ---------- */
+function shown(i){const q=T[i],a=A(i);return q.o?L[a]:q.r?a.map((x,j)=>(j+1)+'–'+(x===''?'?':L[x])).join(', '):String(a).trim()}
+function end(){
+const P=T.map((_,i)=>pts(i)),sc=P.reduce((a,b)=>a+b,0),pc=(a,b)=>Math.round(a/b*100),st=T.map((q,i)=>P[i]==mx(q)?0:P[i]?1:empty(i)?3:2),W=['виконано','частково','неправильно','без відповіді'],CL=['y','m','n','n'];
+const cnt=k=>st.filter(x=>x==k).length,mark12=Math.max(1,Math.round(sc/ALL*12));
+const grp=(key,n)=>{const ix=T.map((q,i)=>i).filter(i=>T[i][key]==n);return{p:ix.reduce((a,i)=>a+P[i],0),m:ix.reduce((a,i)=>a+mx(T[i]),0),n:ix.length,ok:ix.filter(i=>!st[i]).length,no:ix.filter(i=>st[i]).map(i=>i+1)}};
+const lv=LV.map((_,n)=>grp('l',n)),tp=TP.map((_,n)=>grp('t',n));
+const er=[];T.forEach((q,i)=>{if(!st[i]||st[i]==3)return;if(q.r)A(i).forEach((x,j)=>{if(x!==KEY[i][j])er.push(`- завдання ${i+1}, рядок ${j+1}: ${q.s[j]}${x===''?' (без відповіді)':''}`)});else{const m=(q.e||{})[q.o?A(i):String(num(A(i)))];if(m)er.push(`- завдання ${i+1}: ${m}`)}});
+const d=new Date(S.beg),f=new Date(S.fin),h=x=>x.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+const G=[['Засвоєно',x=>x>=80],['Засвоєно частково',x=>x>=40&&x<80],['Потребує повторення',x=>x<40]].map(([n,c])=>[n,tp.map((g,i)=>[g,i]).filter(([g])=>c(pc(g.p,g.m)))]).filter(x=>x[1].length);
+$('rep').value=['Підсумкова робота: Математика, 9 клас',`Учень: ${S.nm}${S.kl?', '+S.kl:''}`,`Дата: ${d.toLocaleDateString('uk-UA')}, ${h(d)}–${h(f)}`,`Спроба: ${S.try}`,'',
+`РЕЗУЛЬТАТ: ${sc} з ${ALL} балів (${pc(sc,ALL)} %)`,`За 12-бальною шкалою: ${mark12}`,`Загальний час: ${tm(used())}`,
+`Виконано: ${cnt(0)} з ${T.length}`,`Частково: ${cnt(1)}`,`Неправильно: ${cnt(2)}`,`Без відповіді: ${cnt(3)}`,`Формули відкрито у завданнях: ${T.map((_,i)=>S.h?.[i]?i+1:0).filter(Boolean).join(', ')||'не відкривалися'}`,'',
+'ЗА РІВНЕМ СКЛАДНОСТІ',...lv.map((g,n)=>`${LV[n]}: ${g.p} з ${g.m} балів (виконано ${g.ok} з ${g.n} завдань)${g.no.length?`; не виконано повністю: ${g.no.join(', ')}`:''}`),'',
+'ЗА ТЕМАМИ',...G.flatMap(([n,a])=>[n+':',...a.map(([g,i])=>`- ${TP[i]}: ${g.p} з ${g.m} балів`)]),...(er.length?['','ЙМОВІРНІ ПОМИЛКИ',...er]:[]),'',
+'ПО ЗАВДАННЯХ',...T.map((q,i)=>`${i+1}. ${TP[q.t]}: ${W[st[i]]}, ${P[i]} з ${mx(q)} б., час ${tm(S.t[i])}${empty(i)?'':` (відповідь: ${shown(i)})`}`)].join('\n');
+$('h').textContent=S.nm+': роботу завершено';
+$('sc').innerHTML=[['балів із '+ALL,sc],['за 12-бальною шкалою',mark12],['завдань виконано з '+T.length,cnt(0)],['витрачено часу',clk(used())]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
+const bar=(n,g)=>`<div class="b"><p><span>${n}</span><b>${g.p} з ${g.m}</b></p><div class="t"><i style="width:${pc(g.p,g.m)}%"></i></div></div>`;
+$('lv').innerHTML=lv.map((g,n)=>bar(LV[n],g)).join('');$('tp').innerHTML=tp.map((g,n)=>bar(TP[n],g)).join('');
+$('tb').innerHTML=T.map((q,i)=>`<tr><td>${i+1}</td><td>${TP[q.t]}</td><td class="${CL[st[i]]}">${W[st[i]]}, ${P[i]} з ${mx(q)}</td><td>${clk(S.t[i])}</td></tr>`).join('');$('cp').textContent=''}
+
+function show(){for(const v of['start','test','end'])$(v).hidden=S.v!=v;
+if(S.v=='start'){$('nm').value=S.nm||'';$('kl').value=S.kl||''}
+if(S.v=='test'){$('who').textContent=S.nm+(S.kl?', '+S.kl:'');task()}if(S.v=='end')end();scrollTo(0,0)}
+$('nm').oninput=e=>{S.nm=e.target.value;save()};$('kl').oninput=e=>{S.kl=e.target.value;save()};
+$('go').onclick=()=>{const n=$('nm').value.trim().replace(/\s+/g,' ');if(!n){$('e1').textContent="Впиши прізвище та ім'я.";$('nm').focus();return}
+$('e1').textContent='';const t=Date.now();S={v:'test',ver:VER,nm:n,kl:$('kl').value.trim(),i:0,a:{},t:T.map(()=>0),beg:t,last:t,try:(S.try||0)+1};save();show()};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.i)};
+const mark=()=>{$('nav').children[S.i].className=empty(S.i)?'':'d';save()};
+$('task').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||S.v!='test')return;const o=+b.dataset.o,i=S.i,on=b.getAttribute('aria-pressed')=='true';
+if(b.dataset.r){const a=[...A(i)];a[b.dataset.r]=on?'':o;S.a[i]=a}else S.a[i]=on?'':o;
+for(const x of b.parentNode.querySelectorAll('[data-o]'))x.setAttribute('aria-pressed',x===b&&!on);mark()};
+$('task').oninput=e=>{if(S.v!='test')return;S.a[S.i]=e.target.value;const bad=e.target.value.trim()&&isNaN(num(e.target.value));$('nt').textContent=bad?'Потрібне одне число, наприклад −2,5.':'Запиши число.';$('nt').className='note'+(bad?' n':'');mark()};
+$('prev').onclick=()=>goTo(S.i-1);$('next').onclick=()=>goTo(S.i+1);
+$('fin').onclick=()=>{const m=T.map((_,i)=>filled(i)?0:i+1).filter(Boolean);$('askt').textContent=(m.length?'Немає повної відповіді у завданнях: '+m.join(', ')+'. ':'Усі відповіді записано. ')+'Після завершення змінити їх не можна. Завершити роботу?';$('ask').hidden=false;$('yes').focus()};
+$('yes').onclick=finish;$('no').onclick=()=>{$('ask').hidden=true};
+$('copy').onclick=async()=>{const r=$('rep');let ok=false;try{await navigator.clipboard.writeText(r.value);ok=true}catch(e){r.focus();r.select();try{ok=document.execCommand('copy')}catch(_){}}$('cp').textContent=ok?'Скопійовано. Встав у повідомлення вчителю.':'Текст виділено. Скопіюй його вручну.'};
+if(navigator.share&&self===top){$('send').hidden=false;$('send').onclick=()=>navigator.share({text:$('rep').value}).catch(()=>{})}
+$('again').onclick=()=>{S={v:'start',ver:VER,nm:S.nm,kl:S.kl,try:S.try};save();show()};
+setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const boot=d=>{if(d?.v&&d.ver===VER)S=d;if(S.v=='test')S.last=Date.now();show()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
