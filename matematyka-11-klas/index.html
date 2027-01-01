@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Математика, 11 клас</title>
+<meta name="claude:search" content="Тестова робота з математики для 11 класу: показникова й логарифмічна функції, первісна та інтеграл, многогранники, циліндр і конус. 14 завдань, 24 бали. Учень вписує прізвище, розв'язує завдання без обмеження часу і наприкінці бачить оцінку за 12-бальною шкалою, результат за рівнями й темами та копіює звіт для вчителя. Новорічне оформлення з гірляндою. Контрольна, quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2219);--ink:light-dark(#10261d,#eef6f0);--soft:light-dark(#4d645a,#a9c3b6);--line:light-dark(#c9d8d0,#2d5343);--pale:light-dark(#edf5f0,#12332680);--fir:#0c4a35;--red:light-dark(#c3142d,#ff8a95);--btn:#c3142d;--ok:light-dark(#0b6b45,#7fe0b0);--mid:light-dark(#8a5a00,#f2c464)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:27px;margin:0 0 12px}
+.w{max-width:1060px;margin:auto;padding-inline:max(16px,3vw)}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:46px;padding:10px 20px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+button.go{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}
+:focus-visible{outline:3px solid #e9b949;outline-offset:2px}
+.txt{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid var(--soft);border-radius:10px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--fir);color:#fff;position:relative;overflow:hidden}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;min-height:380px}
+.hero h1{font-size:clamp(38px,6vw,58px)}.hero p{margin:14px 0 0;font-size:18px;max-width:34ch}
+.hero svg{overflow:visible;display:block;width:100%;height:380px}
+.sn{animation:f 9s linear infinite}@keyframes f{from{transform:translateY(-400px)}to{transform:translateY(400px)}}
+@media(max-width:640px){.hero .w{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:26px 0;gap:0}.hero svg{height:230px}}
+.intro{padding-block:32px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+@media(max-width:640px){.intro{grid-template-columns:minmax(0,1fr)}}
+.intro label{display:grid;gap:6px;font-weight:500;margin-bottom:16px}.intro ul{margin:0;padding-left:20px}.intro li{margin:0 0 8px}
+.must{--y:light-dark(#ffd25e,#5a4510);background:var(--y);color:light-dark(#2b1d00,#fff3cf);border-radius:12px;padding:14px 16px;margin:6px 0 10px;font-size:18px}.must.big{font-size:20px;margin:0 0 14px}
+.err{color:var(--red);font-weight:500;min-height:1.5em;margin:0 0 6px}
+</style>
+<section id="start">
+<div class="hero"><div class="w"><div><h1>Математика, 11 клас</h1><p>Тестова робота: 14 завдань, 24 бали.</p></div>
+<svg viewBox="0 0 440 380" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<circle cx="220" cy="200" r="175" fill="#13614a"/>
+<path d="M-1600 360Q-700 300 0 350Q110 318 220 338T440 342Q1100 300 1900 350V400H-1600Z" fill="#fff"/><path d="M-1600 374Q-700 330 0 366Q130 340 250 358T440 356Q1100 330 1900 368V400H-1600Z" fill="#dceae3"/>
+<path d="M204 300h32v46h-32z" fill="#6d4028"/><path d="M220 300h16v46h-16z" fill="#54301d"/>
+<g fill="#1f8a5f"><path d="M220 168Q270 250 322 306Q270 322 220 316Q170 322 118 306Q170 250 220 168Z"/><path d="M220 112Q258 180 304 234Q262 248 220 243Q178 248 136 234Q182 180 220 112Z"/><path d="M220 58Q246 112 280 158Q250 170 220 166Q190 170 160 158Q194 112 220 58Z"/></g>
+<g fill="#156b49"><path d="M220 168Q270 250 322 306Q270 322 220 316Z"/><path d="M220 112Q258 180 304 234Q262 248 220 243Z"/><path d="M220 58Q246 112 280 158Q250 170 220 166Z"/></g>
+<path d="M174 140Q220 168 262 134M150 218Q224 252 288 212M130 290Q226 326 308 284" fill="none" stroke="#ffe3a0" stroke-width="2.5"/>
+<path d="M220 30l8 18 20 2-15 13 4 20-17-10-17 10 4-20-15-13 20-2z" fill="#ffd25e"/>
+<g font-family="Georgia,serif" font-style="italic" font-size="21" fill="#fff" text-anchor="middle">
+<g><circle cx="196" cy="150" r="15" fill="#d8213b"/><text x="196" y="157">x²</text></g><g><circle cx="246" cy="152" r="14" fill="#e9b949"/><text x="246" y="159">π</text></g>
+<g><circle cx="172" cy="230" r="17" fill="#e9b949"/><text x="172" y="237">√</text></g><g><circle cx="224" cy="240" r="17" fill="#d8213b"/><text x="224" y="246">a</text></g><g><circle cx="272" cy="224" r="15" fill="#fff"/><text x="272" y="231" fill="#c3142d">∫</text></g>
+<g><circle cx="156" cy="302" r="18" fill="#d8213b"/><text x="156" y="309">∠</text></g><g><circle cx="222" cy="311" r="18" fill="#fff"/><text x="222" y="318" fill="#c3142d">14</text></g><g><circle cx="286" cy="299" r="18" fill="#e9b949"/><text x="286" y="306">f</text></g></g>
+<g fill="#c3142d"><rect x="328" y="300" width="62" height="48"/><path d="M322 288h74v16h-74z" fill="#e0314a"/></g><path d="M353 288h12v60h-12z" fill="#ffd25e"/><path d="M359 288q-26-24-28-6t28 6q26-24 28-6t-28 6" fill="none" stroke="#ffd25e" stroke-width="5"/>
+<g fill="#ffd25e"><rect x="52" y="314" width="48" height="36"/></g><path d="M71 314h10v36h-10z" fill="#c3142d"/>
+<g fill="#fff"><g class="sn"><circle cx="60" cy="60" r="4"/><circle cx="140" cy="190" r="3"/><circle cx="330" cy="110" r="4"/><circle cx="400" cy="250" r="3"/><circle cx="90" cy="300" r="3"/></g><g class="sn" style="animation-delay:-4.5s"><circle cx="110" cy="90" r="3"/><circle cx="360" cy="180" r="4"/><circle cx="300" cy="40" r="3"/><circle cx="40" cy="210" r="4"/><circle cx="385" cy="330" r="3"/></g></g>
+</svg></div></div>
+<div class="w intro"><div>
+<label for="nm">Прізвище та ім'я<input class="txt" id="nm" autocomplete="off" maxlength="40"></label>
+<label for="kl">Клас<input class="txt" id="kl" autocomplete="off" maxlength="12"></label>
+<p class="must"><b>Обов'язково:</b> наприкінці скопіюй звіт і надішли його вчителю. Без звіту вчитель не побачить твоєї роботи.</p><p class="err" id="e1" role="alert"></p><button class="go" id="go">Розпочати</button></div>
+<div><h2>Інструкція</h2><ul>
+<li><b>Підготуй чернетку й ручку:</b> завдання треба розв'язувати письмово, не усно. Калькулятор не потрібен.</li><li>Завдання 1–6: по 1 балу.</li><li>Завдання 7–12: по 2 бали.</li><li>Завдання 13–14: по 3 бали.</li>
+<li>Час не обмежено. Сторінка лише записує, скільки його пішло на кожне завдання.</li>
+<li>До завдань можна повертатися.</li><li>Не пам'ятаєш формулу? У кожному завданні є жовта кнопка «Формули».</li><li>Якщо закриєш сторінку, відповіді збережуться: відкрий її знову в тому самому браузері.</li></ul></div></div>
+</section>
+
+<style>
+.bar{background:var(--fir);color:#fff;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:baseline;gap:16px;justify-content:space-between;padding-top:12px}
+.top b{font-size:25px;font-variant-numeric:tabular-nums;line-height:1}.top b.hot{background:#fff;color:#c3142d;border-radius:8px;padding:5px 10px}.top span{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav{display:flex;overflow-x:auto;padding:8px 0 12px;scrollbar-width:none}
+nav button{flex:1 0 45px;height:60px;min-height:0;padding:0;border:0;border-radius:0;color:#fff;background:radial-gradient(ellipse 30px 15px at 50% -3px,transparent 92%,#9cc9b4 94%,#9cc9b4 99%,transparent 100%) no-repeat}
+nav i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;margin:15px auto 0;font:700 15px "Golos Text",sans-serif;border:2px solid #9cc9b4;position:relative;background:var(--fir)}
+nav i::before{content:"";position:absolute;top:-8px;width:10px;height:7px;background:#e9c877;border-radius:2px 2px 0 0}
+nav .d i{background:#ffd25e;border-color:#ffd25e;color:#3a2600}nav [aria-current] i{outline:3px solid #fff;outline-offset:2px}
+nav button:focus-visible{outline-offset:-3px}
+.task{padding-block:28px 50px}.pt{color:var(--soft);margin:0 0 10px;font-size:15px}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:30px;align-items:start}.tg.nf{grid-template-columns:minmax(0,1fr)}
+@media(max-width:640px){.tg{grid-template-columns:minmax(0,1fr);gap:14px}.tg .fig{max-width:330px;margin:auto}}
+.cond{font-size:20px;line-height:1.55;margin:0 0 20px}.cond p{margin:0 0 8px}.katex{font-size:1.1em}.cond .katex,.hint .katex{white-space:nowrap}.cond .katex-display{margin:12px 0;text-align:left}.cond .katex-display>.katex{text-align:left}
+.fig{width:100%;display:block}.fig text{font:italic 17px "Times New Roman",Georgia,serif;fill:var(--ink)}
+.op{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.op.l{grid-template-columns:minmax(0,1fr)}
+.op button{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:8px 14px}
+.op b,.mt th b{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--soft);font-size:15px}
+[aria-pressed=true]{background:var(--fir)!important;border-color:var(--fir)!important;color:#fff}[aria-pressed=true] b{border-color:#fff}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 30px;margin-bottom:22px}.mt h3{margin:0 0 6px;font-size:16px;color:var(--soft);font-weight:500}.mt div div{display:flex;gap:12px;align-items:center;min-height:46px;border-top:1px solid var(--line);padding:6px 0}.mt div div>b{flex:none;width:1.2em}
+.gr{display:grid;grid-template-columns:28px repeat(5,minmax(44px,58px));gap:8px;align-items:center;justify-items:center;margin-bottom:8px}.gr button{width:100%;padding:0}
+@media(max-width:480px){.mt{grid-template-columns:minmax(0,1fr)}.gr{gap:6px;grid-template-columns:20px repeat(5,minmax(44px,1fr))}}
+.hint{border:2px solid light-dark(#e3a90c,#c79a24);border-radius:10px;margin:0 0 20px;background:light-dark(#fff9e6,#2b2716);overflow:hidden}.hint summary{min-height:46px;padding:10px 16px;cursor:pointer;font-weight:700;background:light-dark(#ffd25e,#5a4510);color:light-dark(#2b1d00,#fff3cf)}.hint summary:focus-visible{outline-offset:-4px}.hint ul{margin:0;padding:8px 16px 12px;list-style:none}.hint li{padding:7px 0;overflow-x:auto;overflow-y:hidden}
+.num{max-width:230px;font-size:22px}.note{color:var(--soft);font-size:15px;margin:8px 0 0}
+.ft{justify-content:space-between;margin-top:30px;padding-top:18px;border-top:1.5px solid var(--line)}
+.ft{display:flex}@media(max-width:480px){#fin{order:3;flex:1 1 100%}}
+.ask{background:var(--pale);border:1.5px solid var(--line);border-radius:12px;padding:18px;margin-top:18px}.ask p{margin:0 0 12px}
+</style>
+<section id="test" hidden>
+<div class="bar"><div class="w"><div class="top"><span id="who"></span><b id="clk" role="timer" aria-label="Витрачено часу"></b></div><nav id="nav" aria-label="Завдання"></nav></div></div>
+<div class="w task"><div id="task"></div>
+<div class="row ft"><button id="prev">Назад</button><button id="fin">Завершити роботу</button><button class="go" id="next">Далі</button></div>
+<div class="ask" id="ask" hidden><p id="askt"></p><div class="row"><button class="go" id="yes">Так, завершити</button><button id="no">Повернутися до завдань</button></div></div></div>
+</section>
+
+<style>
+.sc{background:var(--fir);color:#fff;padding-block:34px}.sc h1{font-size:clamp(28px,4.5vw,42px)}
+.sc dl{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:16px 44px;justify-content:start;margin:22px 0 0}.sc dl div{display:flex;flex-direction:column-reverse}.sc dt{font-size:15px}.sc dd{margin:0;font:400 clamp(34px,6vw,52px)/1.05 "Yeseva One",Georgia,serif}
+@media(max-width:700px){.sc dl{grid-template-columns:repeat(2,minmax(0,1fr))}}.sc p{margin:16px 0 0;max-width:70ch}
+.res{padding-block:34px 60px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-bottom:38px}@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.b{padding:10px 0;border-top:1px solid var(--line)}.b p{display:flex;justify-content:space-between;gap:14px;margin:0 0 6px}.b p b{white-space:nowrap}.b small{font-size:15px;color:var(--soft);display:block;margin-top:5px}
+.t{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.t i{display:block;height:100%;background:#1f8a5f}
+.y{color:var(--ok)}.n{color:var(--red)}.m{color:var(--mid)}
+table{border-collapse:collapse;width:100%;margin-bottom:30px}th,td{text-align:left;padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--soft);font-size:15px;border:0}td:last-child,td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:15px}.lv{display:none}}
+#rep{height:320px;resize:vertical;font-size:16px;line-height:1.45;margin-bottom:12px}
+</style>
+<section id="end" hidden>
+<div class="sc"><div class="w"><h1 id="h"></h1><dl id="sc"></dl></div></div>
+<div class="w res">
+<h2>Звіт для вчителя</h2><p class="must big"><b>Останній крок:</b> натисни «Скопіювати звіт» і надішли його вчителю в повідомленні.</p><textarea class="txt" id="rep" readonly aria-label="Звіт"></textarea>
+<div class="row" style="margin-bottom:38px"><button class="go" id="copy">Скопіювати звіт</button><button id="send" hidden>Надіслати</button><span id="cp" role="status">Скопіюй і надішли вчителю.</span></div>
+<div class="two"><div><h2>За рівнем складності</h2><div id="lv"></div></div><div><h2>За темами</h2><div id="tp"></div></div></div>
+<h2>Що зроблено, а що ні</h2><table><thead><tr><th>№</th><th>Тема</th><th class="lv">Рівень</th><th>Результат</th><th>Час</th></tr></thead><tbody id="tb"></tbody></table>
+<button id="again">Пройти ще раз</button></div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+{
+const L='АБВГД';
+const TP=['Показникова й логарифмічна функції','Первісна та інтеграл','Многогранники','Тіла обертання'];
+const LV=['Прості','Середні','Складні'];
+/* ---------- рисунки ---------- */
+const tx=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const pl=(d,w=2,e='')=>`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="${w}" ${e}/>`;
+const R='stroke-width="2.5" style="stroke:var(--red)"',DS='stroke-dasharray="6 5"';
+const sv=(w,h,l,s)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${s}</svg>`;
+const AR='fill="var(--pale)"';
+const F={
+5:sv(240,220,'Циліндр: радіус основи 3, висота 8',pl('M50 45V175M190 45V175')+'<ellipse cx="120" cy="45" rx="70" ry="20" fill="none" stroke="var(--ink)" stroke-width="2"/>'+pl('M50 175A70 20 0 0 0 190 175')+pl('M50 175A70 20 0 0 1 190 175',1.6,DS)+pl('M120 45V175',1.6,DS)+pl('M120 175H190',2,R)+tx(134,116,'8')+tx(152,170,'3')),
+11:sv(300,230,'Правильна чотирикутна піраміда SABCD',pl('M40 205H190L260 145L150 25ZM190 205L150 25')+pl('M40 205L110 145H260M110 145L150 25',1.6,DS)+pl('M150 25V175',2,DS+' style="stroke:var(--red)"')+pl('M40 205L260 145M110 145L190 205',1.2,DS)+tx(26,216,'A')+tx(100,140,'B')+tx(274,146,'C')+tx(200,220,'D')+tx(150,17,'S')+tx(162,120,'8')+tx(114,223,'12')+tx(140,192,'O')),
+12:sv(240,220,'Конус: твірна 13, радіус основи 5',pl('M50 170L120 25L190 170')+pl('M50 170A70 20 0 0 0 190 170')+pl('M50 170A70 20 0 0 1 190 170',1.6,DS)+pl('M120 25V170',1.6,DS)+pl('M120 170H190',2,R)+tx(170,92,'13')+tx(152,164,'5')),
+14:sv(300,250,'Пряма призма, основа – прямокутний трикутник',pl('M40 60H260L130 92ZM40 60V190L130 222L260 190V60M130 92V222')+pl('M40 190H260',1.6,DS)+pl('M40 190L260 60',2.2,DS+' style="stroke:var(--red)"')+pl('M88 190A48 48 0 0 0 81 165.6',1.8,R)+tx(78,222,'6')+tx(200,222,'8')+tx(108,183,'45°')+tx(26,202,'A')+tx(130,242,'C')+tx(274,202,'B')+tx(26,60,'A₁')+tx(138,82,'C₁')+tx(276,60,'B₁'))};
+/* ---------- завдання: t тема, l рівень, c умова, o варіанти; r/v ліва і права колонки відповідності; e[варіант] імовірна помилка ---------- */
+const T=[
+{t:0,l:0,c:'Розв\'яжіть рівняння $2^{x+1}=32$.',o:['$3$','$4$','$5$','$6$','$15$'],e:['помилка у степені числа 2',,'не враховано доданок 1 у показнику','помилка в перенесенні доданка','праву частину поділено на основу степеня']},
+{t:0,l:0,c:'Обчисліть $\\log_3 54-\\log_3 2$.',o:['$\\log_3 52$','$\\log_3 108$','$9$','$3$','$27$'],e:['числа під логарифмами віднято замість ділення','числа під логарифмами помножено замість ділення','помилка в обчисленні логарифма',,'не знайдено логарифм числа 27']},
+{t:1,l:0,c:'Знайдіть загальний вигляд первісних функції $f(x)=6x^2-4x$.',o:['$12x-4$','$6x^3-4x^2+C$','$2x^3-2x^2+C$','$2x^3-4x^2+C$','$3x^3-2x^2+C$'],e:['знайдено похідну замість первісної','не поділено на новий показник степеня',,'помилка в первісній другого доданка','помилка в первісній першого доданка']},
+{t:0,l:0,c:'Знайдіть область визначення функції $y=\\log_5(2x-6)$.',o:['$(-\\infty;\\,3)$','$[3;\\,+\\infty)$','$(0;\\,+\\infty)$','$(-3;\\,+\\infty)$','$(3;\\,+\\infty)$'],e:['помилка у знаку нерівності','не враховано, що під логарифмом має бути строго додатне число','умову x > 0 записано без урахування виразу під логарифмом','помилка у знаку при розв\'язанні нерівності',]},
+{t:3,l:0,f:5,c:'Радіус основи циліндра дорівнює 3 см, а висота – 8 см. Знайдіть площу осьового перерізу циліндра.',o:['$24$ см²','$48$ см²','$9\\pi$ см²','$48\\pi$ см²','$72\\pi$ см²'],e:['узято радіус замість діаметра',,'знайдено площу основи','знайдено площу бічної поверхні','знайдено об\'єм замість площі перерізу']},
+{t:2,l:0,c:'Сторона основи правильної трикутної призми дорівнює 4 см, а бічне ребро – 10 см. Знайдіть площу бічної поверхні призми.',o:['$120$ см²','$40$ см²','$80$ см²','$160$ см²','$(120+8\\sqrt{3})$ см²'],e:[,'знайдено площу лише однієї грані','знайдено площу лише двох граней','узято чотири бічні грані замість трьох','знайдено площу повної поверхні']},
+{t:0,l:1,c:'Розв\'яжіть нерівність $\\left(\\dfrac{1}{2}\\right)^{x-3}>4$.',o:['$(-\\infty;\\,-5)$','$(-\\infty;\\,1)$','$(1;\\,+\\infty)$','$(-\\infty;\\,5)$','$(5;\\,+\\infty)$'],e:['помилка в перенесенні доданка',,'не змінено знак нерівності для основи, меншої за 1','число 4 неправильно подано як степінь 1/2','число 4 неправильно подано як степінь 1/2, не змінено знак']},
+{t:0,l:1,c:'Розв\'яжіть рівняння $\\log_2(x-1)+\\log_2(x+1)=3$.',n:1,e:{'-3':'не відкинуто сторонній корінь',4:'вирази під логарифмами додано замість множення'}},
+{t:1,l:1,c:'Обчисліть $\\displaystyle\\int_1^3(3x^2-2x)\\,dx$.',n:1,e:{12:'знайдено похідну замість первісної','-18':'переплутано межі інтегрування'}},
+{t:0,l:1,c:'Розв\'яжіть рівняння $4^x-5\\cdot 2^x+4=0$.',o:['$1;\\ 4$','$-2;\\ 0$','$0;\\ 2$','$2$','$0;\\ 4$'],e:['знайдено лише значення заміни t = 2ˣ','помилка у знаку кореня',,'втрачено корінь x = 0','помилка у поверненні до змінної x']},
+{t:2,l:1,f:11,u:'см²',c:'Сторона основи правильної чотирикутної піраміди дорівнює 12 см, а висота піраміди – 8 см. Знайдіть площу бічної поверхні піраміди.',n:1,e:{192:'узято висоту піраміди замість апофеми',384:'знайдено площу повної поверхні',480:'у формулі бічної поверхні пропущено 1/2'}},
+{t:3,l:1,f:12,u:'см²',c:'Твірна конуса дорівнює 13 см, а радіус основи – 5 см. Знайдіть площу осьового перерізу конуса.',n:1,e:{30:'узято радіус замість діаметра',65:'узято твірну замість висоти',120:'у площі трикутника пропущено 1/2'}},
+{t:1,l:2,c:'Знайдіть площу фігури, обмеженої лініями $y=4x-x^2$ і $y=x$.',n:1,e:{'-4.5':'від нижньої функції віднято верхню','9':'знайдено площу лише під параболою'}},
+{t:2,l:2,f:14,u:'см²',c:'Основою прямої призми є прямокутний трикутник із катетами 6 см і 8 см. Діагональ найбільшої бічної грані утворює з площиною основи кут $45^\\circ$. Знайдіть площу повної поверхні призми.',n:1,e:{240:'знайдено лише площу бічної поверхні',264:'враховано лише одну основу'}}
+];
+/* ---------- формули до кожного завдання, лише з його теми ---------- */
+const PW='$a^{m+n}=a^m\\cdot a^n$, $\\;(a^m)^n=a^{mn}$, $\\;a^{-n}=\\dfrac{1}{a^n}$',EQ='$a^{x}=a^{b}$, якщо $x=b$ ($a>0$, $a\\ne 1$)';
+const LG=['$\\log_a b=c$, якщо $a^c=b$ ($a>0$, $a\\ne1$, $b>0$)','$\\log_a b+\\log_a c=\\log_a(bc)$','$\\log_a b-\\log_a c=\\log_a\\dfrac{b}{c}$','$\\log_a b^n=n\\log_a b$'];
+const PR=['$\\displaystyle\\int x^n\\,dx=\\dfrac{x^{n+1}}{n+1}+C$, $\\;n\\ne-1$','$\\displaystyle\\int k\\cdot f(x)\\,dx=k\\int f(x)\\,dx$','Первісна суми (різниці) дорівнює сумі (різниці) первісних'];
+const NL='Формула Ньютона – Лейбніца: $\\displaystyle\\int_a^b f(x)\\,dx=F(b)-F(a)$';
+const PZ=['Бічна поверхня прямої призми: $S_{б}=P_{осн}\\cdot H$','Повна поверхня: $S_{п}=S_{б}+2S_{осн}$'];
+const H=[[EQ,PW],LG,PR,['Логарифм $\\log_a f(x)$ існує, якщо $f(x)>0$ ($a>0$, $a\\ne 1$)'],
+['Осьовий переріз циліндра – прямокутник зі сторонами $2R$ і $H$','Площа основи: $S_{осн}=\\pi R^2$','Бічна поверхня: $S_{б}=2\\pi RH$'],
+[...PZ,'Правильний трикутник: $P=3a$, $\\;S=\\dfrac{a^2\\sqrt3}{4}$'],
+['Якщо $a>1$, то з $a^x>a^b$ випливає $x>b$','Якщо $0<a<1$, то з $a^x>a^b$ випливає $x<b$',PW],
+[...LG,'Вирази під логарифмами мають бути додатними: знайдені корені треба перевірити'],
+[NL,...PR.slice(0,2)],[PW,'Заміна: $a^x=t$, де $t>0$','$ax^2+bx+c=0$: $\\;D=b^2-4ac$, $\\;x_{1,2}=\\dfrac{-b\\pm\\sqrt D}{2a}$',EQ],
+['Бічна поверхня правильної піраміди: $S_{б}=\\dfrac12 P_{осн}\\cdot m$, де $m$ – апофема','Апофема: $m^2=H^2+r^2$, де $r$ – радіус кола, вписаного в основу','Для квадрата зі стороною $a$: $r=\\dfrac a2$, $\\;P=4a$'],
+['Осьовий переріз конуса – рівнобедрений трикутник з основою $2R$ і бічною стороною $L$','$L^2=H^2+R^2$','Площа трикутника: $S=\\dfrac12 a\\cdot h_a$'],
+['Площа фігури між графіками: $\\displaystyle S=\\int_a^b\\bigl(f(x)-g(x)\\bigr)dx$, де $f(x)\\ge g(x)$','Межі $a$ і $b$ – абсциси точок перетину: $f(x)=g(x)$',NL,PR[0]],
+[...PZ,'Теорема Піфагора: $c^2=a^2+b^2$','Площа прямокутного трикутника: $S=\\dfrac12 ab$','$\\mathrm{tg}\\,\\varphi=\\dfrac{\\text{протилежний катет}}{\\text{прилеглий катет}}$, $\\;\\mathrm{tg}\\,45^\\circ=1$']];
+const KEY=JSON.parse(atob('WzEsIDMsIDIsIDQsIDEsIDAsIDEsIDMsIDE4LCAyLCAyNDAsIDYwLCA0LjUsIDI4OF0='));
+const mx=q=>q.l+1,ALL=T.reduce((a,q)=>a+mx(q),0);
+const $=i=>document.getElementById(i),MEM='k11-test-1',VER=2;
+const mem={get(k,z){try{return JSON.parse(localStorage.getItem(MEM+k))??z}catch(e){return z}},set(k,v){try{localStorage.setItem(MEM+k,JSON.stringify(v))}catch(e){}}};
+let S={v:'start',try:0,ver:VER};{const x=mem.get('',null);if(x&&x.ver===VER)S=x}
+const save=()=>mem.set('',S);
+const mh=t=>t.replace(/\$\$(.+?)\$\$|\$(.+?)\$/g,(_,a,b)=>window.katex?katex.renderToString(a||b,{displayMode:!!a,throwOnError:false}):(a||b));
+const tm=ms=>{const s=Math.round(ms/1000),h=s/3600|0,m=(s%3600)/60|0;return(h?h+' год ':'')+(h||m?m+' хв ':'')+s%60+' с'};
+const clk=ms=>{const s=Math.round(ms/1000);return(s/60|0)+':'+String(s%60).padStart(2,'0')};
+const num=v=>(v=String(v).replace(/[−–]/g,'-').replace(/\s|см²?|=|x|х/g,''),/^[+-]?\d+([.,]\d+)?$/.test(v)?+v.replace(',','.'):NaN);
+const A=i=>S.a[i]??(T[i].r?['','','']:'');
+const filled=i=>T[i].r?A(i).every(x=>x!==''):String(A(i)).trim()!=='';
+const empty=i=>T[i].r?A(i).every(x=>x===''):!filled(i);
+const pts=i=>{const q=T[i],a=A(i),k=KEY[i];return(q.o?a===k:num(a)===k)?mx(q):0};
+const used=()=>S.t.reduce((a,b)=>a+b,0);
+
+/* ---------- час: без обмеження; кожна секунда належить відкритому завданню, час із закритою сторінкою не рахується ---------- */
+function tick(){if(S.v!='test')return;const n=Date.now();S.t[S.i]+=Math.max(0,n-S.last);S.last=n;save();$('clk').textContent=clk(used())}
+function nav(){$('nav').innerHTML=T.map((_,i)=>`<button data-i="${i}" class="${empty(i)?'':'d'}" aria-label="Завдання ${i+1}${empty(i)?'':', є відповідь'}" ${i==S.i?'aria-current="step"':''}><i>${i+1}</i></button>`).join('')}
+function task(){const i=S.i,q=T[i];nav();const n=$('nav'),b=n.children[i];n.scrollLeft=b.offsetLeft-n.offsetLeft-n.clientWidth/2+b.offsetWidth/2;
+let h=`<p class="pt">Завдання ${i+1} із ${T.length}. ${['1 бал','2 бали','3 бали'][q.l]}</p><div class="tg${q.f?'':' nf'}"><div class="cond">${mh(q.c)}</div>${q.f?F[q.f]:''}</div><details class="hint" id="hn"><summary>Формули</summary><ul>${H[i].map(x=>`<li>${mh(x)}</li>`).join('')}</ul></details>`;
+if(q.o)h+=`<div class="op${q.w?' l':''}" role="group" aria-label="Варіанти відповіді">${q.o.map((o,j)=>`<button data-o="${j}" aria-pressed="${A(i)===j}"><b>${L[j]}</b><span>${mh(o)}</span></button>`).join('')}</div>`;
+else if(q.r)h+=`<div class="mt"><div><h3>${q.h[0]}</h3>${q.r.map((x,j)=>`<div><b>${j+1}</b><span>${mh(x)}</span></div>`).join('')}</div><div><h3>${q.h[1]}</h3>${q.v.map((x,j)=>`<div><b>${L[j]}</b><span>${mh(x)}</span></div>`).join('')}</div></div>`+[0,1,2].map(r=>`<div class="gr" role="group" aria-label="Відповідь для ${r+1}"><b>${r+1}</b>${[0,1,2,3,4].map(j=>`<button data-r="${r}" data-o="${j}" aria-pressed="${A(i)[r]===j}" aria-label="${r+1} – ${L[j]}">${L[j]}</button>`).join('')}</div>`).join('');
+else h+=`<label for="num">Відповідь${q.u?', '+q.u:''}</label><input class="txt num" id="num" style="display:block;margin-top:6px" inputmode="text" autocomplete="off" maxlength="12"><p class="note" id="nt">Запиши число. Дріб записуй десятковим, через кому.</p>`;
+$('task').innerHTML=h;$('hn').ontoggle=e=>{if(e.target.open&&S.v=='test'){S.h[i]=1;save()}};if(q.n)$('num').value=A(i);
+$('prev').style.visibility=i?'':'hidden';$('next').hidden=i==T.length-1;$('fin').className=i==T.length-1?'go':'';$('ask').hidden=true;tick()}
+function goTo(i){tick();if(S.v!='test')return;S.i=i;save();task();scrollTo(0,0)}
+function finish(auto){if(S.v!='test')return;if(!auto){tick();if(S.v!='test')return}S.v='end';S.fin=Date.now();save();show()}
+
+/* ---------- результат і звіт ---------- */
+function shown(i){const q=T[i],a=A(i);return q.o?L[a]:q.r?a.map((x,j)=>(j+1)+'–'+(x===''?'?':L[x])).join(', '):String(a).trim()}
+function end(){
+const P=T.map((_,i)=>pts(i)),sc=P.reduce((a,b)=>a+b,0),sh=Math.round(sc/ALL*100),hu=T.map((_,i)=>S.h[i]?i+1:0).filter(Boolean),ok=f=>st.filter((x,i)=>!x&&!!S.h[i]==f).length,st=T.map((q,i)=>P[i]==mx(q)?0:P[i]?1:empty(i)?3:2),W=['виконано','частково','неправильно','без відповіді'],CL=['y','m','n','n'];
+const cnt=k=>st.filter(x=>x==k).length,pc=(a,b)=>Math.round(a/b*100);
+const grp=(key,n)=>{const ix=T.map((q,i)=>i).filter(i=>T[i][key]==n),p=ix.reduce((a,i)=>a+P[i],0),m=ix.reduce((a,i)=>a+mx(T[i]),0);return{p,m,n:ix.length,ok:ix.filter(i=>!st[i]).length,no:ix.filter(i=>st[i]).map(i=>i+1),t:ix.reduce((a,i)=>a+S.t[i],0)}};
+const lv=LV.map((_,n)=>grp('l',n)),tp=TP.map((_,n)=>grp('t',n));
+const er=[];T.forEach((q,i)=>{if(!st[i]||st[i]==3)return;if(q.r)A(i).forEach((x,j)=>{if(x!==KEY[i][j])er.push(`- завдання ${i+1}, рядок ${j+1}: ${q.s[j]}${x===''?' (без відповіді)':''}`)});else{const m=(q.e||{})[q.o?A(i):String(num(A(i)))];if(m)er.push(`- завдання ${i+1}: ${m}`)}});
+const d=new Date(S.beg),f=new Date(S.fin),h=x=>x.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+const G=[['Засвоєно',x=>x>=80],['Засвоєно частково',x=>x>=40&&x<80],['Потребує повторення',x=>x<40]].map(([n,c])=>[n,tp.map((g,i)=>[g,i]).filter(([g])=>c(pc(g.p,g.m)))]).filter(x=>x[1].length);
+const rep=['Тестова робота: Математика, 11 клас',`Учень: ${S.nm}${S.kl?', '+S.kl:''}`,`Дата: ${d.toLocaleDateString('uk-UA')}, ${h(d)}–${h(f)}`,`Спроба: ${S.try}`,'',
+`РЕЗУЛЬТАТ: ${sh} %`,`Бали: ${sc} з ${ALL}`,`Загальний час: ${tm(used())}`,
+`Виконано: ${cnt(0)} з ${T.length}`,`Неправильно: ${cnt(2)}`,`Без відповіді: ${cnt(3)}`,'','ФОРМУЛИ',hu.length?`Відкрито у завданнях: ${hu.join(', ')} (${hu.length} з ${T.length})`:'Не відкривалися в жодному завданні',`Виконано без формул: ${ok(false)}`,`Виконано з формулами: ${ok(true)}`,'',
+'ЗА РІВНЕМ СКЛАДНОСТІ',...lv.map((g,n)=>`${LV[n]}: ${pc(g.p,g.m)} % (${g.ok} з ${g.n} завдань, ${g.p} з ${g.m} балів), час ${tm(g.t)}${g.no.length?`; не виконано: ${g.no.join(', ')}`:''}`),'',
+'ЗА ТЕМАМИ',...G.flatMap(([n,a])=>[n+':',...a.map(([g,i])=>`- ${TP[i]}: ${pc(g.p,g.m)} % (${g.p} з ${g.m} б.)`)]),...(er.length?['','ЙМОВІРНІ ПОМИЛКИ',...er]:[]),'',
+'ПО ЗАВДАННЯХ',...T.map((q,i)=>`${i+1}. ${TP[q.t]}, ${['просте','середнє','складне'][q.l]}: ${W[st[i]]}, ${P[i]} з ${mx(q)} б., час ${tm(S.t[i])}, ${S.h[i]?'з формулами':'без формул'}${empty(i)?'':` (відповідь: ${shown(i)})`}`)].join('\n');
+$('h').textContent=S.nm+': роботу завершено';
+$('sc').innerHTML=[['результат',sh+' %'],['балів із '+ALL,sc],['завдань виконано з '+T.length,cnt(0)],['витрачено часу',clk(used())]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
+const bar=(n,g,x)=>`<div class="b"><p><span>${n}</span><b>${pc(g.p,g.m)} %</b></p><div class="t"><i style="width:${pc(g.p,g.m)}%"></i></div>${x}</div>`;
+$('lv').innerHTML=lv.map((g,n)=>bar(LV[n],g,`<small>${g.p} з ${g.m} балів, виконано ${g.ok} з ${g.n} завдань, час ${tm(g.t)}.${g.no.length?' Повторити: № '+g.no.join(', ')+'.':''}</small>`)).join('');
+$('tp').innerHTML=tp.map((g,n)=>bar(TP[n],g,`<small>${g.p} з ${g.m} балів</small>`)).join('');
+$('tb').innerHTML=T.map((q,i)=>`<tr><td>${i+1}</td><td>${TP[q.t]}</td><td class="lv">${['Просте','Середнє','Складне'][q.l]}</td><td class="${CL[st[i]]}">${W[st[i]]}, ${P[i]} з ${mx(q)}</td><td>${clk(S.t[i])}</td></tr>`).join('');
+$('rep').value=rep;$('cp').textContent='Скопіюй і надішли вчителю.';}
+
+function show(){for(const v of['start','test','end'])$(v).hidden=S.v!=v;
+if(S.v=='start'){$('nm').value=S.nm||'';$('kl').value=S.kl||''}
+if(S.v=='test'){$('who').textContent=S.nm+(S.kl?', '+S.kl:'');task()}if(S.v=='end')end();scrollTo(0,0)}
+$('nm').oninput=e=>{S.nm=e.target.value;save()};$('kl').oninput=e=>{S.kl=e.target.value;save()};
+$('go').onclick=()=>{const n=$('nm').value.trim().replace(/\s+/g,' ');if(!n){$('e1').textContent="Впиши прізвище та ім'я.";$('nm').focus();return}
+$('e1').textContent='';const t=Date.now();S={v:'test',ver:VER,id:t.toString(36)+Math.random().toString(36).slice(2,8),nm:n,kl:$('kl').value.trim(),i:0,a:{},h:{},t:T.map(()=>0),beg:t,last:t,try:(S.try||0)+1};save();show()};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.i)};
+$('task').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||S.v!='test')return;const o=+b.dataset.o,i=S.i,on=b.getAttribute('aria-pressed')=='true';
+if(b.dataset.r){const a=[...A(i)];a[b.dataset.r]=on?'':o;S.a[i]=a}else S.a[i]=on?'':o;
+for(const x of b.parentNode.querySelectorAll('[data-o]'))x.setAttribute('aria-pressed',x===b&&!on);mark()};
+const mark=()=>{$('nav').children[S.i].className=empty(S.i)?'':'d';save()};
+$('task').oninput=e=>{if(S.v!='test')return;S.a[S.i]=e.target.value;const bad=e.target.value.trim()&&isNaN(num(e.target.value));$('nt').textContent=bad?'Потрібне одне число, наприклад −2,5.':'Запиши число. Дріб записуй десятковим, через кому.';$('nt').className='note'+(bad?' n':'');mark()};
+$('prev').onclick=()=>goTo(S.i-1);$('next').onclick=()=>goTo(S.i+1);
+$('fin').onclick=()=>{const m=T.map((_,i)=>filled(i)?0:i+1).filter(Boolean);$('askt').textContent=(m.length?'Немає повної відповіді у завданнях: '+m.join(', ')+'. ':'Усі відповіді записано. ')+'Після завершення змінити їх не можна. Завершити роботу?';$('ask').hidden=false;$('yes').focus()};
+$('yes').onclick=()=>finish(false);$('no').onclick=()=>{$('ask').hidden=true};
+$('copy').onclick=async()=>{const r=$('rep');let ok=false;try{await navigator.clipboard.writeText(r.value);ok=true}catch(e){r.focus();r.select();try{ok=document.execCommand('copy')}catch(_){}}$('cp').textContent=ok?'Скопійовано. Встав у повідомлення вчителю.':'Текст виділено. Скопіюй його вручну.'};
+if(navigator.share&&self===top){$('send').hidden=false;$('send').onclick=()=>navigator.share({text:$('rep').value}).catch(()=>{})}
+$('again').onclick=()=>{S={v:'start',ver:VER,nm:S.nm,kl:S.kl,try:S.try};save();show()};
+setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const boot=d=>{if(d?.v&&d.ver===VER)S=d;if(S.v=='test')S.last=Date.now();show()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
